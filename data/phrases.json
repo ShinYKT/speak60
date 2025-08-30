@@ -1,0 +1,604 @@
+{
+  "phrases": [
+    {
+      "id": "ph001",
+      "dayIndex": 1,
+      "level": "intermediate",
+      "category": "reading",
+      "text": "in being comparatively modern.",
+      "jp": "（英語学習フレーズ）",
+      "audioFile": "LJ001-0002.wav",
+      "audioUrl": "/v1/en-us/female/ph001.opus",
+      "duration": 1.6,
+      "wordCount": 4,
+      "wpmTarget": 120,
+      "targets": [
+        "/h/",
+        "/r/",
+        "linking"
+      ],
+      "hint": "4語の短いフレーズです。クリアな発音を心がけましょう。",
+      "difficulty": 2
+    },
+    {
+      "id": "ph002",
+      "dayIndex": 2,
+      "level": "intermediate",
+      "category": "reading",
+      "text": "to improve the letter in form.",
+      "jp": "（英語学習フレーズ）",
+      "audioFile": "LJ001-0078.wav",
+      "audioUrl": "/v1/en-us/female/ph002.opus",
+      "duration": 2.4,
+      "wordCount": 6,
+      "wpmTarget": 115,
+      "targets": [
+        "/g/",
+        "/m/",
+        "stress"
+      ],
+      "hint": "6語の短いフレーズです。クリアな発音を心がけましょう。",
+      "difficulty": 3
+    },
+    {
+      "id": "ph003",
+      "dayIndex": 3,
+      "level": "intermediate",
+      "category": "reading",
+      "text": "being thin, tough, and opaque.",
+      "jp": "（英語学習フレーズ）",
+      "audioFile": "LJ001-0170.wav",
+      "audioUrl": "/v1/en-us/female/ph003.opus",
+      "duration": 2,
+      "wordCount": 5,
+      "wpmTarget": 100,
+      "targets": [
+        "/θ/",
+        "/v/",
+        "rhythm"
+      ],
+      "hint": "5語の短いフレーズです。クリアな発音を心がけましょう。",
+      "difficulty": 2
+    },
+    {
+      "id": "ph004",
+      "dayIndex": 4,
+      "level": "intermediate",
+      "category": "reading",
+      "text": "the whole about fifteen feet wide.",
+      "jp": "（英語学習フレーズ）",
+      "audioFile": "LJ002-0044.wav",
+      "audioUrl": "/v1/en-us/female/ph004.opus",
+      "duration": 2.4,
+      "wordCount": 6,
+      "wpmTarget": 110,
+      "targets": [
+        "/n/",
+        "/s/",
+        "stress"
+      ],
+      "hint": "6語の短いフレーズです。クリアな発音を心がけましょう。",
+      "difficulty": 3
+    },
+    {
+      "id": "ph005",
+      "dayIndex": 5,
+      "level": "intermediate",
+      "category": "reading",
+      "text": "or female convicts ordered for execution.",
+      "jp": "（英語学習フレーズ）",
+      "audioFile": "LJ002-0065.wav",
+      "audioUrl": "/v1/en-us/female/ph005.opus",
+      "duration": 2.4,
+      "wordCount": 6,
+      "wpmTarget": 120,
+      "targets": [
+        "/f/",
+        "/ð/",
+        "linking"
+      ],
+      "hint": "6語の短いフレーズです。クリアな発音を心がけましょう。",
+      "difficulty": 3
+    },
+    {
+      "id": "ph006",
+      "dayIndex": 6,
+      "level": "intermediate",
+      "category": "reading",
+      "text": "into holes marked with numbers.",
+      "jp": "（英語学習フレーズ）",
+      "audioFile": "LJ002-0208.wav",
+      "audioUrl": "/v1/en-us/female/ph006.opus",
+      "duration": 2,
+      "wordCount": 5,
+      "wpmTarget": 105,
+      "targets": [
+        "/w/",
+        "/t/",
+        "stress"
+      ],
+      "hint": "5語の短いフレーズです。クリアな発音を心がけましょう。",
+      "difficulty": 2
+    },
+    {
+      "id": "ph007",
+      "dayIndex": 7,
+      "level": "intermediate",
+      "category": "reading",
+      "text": "to undertake some kind of reform.",
+      "jp": "（英語学習フレーズ）",
+      "audioFile": "LJ003-0287.wav",
+      "audioUrl": "/v1/en-us/female/ph007.opus",
+      "duration": 2.4,
+      "wordCount": 6,
+      "wpmTarget": 130,
+      "targets": [
+        "/w/",
+        "/t/",
+        "intonation"
+      ],
+      "hint": "6語の短いフレーズです。クリアな発音を心がけましょう。",
+      "difficulty": 3
+    },
+    {
+      "id": "ph008",
+      "dayIndex": 8,
+      "level": "intermediate",
+      "category": "reading",
+      "text": "according to their categories or crimes.",
+      "jp": "（英語学習フレーズ）",
+      "audioFile": "LJ004-0109.wav",
+      "audioUrl": "/v1/en-us/female/ph008.opus",
+      "duration": 2.4,
+      "wordCount": 6,
+      "wpmTarget": 100,
+      "targets": [
+        "/ð/",
+        "/b/",
+        "stress"
+      ],
+      "hint": "6語の短いフレーズです。クリアな発音を心がけましょう。",
+      "difficulty": 3
+    },
+    {
+      "id": "ph009",
+      "dayIndex": 9,
+      "level": "intermediate",
+      "category": "reading",
+      "text": "of more depraved and systematic criminals.",
+      "jp": "（英語学習フレーズ）",
+      "audioFile": "LJ005-0284.wav",
+      "audioUrl": "/v1/en-us/female/ph009.opus",
+      "duration": 2.4,
+      "wordCount": 6,
+      "wpmTarget": 110,
+      "targets": [
+        "/h/",
+        "/v/",
+        "rhythm"
+      ],
+      "hint": "6語の短いフレーズです。クリアな発音を心がけましょう。",
+      "difficulty": 3
+    },
+    {
+      "id": "ph010",
+      "dayIndex": 10,
+      "level": "intermediate",
+      "category": "reading",
+      "text": "the punishments he inflicted were unequal,",
+      "jp": "（英語学習フレーズ）",
+      "audioFile": "LJ006-0176.wav",
+      "audioUrl": "/v1/en-us/female/ph010.opus",
+      "duration": 2.4,
+      "wordCount": 6,
+      "wpmTarget": 120,
+      "targets": [
+        "/tʃ/",
+        "/ð/",
+        "intonation"
+      ],
+      "hint": "6語の短いフレーズです。クリアな発音を心がけましょう。",
+      "difficulty": 3
+    },
+    {
+      "id": "ph011",
+      "dayIndex": 11,
+      "level": "intermediate",
+      "category": "reading",
+      "text": "A female prisoner kept the registers.",
+      "jp": "（英語学習フレーズ）",
+      "audioFile": "LJ006-0278.wav",
+      "audioUrl": "/v1/en-us/female/ph011.opus",
+      "duration": 2.4,
+      "wordCount": 6,
+      "wpmTarget": 120,
+      "targets": [
+        "/tr/",
+        "/pl/",
+        "politeness"
+      ],
+      "hint": "6語の短いフレーズです。クリアな発音を心がけましょう。",
+      "difficulty": 3
+    },
+    {
+      "id": "ph012",
+      "dayIndex": 12,
+      "level": "intermediate",
+      "category": "reading",
+      "text": "whose proper place was the asylum.",
+      "jp": "（英語学習フレーズ）",
+      "audioFile": "LJ007-0081.wav",
+      "audioUrl": "/v1/en-us/female/ph012.opus",
+      "duration": 2.4,
+      "wordCount": 6,
+      "wpmTarget": 115,
+      "targets": [
+        "/l/",
+        "/ɔː/",
+        "contraction"
+      ],
+      "hint": "6語の短いフレーズです。クリアな発音を心がけましょう。",
+      "difficulty": 3
+    },
+    {
+      "id": "ph013",
+      "dayIndex": 13,
+      "level": "intermediate",
+      "category": "reading",
+      "text": "the jail, and the scaffold.",
+      "jp": "（英語学習フレーズ）",
+      "audioFile": "LJ007-0149.wav",
+      "audioUrl": "/v1/en-us/female/ph013.opus",
+      "duration": 2,
+      "wordCount": 5,
+      "wpmTarget": 90,
+      "targets": [
+        "/f/",
+        "/ʃ/",
+        "stress"
+      ],
+      "hint": "5語の短いフレーズです。クリアな発音を心がけましょう。",
+      "difficulty": 2
+    },
+    {
+      "id": "ph014",
+      "dayIndex": 14,
+      "level": "intermediate",
+      "category": "reading",
+      "text": "the provision of dining-rooms and dining-tables.",
+      "jp": "（英語学習フレーズ）",
+      "audioFile": "LJ007-0196.wav",
+      "audioUrl": "/v1/en-us/female/ph014.opus",
+      "duration": 2.4,
+      "wordCount": 6,
+      "wpmTarget": 120,
+      "targets": [
+        "/θ/",
+        "/gr/",
+        "linking"
+      ],
+      "hint": "6語の短いフレーズです。クリアな発音を心がけましょう。",
+      "difficulty": 3
+    },
+    {
+      "id": "ph015",
+      "dayIndex": 15,
+      "level": "intermediate",
+      "category": "reading",
+      "text": "and this floor is supported below,",
+      "jp": "（英語学習フレーズ）",
+      "audioFile": "LJ008-0062.wav",
+      "audioUrl": "/v1/en-us/female/ph015.opus",
+      "duration": 2.4,
+      "wordCount": 6,
+      "wpmTarget": 100,
+      "targets": [
+        "/k/",
+        "/gr/",
+        "stress"
+      ],
+      "hint": "6語の短いフレーズです。クリアな発音を心がけましょう。",
+      "difficulty": 3
+    },
+    {
+      "id": "ph016",
+      "dayIndex": 16,
+      "level": "intermediate",
+      "category": "reading",
+      "text": "will thereby be lost.",
+      "jp": "（英語学習フレーズ）",
+      "audioFile": "LJ009-0027.wav",
+      "audioUrl": "/v1/en-us/female/ph016.opus",
+      "duration": 1.6,
+      "wordCount": 4,
+      "wpmTarget": 100,
+      "targets": [
+        "/ks/",
+        "/t/",
+        "emotion"
+      ],
+      "hint": "4語の短いフレーズです。クリアな発音を心がけましょう。",
+      "difficulty": 2
+    },
+    {
+      "id": "ph017",
+      "dayIndex": 17,
+      "level": "intermediate",
+      "category": "reading",
+      "text": "robbery, burglary, and arson.",
+      "jp": "（英語学習フレーズ）",
+      "audioFile": "LJ009-0168.wav",
+      "audioUrl": "/v1/en-us/female/ph017.opus",
+      "duration": 1.6,
+      "wordCount": 4,
+      "wpmTarget": 100,
+      "targets": [
+        "/m/",
+        "/v/",
+        "emotion"
+      ],
+      "hint": "4語の短いフレーズです。クリアな発音を心がけましょう。",
+      "difficulty": 2
+    },
+    {
+      "id": "ph018",
+      "dayIndex": 18,
+      "level": "intermediate",
+      "category": "reading",
+      "text": "to fifty-six in eighteen thirty-nine.",
+      "jp": "（英語学習フレーズ）",
+      "audioFile": "LJ009-0170.wav",
+      "audioUrl": "/v1/en-us/female/ph018.opus",
+      "duration": 2,
+      "wordCount": 5,
+      "wpmTarget": 130,
+      "targets": [
+        "/k/",
+        "/h/",
+        "politeness"
+      ],
+      "hint": "5語の短いフレーズです。クリアな発音を心がけましょう。",
+      "difficulty": 2
+    },
+    {
+      "id": "ph019",
+      "dayIndex": 19,
+      "level": "intermediate",
+      "category": "reading",
+      "text": "and a military sash.",
+      "jp": "（英語学習フレーズ）",
+      "audioFile": "LJ010-0107.wav",
+      "audioUrl": "/v1/en-us/female/ph019.opus",
+      "duration": 1.6,
+      "wordCount": 4,
+      "wpmTarget": 110,
+      "targets": [
+        "/tʃ/",
+        "/k/",
+        "rhythm"
+      ],
+      "hint": "4語の短いフレーズです。クリアな発音を心がけましょう。",
+      "difficulty": 2
+    },
+    {
+      "id": "ph020",
+      "dayIndex": 20,
+      "level": "intermediate",
+      "category": "reading",
+      "text": "of the criminal intent to kill.",
+      "jp": "（英語学習フレーズ）",
+      "audioFile": "LJ010-0250.wav",
+      "audioUrl": "/v1/en-us/female/ph020.opus",
+      "duration": 2.4,
+      "wordCount": 6,
+      "wpmTarget": 115,
+      "targets": [
+        "/s/",
+        "/j/",
+        "contraction"
+      ],
+      "hint": "6語の短いフレーズです。クリアな発音を心がけましょう。",
+      "difficulty": 3
+    },
+    {
+      "id": "ph021",
+      "dayIndex": 21,
+      "level": "intermediate",
+      "category": "reading",
+      "text": "charged him with the offense.",
+      "jp": "（英語学習フレーズ）",
+      "audioFile": "LJ010-0262.wav",
+      "audioUrl": "/v1/en-us/female/ph021.opus",
+      "duration": 2,
+      "wordCount": 5,
+      "wpmTarget": 120,
+      "targets": [
+        "/sp/",
+        "/dʒ/",
+        "formality"
+      ],
+      "hint": "5語の短いフレーズです。クリアな発音を心がけましょう。",
+      "difficulty": 2
+    },
+    {
+      "id": "ph022",
+      "dayIndex": 22,
+      "level": "intermediate",
+      "category": "reading",
+      "text": "one of them of considerable size.",
+      "jp": "（英語学習フレーズ）",
+      "audioFile": "LJ012-0120.wav",
+      "audioUrl": "/v1/en-us/female/ph022.opus",
+      "duration": 2.4,
+      "wordCount": 6,
+      "wpmTarget": 110,
+      "targets": [
+        "/h/",
+        "/m/",
+        "politeness"
+      ],
+      "hint": "6語の短いフレーズです。クリアな発音を心がけましょう。",
+      "difficulty": 3
+    },
+    {
+      "id": "ph023",
+      "dayIndex": 23,
+      "level": "intermediate",
+      "category": "reading",
+      "text": "A milliner's porter,",
+      "jp": "（英語学習フレーズ）",
+      "audioFile": "LJ014-0186.wav",
+      "audioUrl": "/v1/en-us/female/ph023.opus",
+      "duration": 1.2,
+      "wordCount": 3,
+      "wpmTarget": 105,
+      "targets": [
+        "/w/",
+        "/st/",
+        "intonation"
+      ],
+      "hint": "3語の短いフレーズです。クリアな発音を心がけましょう。",
+      "difficulty": 1
+    },
+    {
+      "id": "ph024",
+      "dayIndex": 24,
+      "level": "intermediate",
+      "category": "reading",
+      "text": "without capital, and at railroad speed.",
+      "jp": "（英語学習フレーズ）",
+      "audioFile": "LJ014-0240.wav",
+      "audioUrl": "/v1/en-us/female/ph024.opus",
+      "duration": 2.4,
+      "wordCount": 6,
+      "wpmTarget": 140,
+      "targets": [
+        "/l/",
+        "/ð/",
+        "rhythm"
+      ],
+      "hint": "6語の短いフレーズです。クリアな発音を心がけましょう。",
+      "difficulty": 3
+    },
+    {
+      "id": "ph025",
+      "dayIndex": 25,
+      "level": "intermediate",
+      "category": "reading",
+      "text": "produced immediate embarrassment and financial distress.",
+      "jp": "（英語学習フレーズ）",
+      "audioFile": "LJ015-0035.wav",
+      "audioUrl": "/v1/en-us/female/ph025.opus",
+      "duration": 2.4,
+      "wordCount": 6,
+      "wpmTarget": 120,
+      "targets": [
+        "/ʃ/",
+        "/z/",
+        "confidence"
+      ],
+      "hint": "6語の短いフレーズです。クリアな発音を心がけましょう。",
+      "difficulty": 3
+    },
+    {
+      "id": "ph026",
+      "dayIndex": 26,
+      "level": "intermediate",
+      "category": "reading",
+      "text": "was the prime mover,",
+      "jp": "（英語学習フレーズ）",
+      "audioFile": "LJ015-0265.wav",
+      "audioUrl": "/v1/en-us/female/ph026.opus",
+      "duration": 1.6,
+      "wordCount": 4,
+      "wpmTarget": 130,
+      "targets": [
+        "/z/",
+        "/gr/",
+        "flow"
+      ],
+      "hint": "4語の短いフレーズです。クリアな発音を心がけましょう。",
+      "difficulty": 2
+    },
+    {
+      "id": "ph027",
+      "dayIndex": 27,
+      "level": "intermediate",
+      "category": "reading",
+      "text": "A confederate followed the emissary closely,",
+      "jp": "（英語学習フレーズ）",
+      "audioFile": "LJ015-0286.wav",
+      "audioUrl": "/v1/en-us/female/ph027.opus",
+      "duration": 2.4,
+      "wordCount": 6,
+      "wpmTarget": 105,
+      "targets": [
+        "/ɪ/",
+        "/v/",
+        "emphasis"
+      ],
+      "hint": "6語の短いフレーズです。クリアな発音を心がけましょう。",
+      "difficulty": 3
+    },
+    {
+      "id": "ph028",
+      "dayIndex": 28,
+      "level": "intermediate",
+      "category": "reading",
+      "text": "at a distance from the prison.",
+      "jp": "（英語学習フレーズ）",
+      "audioFile": "LJ016-0138.wav",
+      "audioUrl": "/v1/en-us/female/ph028.opus",
+      "duration": 2.4,
+      "wordCount": 6,
+      "wpmTarget": 105,
+      "targets": [
+        "/st/",
+        "/w/",
+        "empathy"
+      ],
+      "hint": "6語の短いフレーズです。クリアな発音を心がけましょう。",
+      "difficulty": 3
+    },
+    {
+      "id": "ph029",
+      "dayIndex": 29,
+      "level": "intermediate",
+      "category": "reading",
+      "text": "yet the witnesses were not unanimous.",
+      "jp": "（英語学習フレーズ）",
+      "audioFile": "LJ016-0308.wav",
+      "audioUrl": "/v1/en-us/female/ph029.opus",
+      "duration": 2.4,
+      "wordCount": 6,
+      "wpmTarget": 115,
+      "targets": [
+        "/n/",
+        "/w/",
+        "warmth"
+      ],
+      "hint": "6語の短いフレーズです。クリアな発音を心がけましょう。",
+      "difficulty": 3
+    },
+    {
+      "id": "ph030",
+      "dayIndex": 30,
+      "level": "intermediate",
+      "category": "reading",
+      "text": "and after sentence.",
+      "jp": "（英語学習フレーズ）",
+      "audioFile": "LJ016-0378.wav",
+      "audioUrl": "/v1/en-us/female/ph030.opus",
+      "duration": 1.2,
+      "wordCount": 3,
+      "wpmTarget": 95,
+      "targets": [
+        "/w/",
+        "/d/",
+        "enthusiasm"
+      ],
+      "hint": "3語の短いフレーズです。クリアな発音を心がけましょう。",
+      "difficulty": 1
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx create-next-app:*)",
+      "Bash(npm install)",
+      "Bash(npm run dev:*)",
+      "Bash(npm install:*)",
+      "Bash(lsof:*)",
+      "Bash(kill:*)",
+      "Bash(PORT=3002 npm run dev)",
+      "Bash(node:*)",
+      "Bash(curl:*)",
+      "Bash(ffmpeg:*)",
+      "Bash(tar:*)",
+      "Bash(jq:*)",
+      "Bash(awk:*)",
+      "Bash(next dev:*)",
+      "Bash(brew install:*)",
+      "Bash(open:*)",
+      "Bash(sqlite3:*)",
+      "Read(/var/folders/3l/xyxwkqhj6739jk49t9d2gbnc0000gn/T/TemporaryItems/NSIRD_screencaptureui_CPKURb/**)",
+      "Read(/var/folders/3l/xyxwkqhj6739jk49t9d2gbnc0000gn/T/TemporaryItems/NSIRD_screencaptureui_CPKURb/**)",
+      "Bash(npm run migrate-phrases:*)",
+      "Bash(cat:*)",
+      "Bash(source:*)",
+      "Bash(sudo xcodebuild:*)",
+      "Bash(xcode-select:*)",
+      "Bash(brew:*)",
+      "Bash(npx supabase:*)",
+      "Bash(DB_URL=\"postgresql://postgres:$SUPABASE_SERVICE_ROLE_KEY@db.jkowcllbtapjebnimhyy.supabase.co:5432/postgres\" npx supabase db push --db-url)",
+      "Bash(npx tsc:*)",
+      "Bash(grep:*)",
+      "Bash(stripe:*)",
+      "Bash(HOMEBREW_NO_AUTO_UPDATE=1 brew install stripe/stripe-cli/stripe)",
+      "Bash(env)"
+    ],
+    "additionalDirectories": [
+      "/Users/yokoteshinsuke/Projects"
+    ]
+  }
+}

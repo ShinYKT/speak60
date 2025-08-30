@@ -1,0 +1,6596 @@
+[
+  {
+    "id": "LJ010-0019",
+    "originalText": "As time passed,",
+    "text": "As time passed,",
+    "wordCount": 3,
+    "duration": 1.2,
+    "complexity": 1,
+    "category": "time",
+    "targets": [],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ031-0024",
+    "originalText": "Gene C. Akin;",
+    "text": "Gene C. Akin;",
+    "wordCount": 3,
+    "duration": 1.2,
+    "complexity": 1,
+    "category": "general",
+    "targets": [],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ036-0105",
+    "originalText": "He said, quote,",
+    "text": "He said, quote,",
+    "wordCount": 3,
+    "duration": 1.2,
+    "complexity": 1,
+    "category": "dialogue",
+    "targets": [],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ037-0076",
+    "originalText": "Two young women,",
+    "text": "Two young women,",
+    "wordCount": 3,
+    "duration": 1.2,
+    "complexity": 1,
+    "category": "general",
+    "targets": [],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ040-0096",
+    "originalText": "Pic said, quote,",
+    "text": "Pic said, quote,",
+    "wordCount": 3,
+    "duration": 1.2,
+    "complexity": 1,
+    "category": "dialogue",
+    "targets": [],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ045-0149",
+    "originalText": "She said, quote,",
+    "text": "She said, quote,",
+    "wordCount": 3,
+    "duration": 1.2,
+    "complexity": 1,
+    "category": "dialogue",
+    "targets": [],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ009-0294",
+    "originalText": "One was Askern,",
+    "text": "One was Askern,",
+    "wordCount": 3,
+    "duration": 1.2,
+    "complexity": 2,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ011-0028",
+    "originalText": "In his defense",
+    "text": "In his defense",
+    "wordCount": 3,
+    "duration": 1.2,
+    "complexity": 2,
+    "category": "general",
+    "targets": [
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ028-0389",
+    "originalText": "St. Jerome said:",
+    "text": "St. Jerome said:",
+    "wordCount": 3,
+    "duration": 1.2,
+    "complexity": 2,
+    "category": "dialogue",
+    "targets": [
+      "/r/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ006-0281",
+    "originalText": "in some yards",
+    "text": "in some yards",
+    "wordCount": 3,
+    "duration": 1.2,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/r/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ008-0033",
+    "originalText": "Ten were executed",
+    "text": "Ten were executed",
+    "wordCount": 3,
+    "duration": 1.2,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "consonant_linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ016-0144",
+    "originalText": "He had disappeared.",
+    "text": "He had disappeared.",
+    "wordCount": 3,
+    "duration": 1.2,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "consonant_linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ034-0003",
+    "originalText": "Oswald at Window",
+    "text": "Oswald at Window",
+    "wordCount": 3,
+    "duration": 1.2,
+    "complexity": 3,
+    "category": "home",
+    "targets": [
+      "/l/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ038-0273",
+    "originalText": "Joseph D. Nicol,",
+    "text": "Joseph D. Nicol,",
+    "wordCount": 3,
+    "duration": 1.2,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ044-0144",
+    "originalText": "Interest in Cuba",
+    "text": "Interest in Cuba",
+    "wordCount": 3,
+    "duration": 1.2,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ009-0126",
+    "originalText": "Hardly any one.",
+    "text": "Hardly any one.",
+    "wordCount": 3,
+    "duration": 1.2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ009-0256",
+    "originalText": "Still he resisted.",
+    "text": "Still he resisted.",
+    "wordCount": 3,
+    "duration": 1.2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ016-0378",
+    "originalText": "and after sentence.",
+    "text": "and after sentence.",
+    "wordCount": 3,
+    "duration": 1.2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/f/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ019-0143",
+    "originalText": "Drinking and gaming,",
+    "text": "Drinking and gaming,",
+    "wordCount": 3,
+    "duration": 1.2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ033-0135",
+    "originalText": "Location of Bag",
+    "text": "Location of Bag",
+    "wordCount": 3,
+    "duration": 1.2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/l/",
+      "/f/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ033-0164",
+    "originalText": "He testified, quote,",
+    "text": "He testified, quote,",
+    "wordCount": 3,
+    "duration": 1.2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ036-0097",
+    "originalText": "The taxicab ride.",
+    "text": "The taxicab ride.",
+    "wordCount": 3,
+    "duration": 1.2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ037-0157",
+    "originalText": "taken from Oswald.",
+    "text": "taken from Oswald.",
+    "wordCount": 3,
+    "duration": 1.2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ009-0074",
+    "originalText": "Let us pass on.",
+    "text": "Let us pass on.",
+    "wordCount": 4,
+    "duration": 1.6,
+    "complexity": 1,
+    "category": "general",
+    "targets": [
+      "/l/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ028-0060",
+    "originalText": "In 605,",
+    "text": "In six oh five,",
+    "wordCount": 4,
+    "duration": 1.6,
+    "complexity": 1,
+    "category": "general",
+    "targets": [
+      "/v/",
+      "/f/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ041-0050",
+    "originalText": "In John Pic's view,",
+    "text": "In John Pic's view,",
+    "wordCount": 4,
+    "duration": 1.6,
+    "complexity": 1,
+    "category": "general",
+    "targets": [
+      "/v/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ010-0107",
+    "originalText": "and a military sash.",
+    "text": "and a military sash.",
+    "wordCount": 4,
+    "duration": 1.6,
+    "complexity": 2,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ024-0003",
+    "originalText": "What is my proposal?",
+    "text": "What is my proposal?",
+    "wordCount": 4,
+    "duration": 1.6,
+    "complexity": 2,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ025-0110",
+    "originalText": "and subject to exceptions.",
+    "text": "and subject to exceptions.",
+    "wordCount": 4,
+    "duration": 1.6,
+    "complexity": 2,
+    "category": "general",
+    "targets": [
+      "consonant_linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ037-0229",
+    "originalText": "white jacket, end quote,",
+    "text": "white jacket, end quote,",
+    "wordCount": 4,
+    "duration": 1.6,
+    "complexity": 2,
+    "category": "general",
+    "targets": [],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ040-0017",
+    "originalText": "Since Oswald is dead,",
+    "text": "Since Oswald is dead,",
+    "wordCount": 4,
+    "duration": 1.6,
+    "complexity": 2,
+    "category": "general",
+    "targets": [
+      "/l/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ041-0112",
+    "originalText": "At his own request,",
+    "text": "At his own request,",
+    "wordCount": 4,
+    "duration": 1.6,
+    "complexity": 2,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ045-0147",
+    "originalText": "She asked Oswald, quote,",
+    "text": "She asked Oswald, quote,",
+    "wordCount": 4,
+    "duration": 1.6,
+    "complexity": 2,
+    "category": "dialogue",
+    "targets": [
+      "/l/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ010-0182",
+    "originalText": "the Duchess of Kent.",
+    "text": "the Duchess of Kent.",
+    "wordCount": 4,
+    "duration": 1.6,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/f/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ016-0233",
+    "originalText": "In his own profession",
+    "text": "In his own profession",
+    "wordCount": 4,
+    "duration": 1.6,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/f/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ016-0398",
+    "originalText": "As a special favor",
+    "text": "As a special favor",
+    "wordCount": 4,
+    "duration": 1.6,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "/v/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ022-0019",
+    "originalText": "More and more people,",
+    "text": "More and more people,",
+    "wordCount": 4,
+    "duration": 1.6,
+    "complexity": 3,
+    "category": "people",
+    "targets": [
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ034-0202",
+    "originalText": "In his Commission testimony",
+    "text": "In his Commission testimony",
+    "wordCount": 4,
+    "duration": 1.6,
+    "complexity": 3,
+    "category": "general",
+    "targets": [],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ039-0005",
+    "originalText": "Richard M. Nixon Incident",
+    "text": "Richard M. Nixon Incident",
+    "wordCount": 4,
+    "duration": 1.6,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ045-0024",
+    "originalText": "to shoot General Walker.",
+    "text": "to shoot General Walker.",
+    "wordCount": 4,
+    "duration": 1.6,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ050-0023",
+    "originalText": "Work is going forward",
+    "text": "Work is going forward",
+    "wordCount": 4,
+    "duration": 1.6,
+    "complexity": 3,
+    "category": "business",
+    "targets": [
+      "/r/",
+      "/f/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ001-0008",
+    "originalText": "has never been surpassed.",
+    "text": "has never been surpassed.",
+    "wordCount": 4,
+    "duration": 1.6,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/v/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ005-0172",
+    "originalText": "When that time arrives",
+    "text": "When that time arrives",
+    "wordCount": 4,
+    "duration": 1.6,
+    "complexity": 4,
+    "category": "time",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/v/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ015-0010",
+    "originalText": "Cole now suspended payment.",
+    "text": "Cole now suspended payment.",
+    "wordCount": 4,
+    "duration": 1.6,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ015-0138",
+    "originalText": "His fault was generosity,",
+    "text": "His fault was generosity,",
+    "wordCount": 4,
+    "duration": 1.6,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ016-0091",
+    "originalText": "This was a public-house.",
+    "text": "This was a public-house.",
+    "wordCount": 4,
+    "duration": 1.6,
+    "complexity": 4,
+    "category": "home",
+    "targets": [
+      "/θ/ or /ð/",
+      "/l/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ018-0363",
+    "originalText": "She was found guilty.",
+    "text": "She was found guilty.",
+    "wordCount": 4,
+    "duration": 1.6,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/l/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ031-0020",
+    "originalText": "two rooms were prepared.",
+    "text": "two rooms were prepared.",
+    "wordCount": 4,
+    "duration": 1.6,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ031-0026",
+    "originalText": "Dr. Fouad A. Bashour.",
+    "text": "Dr. Fouad A. Bashour.",
+    "wordCount": 4,
+    "duration": 1.6,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/f/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ034-0144",
+    "originalText": "Prior to the lineup,",
+    "text": "Prior to the lineup,",
+    "wordCount": 4,
+    "duration": 1.6,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ038-0058",
+    "originalText": "Officer Ray Hawkins said",
+    "text": "Officer Ray Hawkins said",
+    "wordCount": 4,
+    "duration": 1.6,
+    "complexity": 4,
+    "category": "dialogue",
+    "targets": [
+      "/r/",
+      "/f/",
+      "consonant_linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ038-0163",
+    "originalText": "Prior attempt to kill.",
+    "text": "Prior attempt to kill.",
+    "wordCount": 4,
+    "duration": 1.6,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ043-0133",
+    "originalText": "Attack on General Walker",
+    "text": "Attack on General Walker",
+    "wordCount": 4,
+    "duration": 1.6,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ049-0202",
+    "originalText": "incident to its responsibilities.",
+    "text": "incident to its responsibilities.",
+    "wordCount": 4,
+    "duration": 1.6,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "consonant_linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ007-0217",
+    "originalText": "They go on to say",
+    "text": "They go on to say",
+    "wordCount": 5,
+    "duration": 2,
+    "complexity": 1,
+    "category": "movement",
+    "targets": [
+      "/θ/ or /ð/",
+      "consonant_linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ027-0144",
+    "originalText": "Now, it must be obvious",
+    "text": "Now, it must be obvious",
+    "wordCount": 5,
+    "duration": 2,
+    "complexity": 1,
+    "category": "general",
+    "targets": [
+      "/v/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ034-0204",
+    "originalText": "and not to his race.",
+    "text": "and not to his race.",
+    "wordCount": 5,
+    "duration": 2,
+    "complexity": 1,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "consonant_linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ001-0170",
+    "originalText": "being thin, tough, and opaque.",
+    "text": "being thin, tough, and opaque.",
+    "wordCount": 5,
+    "duration": 2,
+    "complexity": 2,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ008-0148",
+    "originalText": "One night he was missing",
+    "text": "One night he was missing",
+    "wordCount": 5,
+    "duration": 2,
+    "complexity": 2,
+    "category": "time",
+    "targets": [],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ009-0057",
+    "originalText": "Already he is half dead.",
+    "text": "Already he is half dead.",
+    "wordCount": 5,
+    "duration": 2,
+    "complexity": 2,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ009-0076",
+    "originalText": "We come to the sermon.",
+    "text": "We come to the sermon.",
+    "wordCount": 5,
+    "duration": 2,
+    "complexity": 2,
+    "category": "movement",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ011-0047",
+    "originalText": "This was on the text,",
+    "text": "This was on the text,",
+    "wordCount": 5,
+    "duration": 2,
+    "complexity": 2,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ011-0107",
+    "originalText": "On entering Newgate he said,",
+    "text": "On entering Newgate he said,",
+    "wordCount": 5,
+    "duration": 2,
+    "complexity": 2,
+    "category": "dialogue",
+    "targets": [
+      "/r/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ021-0039",
+    "originalText": "I believe it will be.",
+    "text": "I believe it will be.",
+    "wordCount": 5,
+    "duration": 2,
+    "complexity": 2,
+    "category": "general",
+    "targets": [
+      "/l/",
+      "/v/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ023-0031",
+    "originalText": "It was almost too late.",
+    "text": "It was almost too late.",
+    "wordCount": 5,
+    "duration": 2,
+    "complexity": 2,
+    "category": "general",
+    "targets": [
+      "/l/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ033-0160",
+    "originalText": "Materials used to make bag.",
+    "text": "Materials used to make bag.",
+    "wordCount": 5,
+    "duration": 2,
+    "complexity": 2,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ041-0186",
+    "originalText": "as some kind of tribunal,",
+    "text": "as some kind of tribunal,",
+    "wordCount": 5,
+    "duration": 2,
+    "complexity": 2,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ042-0014",
+    "originalText": "was his service in Japan.",
+    "text": "was his service in Japan.",
+    "wordCount": 5,
+    "duration": 2,
+    "complexity": 2,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/v/",
+      "consonant_linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ042-0189",
+    "originalText": "but one with union communes,",
+    "text": "but one with union communes,",
+    "wordCount": 5,
+    "duration": 2,
+    "complexity": 2,
+    "category": "general",
+    "targets": [
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ045-0047",
+    "originalText": "and I told him that",
+    "text": "and I told him that",
+    "wordCount": 5,
+    "duration": 2,
+    "complexity": 2,
+    "category": "dialogue",
+    "targets": [
+      "/θ/ or /ð/",
+      "/l/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ048-0015",
+    "originalText": "We talked to him twice.",
+    "text": "We talked to him twice.",
+    "wordCount": 5,
+    "duration": 2,
+    "complexity": 2,
+    "category": "general",
+    "targets": [
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ017-0212",
+    "originalText": "Her captain was John Smith;",
+    "text": "Her captain was John Smith;",
+    "wordCount": 5,
+    "duration": 2,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/r/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ018-0069",
+    "originalText": "where the arrest was made.",
+    "text": "where the arrest was made.",
+    "wordCount": 5,
+    "duration": 2,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ018-0312",
+    "originalText": "A plot was soon discovered,",
+    "text": "A plot was soon discovered,",
+    "wordCount": 5,
+    "duration": 2,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "/v/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ039-0156",
+    "originalText": "to 7.9 seconds.",
+    "text": "to seven point nine seconds.",
+    "wordCount": 5,
+    "duration": 2,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/v/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ045-0056",
+    "originalText": "and also about Mrs. Paine.",
+    "text": "and also about Mrs. Paine.",
+    "wordCount": 5,
+    "duration": 2,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ003-0004",
+    "originalText": "No remonstrance was attended to,",
+    "text": "No remonstrance was attended to,",
+    "wordCount": 5,
+    "duration": 2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ003-0104",
+    "originalText": "Having been committed to Clerkenwell,",
+    "text": "Having been committed to Clerkenwell,",
+    "wordCount": 5,
+    "duration": 2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "/v/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ004-0008",
+    "originalText": "Mr. Neild, a second Howard,",
+    "text": "Mr. Neild, a second Howard,",
+    "wordCount": 5,
+    "duration": 2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ008-0110",
+    "originalText": "The prisoners had not risen.",
+    "text": "The prisoners had not risen.",
+    "wordCount": 5,
+    "duration": 2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ009-0243",
+    "originalText": "Other cases might be quoted,",
+    "text": "Other cases might be quoted,",
+    "wordCount": 5,
+    "duration": 2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ011-0097",
+    "originalText": "that of Dickson and Co.",
+    "text": "that of Dickson and Co.",
+    "wordCount": 5,
+    "duration": 2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/f/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ011-0208",
+    "originalText": "On this Wakefield gave in.",
+    "text": "On this Wakefield gave in.",
+    "wordCount": 5,
+    "duration": 2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/l/",
+      "/v/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ011-0213",
+    "originalText": "married the said Ellen Turner.",
+    "text": "married the said Ellen Turner.",
+    "wordCount": 5,
+    "duration": 2,
+    "complexity": 4,
+    "category": "dialogue",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ013-0031",
+    "originalText": "The crime soon became public.",
+    "text": "The crime soon became public.",
+    "wordCount": 5,
+    "duration": 2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ013-0177",
+    "originalText": "His lordship's watch was gone.",
+    "text": "His lordship's watch was gone.",
+    "wordCount": 5,
+    "duration": 2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ014-0330",
+    "originalText": "He had several narrow escapes.",
+    "text": "He had several narrow escapes.",
+    "wordCount": 5,
+    "duration": 2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "/v/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ018-0196",
+    "originalText": "He was a notorious criminal,",
+    "text": "He was a notorious criminal,",
+    "wordCount": 5,
+    "duration": 2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ018-0357",
+    "originalText": "Poisoning has still its victims.",
+    "text": "Poisoning has still its victims.",
+    "wordCount": 5,
+    "duration": 2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/l/",
+      "/v/",
+      "consonant_linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ020-0069",
+    "originalText": "One even teaspoonful of salt.",
+    "text": "One even teaspoonful of salt.",
+    "wordCount": 5,
+    "duration": 2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/l/",
+      "/v/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ021-0077",
+    "originalText": "There is no magic formula,",
+    "text": "There is no magic formula,",
+    "wordCount": 5,
+    "duration": 2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ021-0186",
+    "originalText": "than in the United States?",
+    "text": "than in the United States?",
+    "wordCount": 5,
+    "duration": 2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ024-0089",
+    "originalText": "let us examine the process.",
+    "text": "let us examine the process.",
+    "wordCount": 5,
+    "duration": 2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ024-0120",
+    "originalText": "And remember one thing more.",
+    "text": "And remember one thing more.",
+    "wordCount": 5,
+    "duration": 2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ028-0048",
+    "originalText": "In 626 Assurbanipal died,",
+    "text": "In six twenty-six Assurbanipal died,",
+    "wordCount": 5,
+    "duration": 2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ028-0062",
+    "originalText": "and drove them from Asia.",
+    "text": "and drove them from Asia.",
+    "wordCount": 5,
+    "duration": 2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/v/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ028-0462",
+    "originalText": "They were laid in bitumen.",
+    "text": "They were laid in bitumen.",
+    "wordCount": 5,
+    "duration": 2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ029-0070",
+    "originalText": "is discussed in chapter 8.",
+    "text": "is discussed in chapter eight.",
+    "wordCount": 5,
+    "duration": 2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ030-0003",
+    "originalText": "Visits to Other Texas Cities",
+    "text": "Visits to Other Texas Cities",
+    "wordCount": 5,
+    "duration": 2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/v/",
+      "consonant_linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ030-0067",
+    "originalText": "on his right sat Kellerman.",
+    "text": "on his right sat Kellerman.",
+    "wordCount": 5,
+    "duration": 2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ033-0075",
+    "originalText": "The Long and Bulky Package",
+    "text": "The Long and Bulky Package",
+    "wordCount": 5,
+    "duration": 2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/l/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ036-0156",
+    "originalText": "He was in error, however.",
+    "text": "He was in error, however.",
+    "wordCount": 5,
+    "duration": 2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/v/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ037-0010",
+    "originalText": "A taxi driver, William Scoggins,",
+    "text": "A taxi driver, William Scoggins,",
+    "wordCount": 5,
+    "duration": 2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "/v/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ037-0113",
+    "originalText": "Callaway picked up the gun.",
+    "text": "Callaway picked up the gun.",
+    "wordCount": 5,
+    "duration": 2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/l/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ038-0148",
+    "originalText": "Actions During and After Shooting",
+    "text": "Actions During and After Shooting",
+    "wordCount": 5,
+    "duration": 2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/f/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ039-0060",
+    "originalText": "The Nature of the Shots",
+    "text": "The Nature of the Shots",
+    "wordCount": 5,
+    "duration": 2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ041-0057",
+    "originalText": "His study of Communist literature,",
+    "text": "His study of Communist literature,",
+    "wordCount": 5,
+    "duration": 2,
+    "complexity": 4,
+    "category": "thinking",
+    "targets": [
+      "/r/",
+      "/l/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ042-0004",
+    "originalText": "Defection to the Soviet Union",
+    "text": "Defection to the Soviet Union",
+    "wordCount": 5,
+    "duration": 2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/v/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ043-0016",
+    "originalText": "Jeanne De Mohrenschildt said, quote,",
+    "text": "Jeanne De Mohrenschildt said, quote,",
+    "wordCount": 5,
+    "duration": 2,
+    "complexity": 4,
+    "category": "dialogue",
+    "targets": [
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ043-0142",
+    "originalText": "Oswald posed for two pictures",
+    "text": "Oswald posed for two pictures",
+    "wordCount": 5,
+    "duration": 2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ044-0067",
+    "originalText": "Latin American Focus, end quote,",
+    "text": "Latin American Focus, end quote,",
+    "wordCount": 5,
+    "duration": 2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ044-0069",
+    "originalText": "New Orleans branch, end quote.",
+    "text": "New Orleans branch, end quote.",
+    "wordCount": 5,
+    "duration": 2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ044-0161",
+    "originalText": "In his wife's words, quote,",
+    "text": "In his wife's words, quote,",
+    "wordCount": 5,
+    "duration": 2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ047-0017",
+    "originalText": "The file was opened, quote,",
+    "text": "The file was opened, quote,",
+    "wordCount": 5,
+    "duration": 2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/l/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ047-0161",
+    "originalText": "Mrs. Paine told Hosty also",
+    "text": "Mrs. Paine told Hosty also",
+    "wordCount": 5,
+    "duration": 2,
+    "complexity": 4,
+    "category": "dialogue",
+    "targets": [
+      "/r/",
+      "/l/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ048-0134",
+    "originalText": "would be a desirable innovation.",
+    "text": "would be a desirable innovation.",
+    "wordCount": 5,
+    "duration": 2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "/v/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ050-0077",
+    "originalText": "and in taking preventive steps.",
+    "text": "and in taking preventive steps.",
+    "wordCount": 5,
+    "duration": 2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/v/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ009-0054",
+    "originalText": "He is quite content to die;",
+    "text": "He is quite content to die;",
+    "wordCount": 6,
+    "duration": 2.4,
+    "complexity": 1,
+    "category": "general",
+    "targets": [
+      "consonant_linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ023-0077",
+    "originalText": "by which any law is passed,",
+    "text": "by which any law is passed,",
+    "wordCount": 6,
+    "duration": 2.4,
+    "complexity": 1,
+    "category": "general",
+    "targets": [
+      "/l/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ028-0413",
+    "originalText": "In his quaint way he says:",
+    "text": "In his quaint way he says:",
+    "wordCount": 6,
+    "duration": 2.4,
+    "complexity": 1,
+    "category": "general",
+    "targets": [],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ045-0171",
+    "originalText": "What did he say to that?",
+    "text": "What did he say to that?",
+    "wordCount": 6,
+    "duration": 2.4,
+    "complexity": 1,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ009-0062",
+    "originalText": "buries his head under his body.",
+    "text": "buries his head under his body.",
+    "wordCount": 6,
+    "duration": 2.4,
+    "complexity": 2,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ018-0106",
+    "originalText": "He was a German named Kerp,",
+    "text": "He was a German named Kerp,",
+    "wordCount": 6,
+    "duration": 2.4,
+    "complexity": 2,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ019-0274",
+    "originalText": "It is interesting to note here",
+    "text": "It is interesting to note here",
+    "wordCount": 6,
+    "duration": 2.4,
+    "complexity": 2,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ028-0109",
+    "originalText": "In one of them he says:",
+    "text": "In one of them he says:",
+    "wordCount": 6,
+    "duration": 2.4,
+    "complexity": 2,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/f/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ002-0044",
+    "originalText": "the whole about fifteen feet wide.",
+    "text": "the whole about fifteen feet wide.",
+    "wordCount": 6,
+    "duration": 2.4,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/l/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ003-0129",
+    "originalText": "a taste for spirits. End quote.",
+    "text": "a taste for spirits. End quote.",
+    "wordCount": 6,
+    "duration": 2.4,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ008-0073",
+    "originalText": "One case is preserved by Catnach,",
+    "text": "One case is preserved by Catnach,",
+    "wordCount": 6,
+    "duration": 2.4,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/v/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ011-0217",
+    "originalText": "Mr. Justice Bayley, in summing up,",
+    "text": "Mr. Justice Bayley, in summing up,",
+    "wordCount": 6,
+    "duration": 2.4,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ015-0293",
+    "originalText": "as coming from a Mr. Whitney.",
+    "text": "as coming from a Mr. Whitney.",
+    "wordCount": 6,
+    "duration": 2.4,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/f/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ019-0253",
+    "originalText": "Even where cells had been built",
+    "text": "Even where cells had been built",
+    "wordCount": 6,
+    "duration": 2.4,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "/v/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ020-0034",
+    "originalText": "When light, knead well and long;",
+    "text": "When light, knead well and long;",
+    "wordCount": 6,
+    "duration": 2.4,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/l/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ021-0195",
+    "originalText": "the great Chief Justice White said:",
+    "text": "the great Chief Justice White said:",
+    "wordCount": 6,
+    "duration": 2.4,
+    "complexity": 3,
+    "category": "dialogue",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ022-0121",
+    "originalText": "When cases of this kind occur,",
+    "text": "When cases of this kind occur,",
+    "wordCount": 6,
+    "duration": 2.4,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ024-0019",
+    "originalText": "And there may be only nine.",
+    "text": "And there may be only nine.",
+    "wordCount": 6,
+    "duration": 2.4,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ024-0116",
+    "originalText": "When the time comes for action,",
+    "text": "When the time comes for action,",
+    "wordCount": 6,
+    "duration": 2.4,
+    "complexity": 3,
+    "category": "time",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ026-0029",
+    "originalText": "so in the case under discussion.",
+    "text": "so in the case under discussion.",
+    "wordCount": 6,
+    "duration": 2.4,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ030-0083",
+    "originalText": "to a walking pace or stopped,",
+    "text": "to a walking pace or stopped,",
+    "wordCount": 6,
+    "duration": 2.4,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ044-0194",
+    "originalText": "Oswald's attempt to go to Cuba",
+    "text": "Oswald's attempt to go to Cuba",
+    "wordCount": 6,
+    "duration": 2.4,
+    "complexity": 3,
+    "category": "movement",
+    "targets": [
+      "/l/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ002-0234",
+    "originalText": "In the yard behind the prison",
+    "text": "In the yard behind the prison",
+    "wordCount": 6,
+    "duration": 2.4,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ003-0287",
+    "originalText": "to undertake some kind of reform.",
+    "text": "to undertake some kind of reform.",
+    "wordCount": 6,
+    "duration": 2.4,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/f/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ006-0016",
+    "originalText": "These considerations no doubt had weight",
+    "text": "These considerations no doubt had weight",
+    "wordCount": 6,
+    "duration": 2.4,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ010-0250",
+    "originalText": "of the criminal intent to kill.",
+    "text": "of the criminal intent to kill.",
+    "wordCount": 6,
+    "duration": 2.4,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ012-0120",
+    "originalText": "one of them of considerable size.",
+    "text": "one of them of considerable size.",
+    "wordCount": 6,
+    "duration": 2.4,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ013-0213",
+    "originalText": "This seems to have decided Courvoisier,",
+    "text": "This seems to have decided Courvoisier,",
+    "wordCount": 6,
+    "duration": 2.4,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/v/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ013-0231",
+    "originalText": "\"Where is it?\" asked the governor.",
+    "text": "\"Where is it?\" asked the governor.",
+    "wordCount": 6,
+    "duration": 2.4,
+    "complexity": 4,
+    "category": "dialogue",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/v/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ014-0009",
+    "originalText": "This sight was his own handiwork,",
+    "text": "This sight was his own handiwork,",
+    "wordCount": 6,
+    "duration": 2.4,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "consonant_linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ014-0035",
+    "originalText": "in a lonely part of Hampstead.",
+    "text": "in a lonely part of Hampstead.",
+    "wordCount": 6,
+    "duration": 2.4,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ014-0194",
+    "originalText": "The policemen were now in possession;",
+    "text": "The policemen were now in possession;",
+    "wordCount": 6,
+    "duration": 2.4,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ016-0049",
+    "originalText": "He had here completed his ascent.",
+    "text": "He had here completed his ascent.",
+    "wordCount": 6,
+    "duration": 2.4,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ016-0138",
+    "originalText": "at a distance from the prison.",
+    "text": "at a distance from the prison.",
+    "wordCount": 6,
+    "duration": 2.4,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ016-0230",
+    "originalText": "His nature must have been kindly.",
+    "text": "His nature must have been kindly.",
+    "wordCount": 6,
+    "duration": 2.4,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "/v/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ016-0308",
+    "originalText": "yet the witnesses were not unanimous.",
+    "text": "yet the witnesses were not unanimous.",
+    "wordCount": 6,
+    "duration": 2.4,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "consonant_linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ016-0355",
+    "originalText": "Mackay's fortitude, which had been great,",
+    "text": "Mackay's fortitude, which had been great,",
+    "wordCount": 6,
+    "duration": 2.4,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/f/",
+      "consonant_linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ018-0119",
+    "originalText": "His offer was not, however, accepted.",
+    "text": "His offer was not, however, accepted.",
+    "wordCount": 6,
+    "duration": 2.4,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/v/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ020-0010",
+    "originalText": "One heaping cup of sifted flour.",
+    "text": "One heaping cup of sifted flour.",
+    "wordCount": 6,
+    "duration": 2.4,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ020-0068",
+    "originalText": "One even tablespoonful of white sugar.",
+    "text": "One even tablespoonful of white sugar.",
+    "wordCount": 6,
+    "duration": 2.4,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "/v/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ020-0072",
+    "originalText": "Yolk of one egg beaten light.",
+    "text": "Yolk of one egg beaten light.",
+    "wordCount": 6,
+    "duration": 2.4,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/l/",
+      "/f/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ023-0089",
+    "originalText": "That is not only my accusation.",
+    "text": "That is not only my accusation.",
+    "wordCount": 6,
+    "duration": 2.4,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/l/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ023-0140",
+    "originalText": "But all federal judges, once appointed,",
+    "text": "But all federal judges, once appointed,",
+    "wordCount": 6,
+    "duration": 2.4,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ024-0008",
+    "originalText": "That plan has two chief purposes.",
+    "text": "That plan has two chief purposes.",
+    "wordCount": 6,
+    "duration": 2.4,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ024-0017",
+    "originalText": "no additional place would be created.",
+    "text": "no additional place would be created.",
+    "wordCount": 6,
+    "duration": 2.4,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ025-0068",
+    "originalText": "\"At the present day,\" writes Huxley,",
+    "text": "\"At the present day,\" writes Huxley,",
+    "wordCount": 6,
+    "duration": 2.4,
+    "complexity": 4,
+    "category": "time",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ027-0132",
+    "originalText": "A dozen volumes would be necessary",
+    "text": "A dozen volumes would be necessary",
+    "wordCount": 6,
+    "duration": 2.4,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "/v/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ028-0474",
+    "originalText": "It too was surmounted with towers.",
+    "text": "It too was surmounted with towers.",
+    "wordCount": 6,
+    "duration": 2.4,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "consonant_linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ029-0002",
+    "originalText": "Chapter 2. The Assassination: Part 1.",
+    "text": "Chapter two. The Assassination: Part one.",
+    "wordCount": 6,
+    "duration": 2.4,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ029-0182",
+    "originalText": "may not endorse him in '64.",
+    "text": "may not endorse him in 'sixty-four.",
+    "wordCount": 6,
+    "duration": 2.4,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/f/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ030-0002",
+    "originalText": "Chapter 2. The Assassination: Part 2.",
+    "text": "Chapter two. The Assassination: Part two.",
+    "wordCount": 6,
+    "duration": 2.4,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "consonant_linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ032-0248",
+    "originalText": "It appears from his wife's testimony",
+    "text": "It appears from his wife's testimony",
+    "wordCount": 6,
+    "duration": 2.4,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/f/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ033-0017",
+    "originalText": "who also worked at the Depository.",
+    "text": "who also worked at the Depository.",
+    "wordCount": 6,
+    "duration": 2.4,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ037-0194",
+    "originalText": "Ten dollars in cash was enclosed.",
+    "text": "Ten dollars in cash was enclosed.",
+    "wordCount": 6,
+    "duration": 2.4,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ038-0124",
+    "originalText": "Oswald became angry and said, quote,",
+    "text": "Oswald became angry and said, quote,",
+    "wordCount": 6,
+    "duration": 2.4,
+    "complexity": 4,
+    "category": "dialogue",
+    "targets": [
+      "/r/",
+      "/l/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ038-0130",
+    "originalText": "as one entitled to receive mail.",
+    "text": "as one entitled to receive mail.",
+    "wordCount": 6,
+    "duration": 2.4,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "/v/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ041-0097",
+    "originalText": "According to Powers, Oswald said, quote,",
+    "text": "According to Powers, Oswald said, quote,",
+    "wordCount": 6,
+    "duration": 2.4,
+    "complexity": 4,
+    "category": "dialogue",
+    "targets": [
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ042-0126",
+    "originalText": "He is a no-nonsense party regular.",
+    "text": "He is a no-nonsense party regular.",
+    "wordCount": 6,
+    "duration": 2.4,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ045-0132",
+    "originalText": "to the time of the assassination.",
+    "text": "to the time of the assassination.",
+    "wordCount": 6,
+    "duration": 2.4,
+    "complexity": 4,
+    "category": "time",
+    "targets": [
+      "/θ/ or /ð/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ048-0107",
+    "originalText": "Love Field and the Trade Mart.",
+    "text": "Love Field and the Trade Mart.",
+    "wordCount": 6,
+    "duration": 2.4,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ048-0230",
+    "originalText": "and by a Secret Service investigation.",
+    "text": "and by a Secret Service investigation.",
+    "wordCount": 6,
+    "duration": 2.4,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/v/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ048-0260",
+    "originalText": "which provides, quote, Liquor, use of",
+    "text": "which provides, quote, Liquor, use of",
+    "wordCount": 6,
+    "duration": 2.4,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "/v/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ049-0068",
+    "originalText": "A doctor is in the motorcade.",
+    "text": "A doctor is in the motorcade.",
+    "wordCount": 6,
+    "duration": 2.4,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ049-0204",
+    "originalText": "While in accordance with its mandate",
+    "text": "While in accordance with its mandate",
+    "wordCount": 6,
+    "duration": 2.4,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ015-0135",
+    "originalText": "He began in a very small way.",
+    "text": "He began in a very small way.",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 1,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "/v/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ016-0286",
+    "originalText": "Oh, my! Think I've got to die.",
+    "text": "Oh, my! Think I've got to die.",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 1,
+    "category": "thinking",
+    "targets": [
+      "/θ/ or /ð/",
+      "/v/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ024-0143",
+    "originalText": "You and I will do our part.",
+    "text": "You and I will do our part.",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 1,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ034-0183",
+    "originalText": "Boxes and cases were stacked behind him.",
+    "text": "Boxes and cases were stacked behind him.",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 1,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ014-0102",
+    "originalText": "The stones were at once taken up;",
+    "text": "The stones were at once taken up;",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 2,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ015-0086",
+    "originalText": "He kept open house at Kilburn Priory;",
+    "text": "He kept open house at Kilburn Priory;",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 2,
+    "category": "home",
+    "targets": [
+      "/r/",
+      "/l/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ019-0292",
+    "originalText": "Prisoners still slept two in a bed.",
+    "text": "Prisoners still slept two in a bed.",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 2,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "consonant_linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ032-0079",
+    "originalText": "Also in his wallet at that time",
+    "text": "Also in his wallet at that time",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 2,
+    "category": "time",
+    "targets": [
+      "/θ/ or /ð/",
+      "/l/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ033-0057",
+    "originalText": "and insert it into the paper bag.",
+    "text": "and insert it into the paper bag.",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 2,
+    "category": "reading",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ037-0068",
+    "originalText": "taken at the time of his arrest.",
+    "text": "taken at the time of his arrest.",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 2,
+    "category": "time",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ043-0064",
+    "originalText": "which were largely of his own making.",
+    "text": "which were largely of his own making.",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 2,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ044-0042",
+    "originalText": "In his letter to V. T. Lee,",
+    "text": "In his letter to V. T. Lee,",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 2,
+    "category": "reading",
+    "targets": [
+      "/r/",
+      "/l/",
+      "/v/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ045-0167",
+    "originalText": "Question: What did you say to that?",
+    "text": "Question: What did you say to that?",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 2,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ048-0267",
+    "originalText": "at any time while in travel status.",
+    "text": "at any time while in travel status.",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 2,
+    "category": "time",
+    "targets": [
+      "/r/",
+      "/l/",
+      "/v/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ005-0119",
+    "originalText": "No attempt was made to maintain discipline.",
+    "text": "No attempt was made to maintain discipline.",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ007-0103",
+    "originalText": "Mr. J. E. Sparrow and Mr. Clipperton",
+    "text": "Mr. J. E. Sparrow and Mr. Clipperton",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ008-0127",
+    "originalText": "As we were crossing the press yard,",
+    "text": "As we were crossing the press yard,",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ008-0167",
+    "originalText": "No one who fell ever rose again.",
+    "text": "No one who fell ever rose again.",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "/v/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ008-0224",
+    "originalText": "With them were younger men and women:",
+    "text": "With them were younger men and women:",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ012-0011",
+    "originalText": "which Mrs. Canning had lost by remarriage.",
+    "text": "which Mrs. Canning had lost by remarriage.",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ013-0203",
+    "originalText": "On his removal to Newgate after sentence,",
+    "text": "On his removal to Newgate after sentence,",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "/v/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ014-0005",
+    "originalText": "but too late to give substantial aid.",
+    "text": "but too late to give substantial aid.",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/l/",
+      "/v/",
+      "consonant_linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ014-0137",
+    "originalText": "When the judge assumed the black cap",
+    "text": "When the judge assumed the black cap",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ014-0151",
+    "originalText": "Later her mood changed to abject despair.",
+    "text": "Later her mood changed to abject despair.",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ014-0254",
+    "originalText": "This he did to an enormous extent,",
+    "text": "This he did to an enormous extent,",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ014-0325",
+    "originalText": "Goods would be landed at this wharf;",
+    "text": "Goods would be landed at this wharf;",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ015-0032",
+    "originalText": "and on the other by backing up",
+    "text": "and on the other by backing up",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ016-0048",
+    "originalText": "a distance of eight or nine feet.",
+    "text": "a distance of eight or nine feet.",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/f/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ017-0225",
+    "originalText": "The latter had the watch on deck.",
+    "text": "The latter had the watch on deck.",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ018-0191",
+    "originalText": "Bob was therefore allowed to pass on.",
+    "text": "Bob was therefore allowed to pass on.",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ021-0050",
+    "originalText": "I sincerely hope that as a result",
+    "text": "I sincerely hope that as a result",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ021-0147",
+    "originalText": "under which wages, hours and working conditions",
+    "text": "under which wages, hours and working conditions",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ021-0201",
+    "originalText": "We have avoided on the other hand",
+    "text": "We have avoided on the other hand",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/v/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ022-0017",
+    "originalText": "The general good was at a discount.",
+    "text": "The general good was at a discount.",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 3,
+    "category": "emotions",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ024-0077",
+    "originalText": "is it not a most desirable precedent?",
+    "text": "is it not a most desirable precedent?",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ024-0109",
+    "originalText": "Now they are making a last stand.",
+    "text": "Now they are making a last stand.",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ024-0142",
+    "originalText": "I seek to make American democracy succeed.",
+    "text": "I seek to make American democracy succeed.",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/r/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ028-0333",
+    "originalText": "he put them also to the sword.",
+    "text": "he put them also to the sword.",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ028-0475",
+    "originalText": "No traces of its moat have appeared.",
+    "text": "No traces of its moat have appeared.",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/v/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ030-0188",
+    "originalText": "At the sound of the second shot",
+    "text": "At the sound of the second shot",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/f/",
+      "consonant_linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ030-0245",
+    "originalText": "I was pushed down by Agent Youngblood.",
+    "text": "I was pushed down by Agent Youngblood.",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/l/",
+      "consonant_linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ031-0164",
+    "originalText": "and a move would require new measures.",
+    "text": "and a move would require new measures.",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 3,
+    "category": "movement",
+    "targets": [
+      "/r/",
+      "/l/",
+      "/v/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ032-0094",
+    "originalText": "listing Marina Oswald and A. J. Hidell",
+    "text": "listing Marina Oswald and A. J. Hidell",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ032-0109",
+    "originalText": "Both names were found to be fictitious.",
+    "text": "Both names were found to be fictitious.",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ033-0178",
+    "originalText": "This was done as an investigatory aid",
+    "text": "This was done as an investigatory aid",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/v/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ034-0079",
+    "originalText": "and rode down in the east elevator.",
+    "text": "and rode down in the east elevator.",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ036-0027",
+    "originalText": "which he reached at about 12:40 p.m.",
+    "text": "which he reached at about twelve:forty p.m.",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "/v/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ036-0115",
+    "originalText": "David Knapp, aged 18, was No. 2;",
+    "text": "David Knapp, aged eighteen, was Number two;",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/v/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ037-0006",
+    "originalText": "A sixth did so the next day.",
+    "text": "A sixth did so the next day.",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 3,
+    "category": "time",
+    "targets": [
+      "/θ/ or /ð/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ038-0118",
+    "originalText": "The Aliases \"Hidell\" and \"O. H. Lee\"",
+    "text": "The Aliases \"Hidell\" and \"O. H. Lee\"",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ038-0271",
+    "originalText": "It was a 6.5-millimeter bullet",
+    "text": "It was a six point five-millimeter bullet",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "/v/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ040-0196",
+    "originalText": "into which he appeared to be retreating.",
+    "text": "into which he appeared to be retreating.",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "consonant_linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ043-0131",
+    "originalText": "As a result Oswald was not hired.",
+    "text": "As a result Oswald was not hired.",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ043-0158",
+    "originalText": "Question: And then he burned the book?",
+    "text": "Question: And then he burned the book?",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 3,
+    "category": "reading",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ044-0169",
+    "originalText": "In September he began to review Spanish.",
+    "text": "In September he began to review Spanish.",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/v/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ045-0105",
+    "originalText": "She testified that she told him, quote,",
+    "text": "She testified that she told him, quote,",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 3,
+    "category": "dialogue",
+    "targets": [
+      "/θ/ or /ð/",
+      "/l/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ046-0227",
+    "originalText": "According to Special Agent in Charge Bouck,",
+    "text": "According to Special Agent in Charge Bouck,",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ048-0006",
+    "originalText": "or to the Vice President, end quote.",
+    "text": "or to the Vice President, end quote.",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/v/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ001-0165",
+    "originalText": "One fruitful source of badness in paper",
+    "text": "One fruitful source of badness in paper",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 4,
+    "category": "reading",
+    "targets": [
+      "/r/",
+      "/l/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ002-0032",
+    "originalText": "These were: 1. The male debtors' side.",
+    "text": "These were: one. The male debtors' side.",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ005-0261",
+    "originalText": "As a means of securing this uniformity,",
+    "text": "As a means of securing this uniformity,",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ006-0103",
+    "originalText": "The allowance of food was not illiberal,",
+    "text": "The allowance of food was not illiberal,",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 4,
+    "category": "daily_life",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ008-0131",
+    "originalText": "the other he kept between his hands.",
+    "text": "the other he kept between his hands.",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ008-0226",
+    "originalText": "the latter unsexed and brutalized by dissipation,",
+    "text": "the latter unsexed and brutalized by dissipation,",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ009-0086",
+    "originalText": "But why should I repeat the whole?",
+    "text": "But why should I repeat the whole?",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ009-0303",
+    "originalText": "Then came the cost of the gallows,",
+    "text": "Then came the cost of the gallows,",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/l/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ013-0081",
+    "originalText": "Banks and bankers continued to be victimized.",
+    "text": "Banks and bankers continued to be victimized.",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/v/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ013-0106",
+    "originalText": "The inn belonging to Burgess was surrounded",
+    "text": "The inn belonging to Burgess was surrounded",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ015-0091",
+    "originalText": "and to have succeeded in other speculations.",
+    "text": "and to have succeeded in other speculations.",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "/v/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ015-0098",
+    "originalText": "Robson said they were at Kilburn Priory.",
+    "text": "Robson said they were at Kilburn Priory.",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 4,
+    "category": "dialogue",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ017-0042",
+    "originalText": "Palmer's trial caused the most intense excitement.",
+    "text": "Palmer's trial caused the most intense excitement.",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ018-0319",
+    "originalText": "A second was nevertheless set on foot,",
+    "text": "A second was nevertheless set on foot,",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "/v/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ018-0337",
+    "originalText": "of Good, and Greenacre, and Catherine Hayes.",
+    "text": "of Good, and Greenacre, and Catherine Hayes.",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 4,
+    "category": "emotions",
+    "targets": [
+      "/r/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ018-0361",
+    "originalText": "tampered with, and returned to the shop.",
+    "text": "tampered with, and returned to the shop.",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ023-0098",
+    "originalText": "And two other justices agreed with him.",
+    "text": "And two other justices agreed with him.",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "consonant_linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ023-0104",
+    "originalText": "And two other justices agreed with him.",
+    "text": "And two other justices agreed with him.",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "consonant_linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ024-0024",
+    "originalText": "Why was the age fixed at seventy?",
+    "text": "Why was the age fixed at seventy?",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/v/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ024-0134",
+    "originalText": "Second, because it will provide a reinvigorated",
+    "text": "Second, because it will provide a reinvigorated",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "/v/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ025-0041",
+    "originalText": "and carbonic acid containing carbon and oxygen.",
+    "text": "and carbonic acid containing carbon and oxygen.",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ025-0091",
+    "originalText": "as it was current among contemporary chemists.",
+    "text": "as it was current among contemporary chemists.",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ027-0137",
+    "originalText": "\"It is an observable fact,\" says Romanes,",
+    "text": "\"It is an observable fact,\" says Romanes,",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "/v/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ028-0175",
+    "originalText": "but they add little to our knowledge.",
+    "text": "but they add little to our knowledge.",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ029-0063",
+    "originalText": "discussed in chapter 6 of this report.",
+    "text": "discussed in chapter six of this report.",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ029-0113",
+    "originalText": "gave more people an opportunity to participate.",
+    "text": "gave more people an opportunity to participate.",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 4,
+    "category": "people",
+    "targets": [
+      "/r/",
+      "/l/",
+      "/v/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ031-0094",
+    "originalText": "and you have to establish adequate circulation.",
+    "text": "and you have to establish adequate circulation.",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "/v/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ031-0120",
+    "originalText": "While the second operation was in progress,",
+    "text": "While the second operation was in progress,",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ032-0266",
+    "originalText": "Paul M. Stombaugh, of the FBI Laboratory,",
+    "text": "Paul M. Stombaugh, of the FBI Laboratory,",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ034-0151",
+    "originalText": "of what he said on November 22.",
+    "text": "of what he said on November twenty-two.",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 4,
+    "category": "dialogue",
+    "targets": [
+      "/r/",
+      "/v/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ035-0070",
+    "originalText": "Truly stood in front of the building.",
+    "text": "Truly stood in front of the building.",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ036-0003",
+    "originalText": "The Killing of Patrolman J. D. Tippit",
+    "text": "The Killing of Patrolman J. D. Tippit",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ036-0207",
+    "originalText": "The suspect was described as a, quote,",
+    "text": "The suspect was described as a, quote,",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ039-0170",
+    "originalText": "and 8.25 seconds respectively.",
+    "text": "and eight point two five seconds respectively.",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "/v/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ040-0153",
+    "originalText": "Dr. Hartogs summarized his report by stating:",
+    "text": "Dr. Hartogs summarized his report by stating:",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "consonant_linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ042-0040",
+    "originalText": "He complained in his letter about segregation,",
+    "text": "He complained in his letter about segregation,",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 4,
+    "category": "reading",
+    "targets": [
+      "/r/",
+      "/l/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ042-0059",
+    "originalText": "Despite this commitment to the Soviet Union",
+    "text": "Despite this commitment to the Soviet Union",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/v/",
+      "consonant_linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ042-0104",
+    "originalText": "After he returned to the United States",
+    "text": "After he returned to the United States",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ042-0144",
+    "originalText": "After the assassination she wrote that, quote,",
+    "text": "After the assassination she wrote that, quote,",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ045-0037",
+    "originalText": "after his recent rebuffs in Mexico City",
+    "text": "after his recent rebuffs in Mexico City",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/f/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ046-0014",
+    "originalText": "at the time of President Kennedy's assassination.",
+    "text": "at the time of President Kennedy's assassination.",
+    "wordCount": 7,
+    "duration": 2.8,
+    "complexity": 4,
+    "category": "time",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ009-0273",
+    "originalText": "two supporting his body and two his legs.",
+    "text": "two supporting his body and two his legs.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 2,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ014-0183",
+    "originalText": "meaning to kill him and rifle the shop.",
+    "text": "meaning to kill him and rifle the shop.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 2,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ015-0159",
+    "originalText": "In his person he was neat and fastidious;",
+    "text": "In his person he was neat and fastidious;",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 2,
+    "category": "people",
+    "targets": [
+      "/r/",
+      "/f/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ016-0050",
+    "originalText": "His next job was to descend outside Newgate.",
+    "text": "His next job was to descend outside Newgate.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 2,
+    "category": "business",
+    "targets": [
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ018-0182",
+    "originalText": "and no more bodies were to be bought",
+    "text": "and no more bodies were to be bought",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 2,
+    "category": "general",
+    "targets": [
+      "/r/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ020-0066",
+    "originalText": "One quart and a cup of flour sifted.",
+    "text": "One quart and a cup of flour sifted.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 2,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ021-0076",
+    "originalText": "could not be brought about in one year.",
+    "text": "could not be brought about in one year.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 2,
+    "category": "time",
+    "targets": [
+      "/r/",
+      "/l/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ022-0131",
+    "originalText": "If you will help, this can be done.",
+    "text": "If you will help, this can be done.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 2,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/l/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ023-0037",
+    "originalText": "not after long years of debate, but now.",
+    "text": "not after long years of debate, but now.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 2,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ028-0123",
+    "originalText": "I dug its moat to the water level.",
+    "text": "I dug its moat to the water level.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 2,
+    "category": "daily_life",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ037-0195",
+    "originalText": "The order was signed in ink by, quote,",
+    "text": "The order was signed in ink by, quote,",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 2,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "consonant_linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ038-0155",
+    "originalText": "The next day, Oswald added to his story.",
+    "text": "The next day, Oswald added to his story.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 2,
+    "category": "time",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ039-0205",
+    "originalText": "5.6, and 6.5 seconds.",
+    "text": "five point six, and six point five seconds.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 2,
+    "category": "general",
+    "targets": [
+      "/v/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ045-0170",
+    "originalText": "it became too difficult to wash by hand.",
+    "text": "it became too difficult to wash by hand.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 2,
+    "category": "general",
+    "targets": [
+      "/l/",
+      "/f/",
+      "consonant_linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ047-0188",
+    "originalText": "Had you planned any steps beyond that point?",
+    "text": "Had you planned any steps beyond that point?",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 2,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/l/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ004-0194",
+    "originalText": "No irons were worn except as a punishment.",
+    "text": "No irons were worn except as a punishment.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ005-0207",
+    "originalText": "Kidderminster had a prison, one damp chill room,",
+    "text": "Kidderminster had a prison, one damp chill room,",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 3,
+    "category": "home",
+    "targets": [
+      "/r/",
+      "/l/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ006-0145",
+    "originalText": "He could indulge in snuff if a snuff-taker,",
+    "text": "He could indulge in snuff if a snuff-taker,",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ007-0191",
+    "originalText": "has been productive of at least some advantage,",
+    "text": "has been productive of at least some advantage,",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "/v/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ010-0131",
+    "originalText": "Come, old cock-of-wax, it will soon be over.",
+    "text": "Come, old cock-of-wax, it will soon be over.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 3,
+    "category": "movement",
+    "targets": [
+      "/r/",
+      "/l/",
+      "/v/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ013-0064",
+    "originalText": "Barber, it was said, became aware of this,",
+    "text": "Barber, it was said, became aware of this,",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 3,
+    "category": "dialogue",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ013-0120",
+    "originalText": "whom he had shown over the plate closet.",
+    "text": "whom he had shown over the plate closet.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ013-0124",
+    "originalText": "who belonged to five good London clubs --",
+    "text": "who belonged to five good London clubs --",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 3,
+    "category": "emotions",
+    "targets": [
+      "/l/",
+      "/v/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ013-0211",
+    "originalText": "\"What are you doing here?\" asked his lordship.",
+    "text": "\"What are you doing here?\" asked his lordship.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 3,
+    "category": "dialogue",
+    "targets": [
+      "/r/",
+      "/l/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ014-0178",
+    "originalText": "His offense was the murder of Richard Cope,",
+    "text": "His offense was the murder of Richard Cope,",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ014-0250",
+    "originalText": "after they had been cashed by the bank.",
+    "text": "after they had been cashed by the bank.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ014-0288",
+    "originalText": "That same evening he committed suicide in Newgate.",
+    "text": "That same evening he committed suicide in Newgate.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 3,
+    "category": "time",
+    "targets": [
+      "/θ/ or /ð/",
+      "/v/",
+      "consonant_linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ015-0030",
+    "originalText": "The bank had been conducted on false principles;",
+    "text": "The bank had been conducted on false principles;",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ018-0105",
+    "originalText": "He, like Saward, was an artist in penmanship.",
+    "text": "He, like Saward, was an artist in penmanship.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ018-0159",
+    "originalText": "This was all the police wanted to know.",
+    "text": "This was all the police wanted to know.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 3,
+    "category": "thinking",
+    "targets": [
+      "/θ/ or /ð/",
+      "/l/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ019-0022",
+    "originalText": "On the other hand, it must be admitted",
+    "text": "On the other hand, it must be admitted",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ020-0063",
+    "originalText": "They are even better when cold than hot.",
+    "text": "They are even better when cold than hot.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ020-0071",
+    "originalText": "One tablespoonful of butter, just melted, not hot.",
+    "text": "One tablespoonful of butter, just melted, not hot.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ020-0086",
+    "originalText": "Hot rolls and muffins should never be cut.",
+    "text": "Hot rolls and muffins should never be cut.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "/v/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ022-0005",
+    "originalText": "It has made and is making distinct progress.",
+    "text": "It has made and is making distinct progress.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ022-0062",
+    "originalText": "It proposes, by means of old age pensions,",
+    "text": "It proposes, by means of old age pensions,",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ023-0005",
+    "originalText": "I take this means of saying \"thank you.\"",
+    "text": "I take this means of saying \"thank you.\"",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/f/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ024-0069",
+    "originalText": "Thus a sound public policy has been defeated.",
+    "text": "Thus a sound public policy has been defeated.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/l/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ024-0140",
+    "originalText": "It is my purpose to restore that balance.",
+    "text": "It is my purpose to restore that balance.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ027-0112",
+    "originalText": "How, then, are they to be accounted for?",
+    "text": "How, then, are they to be accounted for?",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ030-0165",
+    "originalText": "which caused her to look to her right.",
+    "text": "which caused her to look to her right.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "consonant_linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ032-0056",
+    "originalText": "bearing serial number C2766.",
+    "text": "bearing serial number C two seven six six.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "/v/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ035-0150",
+    "originalText": "As she approached her desk, she saw Oswald.",
+    "text": "As she approached her desk, she saw Oswald.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "consonant_linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ036-0088",
+    "originalText": "and told him a similar story to Craig's.",
+    "text": "and told him a similar story to Craig's.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 3,
+    "category": "dialogue",
+    "targets": [
+      "/r/",
+      "/l/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ038-0199",
+    "originalText": "11. If I am alive and taken prisoner,",
+    "text": "eleven. If I am alive and taken prisoner,",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "/v/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ038-0297",
+    "originalText": "A study of the bus routes indicates that",
+    "text": "A study of the bus routes indicates that",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 3,
+    "category": "thinking",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ039-0113",
+    "originalText": "as a, quote, rather poor shot, end quote.",
+    "text": "as a, quote, rather poor shot, end quote.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ043-0091",
+    "originalText": "He was not able to produce photographic work",
+    "text": "He was not able to produce photographic work",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 3,
+    "category": "business",
+    "targets": [
+      "/r/",
+      "/l/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ045-0098",
+    "originalText": "Nobody said anything good about him. End quote.",
+    "text": "Nobody said anything good about him. End quote.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 3,
+    "category": "dialogue",
+    "targets": [
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ045-0173",
+    "originalText": "Question: What did you say to that? Answer:",
+    "text": "Question: What did you say to that? Answer:",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ045-0212",
+    "originalText": "this time concerning his use of an alias.",
+    "text": "this time concerning his use of an alias.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 3,
+    "category": "time",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ047-0109",
+    "originalText": "When Quigley returned to his office, he learned",
+    "text": "When Quigley returned to his office, he learned",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 3,
+    "category": "business",
+    "targets": [
+      "/r/",
+      "/l/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ048-0013",
+    "originalText": "he indicated that he had learned his lesson,",
+    "text": "he indicated that he had learned his lesson,",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ049-0036",
+    "originalText": "and by the passengers in the jump seats.",
+    "text": "and by the passengers in the jump seats.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ050-0157",
+    "originalText": "On the basis of such a feasibility study,",
+    "text": "On the basis of such a feasibility study,",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 3,
+    "category": "thinking",
+    "targets": [
+      "/θ/ or /ð/",
+      "/l/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ050-0255",
+    "originalText": "This no longer appears to be the case.",
+    "text": "This no longer appears to be the case.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 3,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ001-0179",
+    "originalText": "even when the woodcuts are very rude indeed,",
+    "text": "even when the woodcuts are very rude indeed,",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/v/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ002-0023",
+    "originalText": "On the female side matters were much worse;",
+    "text": "On the female side matters were much worse;",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ003-0067",
+    "originalText": "in the then existing state of the law,",
+    "text": "in the then existing state of the law,",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/l/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ004-0114",
+    "originalText": "King's evidences were also to be lodged apart.",
+    "text": "King's evidences were also to be lodged apart.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "/v/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ004-0123",
+    "originalText": "sixty-eight had only two divisions, and so on.",
+    "text": "sixty-eight had only two divisions, and so on.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/l/",
+      "/v/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ005-0156",
+    "originalText": "in others meat, soup, gruel, beer were given.",
+    "text": "in others meat, soup, gruel, beer were given.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "/v/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ005-0247",
+    "originalText": "Mr. Samuel Hoare was examined by this committee",
+    "text": "Mr. Samuel Hoare was examined by this committee",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ006-0066",
+    "originalText": "In the middle yard it was still worse.",
+    "text": "In the middle yard it was still worse.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ006-0083",
+    "originalText": "\"So great is the authority exercised by him,",
+    "text": "\"So great is the authority exercised by him,",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ007-0105",
+    "originalText": "counsel for the two M.P.'s, was also concerned.",
+    "text": "counsel for the two M.P.'s, was also concerned.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ007-0169",
+    "originalText": "this picture of the existing state of Newgate",
+    "text": "this picture of the existing state of Newgate",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ008-0009",
+    "originalText": "But the Old Bailey was not exclusively used;",
+    "text": "But the Old Bailey was not exclusively used;",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/l/",
+      "/v/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ008-0159",
+    "originalText": "Very soon women began to scream with terror;",
+    "text": "Very soon women began to scream with terror;",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/v/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ009-0219",
+    "originalText": "A clause was inserted to the effect that",
+    "text": "A clause was inserted to the effect that",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ009-0301",
+    "originalText": "who deserted, and was pursued, but without success.",
+    "text": "who deserted, and was pursued, but without success.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ010-0044",
+    "originalText": "The present Queen very soon after her accession",
+    "text": "The present Queen very soon after her accession",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/v/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ010-0141",
+    "originalText": "he was generally supposed to be a surgeon.",
+    "text": "he was generally supposed to be a surgeon.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ010-0169",
+    "originalText": "sometimes in the Strand, or the West End.",
+    "text": "sometimes in the Strand, or the West End.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ010-0288",
+    "originalText": "deemed valid as any palliation of his offense.",
+    "text": "deemed valid as any palliation of his offense.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/l/",
+      "/v/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ011-0036",
+    "originalText": "but the result in both cases was unfavorable.",
+    "text": "but the result in both cases was unfavorable.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ011-0266",
+    "originalText": "The money went after her to her children.",
+    "text": "The money went after her to her children.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ013-0060",
+    "originalText": "In the first a maiden lady, Miss Slack,",
+    "text": "In the first a maiden lady, Miss Slack,",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ013-0097",
+    "originalText": "as soon as that gentleman was referred to.",
+    "text": "as soon as that gentleman was referred to.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ013-0258",
+    "originalText": "The poor creature was never seen again alive.",
+    "text": "The poor creature was never seen again alive.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ013-0267",
+    "originalText": "He made a rambling defense, ending by saying,",
+    "text": "He made a rambling defense, ending by saying,",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ014-0003",
+    "originalText": "The cries of his victim, a Mr. Delarue,",
+    "text": "The cries of his victim, a Mr. Delarue,",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ014-0115",
+    "originalText": "and they had given information to the police.",
+    "text": "and they had given information to the police.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ018-0255",
+    "originalText": "The case was easily and rapidly disposed of.",
+    "text": "The case was easily and rapidly disposed of.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ019-0269",
+    "originalText": "More animal food was given than was necessary.",
+    "text": "More animal food was given than was necessary.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 4,
+    "category": "daily_life",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ021-0174",
+    "originalText": "England has her peculiarities and we have ours",
+    "text": "England has her peculiarities and we have ours",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "/v/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ021-0176",
+    "originalText": "Did England let nature take her course? No.",
+    "text": "Did England let nature take her course? No.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ021-0193",
+    "originalText": "All of these cries have been heard before.",
+    "text": "All of these cries have been heard before.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ023-0122",
+    "originalText": "It was said in last year's Democratic platform,",
+    "text": "It was said in last year's Democratic platform,",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 4,
+    "category": "dialogue",
+    "targets": [
+      "/r/",
+      "/l/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ025-0107",
+    "originalText": "They absorb oxygen and give out carbonic acid.",
+    "text": "They absorb oxygen and give out carbonic acid.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/v/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ026-0101",
+    "originalText": "The causes of this ascent are not clear,",
+    "text": "The causes of this ascent are not clear,",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ027-0126",
+    "originalText": "is it a worthy conception of Deity that,",
+    "text": "is it a worthy conception of Deity that,",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ027-0159",
+    "originalText": "\"It is well known,\" likewise comments Le Conte,",
+    "text": "\"It is well known,\" likewise comments Le Conte,",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/l/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ028-0265",
+    "originalText": "When tidings reached Darius of what had happened,",
+    "text": "When tidings reached Darius of what had happened,",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/f/",
+      "consonant_linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ028-0342",
+    "originalText": "Thus was Babylon taken for the second time.",
+    "text": "Thus was Babylon taken for the second time.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 4,
+    "category": "time",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ028-0508",
+    "originalText": "others have been taken to the Berlin Museum.",
+    "text": "others have been taken to the Berlin Museum.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ029-0090",
+    "originalText": "were deployed in and around the Trade Mart.",
+    "text": "were deployed in and around the Trade Mart.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ031-0117",
+    "originalText": "assisted by Drs. William Osborne and John Parker.",
+    "text": "assisted by Drs. William Osborne and John Parker.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ032-0023",
+    "originalText": "to Klein's Sporting Goods Co., of Chicago, Illinois.",
+    "text": "to Klein's Sporting Goods Co., of Chicago, Illinois.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ033-0122",
+    "originalText": "Mrs. Randle said, when shown the paper bag,",
+    "text": "Mrs. Randle said, when shown the paper bag,",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 4,
+    "category": "dialogue",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ034-0215",
+    "originalText": "which entered the back of the President's neck.",
+    "text": "which entered the back of the President's neck.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ035-0053",
+    "originalText": "The man turned and walked back toward Baker.",
+    "text": "The man turned and walked back toward Baker.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 4,
+    "category": "people",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ035-0068",
+    "originalText": "until Baker came upon Oswald in the lunchroom.",
+    "text": "until Baker came upon Oswald in the lunchroom.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ035-0093",
+    "originalText": "On the basis of this time test, therefore,",
+    "text": "On the basis of this time test, therefore,",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 4,
+    "category": "time",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ037-0061",
+    "originalText": "and having, quote, somewhat bushy, end quote, hair.",
+    "text": "and having, quote, somewhat bushy, end quote, hair.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/v/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ037-0164",
+    "originalText": "All four bullets were fired from a weapon",
+    "text": "All four bullets were fired from a weapon",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ038-0051",
+    "originalText": "Two patrons of the theatre and John Brewer",
+    "text": "Two patrons of the theatre and John Brewer",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ038-0159",
+    "originalText": "Jarman did talk to Oswald that morning: Quote,",
+    "text": "Jarman did talk to Oswald that morning: Quote,",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 4,
+    "category": "time",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ039-0225",
+    "originalText": "Based on the known facts of the assassination,",
+    "text": "Based on the known facts of the assassination,",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/f/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ040-0118",
+    "originalText": "and threatened to use it on Mrs. Pic.",
+    "text": "and threatened to use it on Mrs. Pic.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ042-0039",
+    "originalText": "economic system and plans for war, end quote.",
+    "text": "economic system and plans for war, end quote.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ044-0142",
+    "originalText": "of each of his changes of mailing address.",
+    "text": "of each of his changes of mailing address.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/l/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ045-0155",
+    "originalText": "Question: Did you say anything to him then?",
+    "text": "Question: Did you say anything to him then?",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "linking"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ046-0188",
+    "originalText": "In summary, at the time of the assassination",
+    "text": "In summary, at the time of the assassination",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 4,
+    "category": "time",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ048-0156",
+    "originalText": "and suggested the desirability of such a statement.",
+    "text": "and suggested the desirability of such a statement.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ048-0223",
+    "originalText": "After the President had retired at his hotel,",
+    "text": "After the President had retired at his hotel,",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ049-0130",
+    "originalText": "The Secret Service must rely in large part",
+    "text": "The Secret Service must rely in large part",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/θ/ or /ð/",
+      "/r/",
+      "/l/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  },
+  {
+    "id": "LJ050-0025",
+    "originalText": "or from which it derives assistance and support.",
+    "text": "or from which it derives assistance and support.",
+    "wordCount": 8,
+    "duration": 3.2,
+    "complexity": 4,
+    "category": "general",
+    "targets": [
+      "/r/",
+      "/v/",
+      "/f/"
+    ],
+    "japanese": null,
+    "pronunciation": null,
+    "tips": null
+  }
+]

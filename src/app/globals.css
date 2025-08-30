@@ -1,0 +1,201 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Storybook-inspired custom styles */
+@layer base {
+  body {
+    @apply bg-gradient-to-br from-amber-50 via-orange-50 to-yellow-50;
+    font-family: Georgia, 'Times New Roman', serif;
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold;
+    color: #8B4513; /* Warm brown for headings */
+  }
+}
+
+@layer components {
+  /* App page style */
+  .app-page {
+    @apply min-h-screen;
+  }
+
+  /* Storybook card container */
+  .card-container {
+    @apply bg-gradient-to-br from-amber-50 to-orange-100;
+    @apply border-2 border-amber-200;
+    @apply shadow-lg;
+    @apply rounded-xl;
+    @apply relative;
+    background-image: 
+      radial-gradient(circle at 20% 80%, rgba(251, 191, 36, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(245, 158, 11, 0.1) 0%, transparent 50%);
+  }
+
+  /* Storybook button styles */
+  .primary-btn {
+    @apply bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-600 hover:to-cyan-600;
+    @apply text-white font-semibold;
+    @apply px-6 py-3 rounded-lg;
+    @apply shadow-md hover:shadow-lg;
+    @apply transition-all duration-300;
+    @apply active:scale-95;
+    @apply border-2 border-teal-400;
+    transform: rotate(-0.5deg);
+  }
+
+  .primary-btn:hover {
+    transform: rotate(0deg) scale(1.02);
+  }
+
+  .secondary-btn {
+    @apply bg-gradient-to-r from-orange-100 to-amber-100 hover:from-orange-200 hover:to-amber-200;
+    @apply text-amber-800 font-medium;
+    @apply px-6 py-3 rounded-lg;
+    @apply border-2 border-orange-200;
+    @apply transition-all duration-300;
+    @apply active:scale-95;
+    @apply shadow-sm hover:shadow-md;
+    transform: rotate(0.3deg);
+  }
+
+  .secondary-btn:hover {
+    transform: rotate(0deg) scale(1.02);
+  }
+
+  /* Recording button special style */
+  .record-btn {
+    @apply bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-600 hover:to-cyan-600;
+    @apply text-white font-bold;
+    @apply px-8 py-4 rounded-full;
+    @apply shadow-xl hover:shadow-2xl;
+    @apply transition-all duration-300;
+    @apply active:scale-95;
+    @apply border-2 border-teal-400;
+    @apply animate-gentle-bounce;
+    transform: rotate(-1deg);
+  }
+
+  .record-btn:hover {
+    transform: rotate(0deg) scale(1.05);
+  }
+
+  .record-btn.recording {
+    @apply from-teal-600 to-cyan-600;
+    @apply animate-wiggle;
+    @apply shadow-teal-300;
+    transform: rotate(1deg);
+  }
+
+  /* Phrase display card */
+  .phrase-card {
+    @apply bg-gradient-to-br from-yellow-50 to-orange-50;
+    @apply border-2 border-orange-200;
+    @apply rounded-xl;
+    @apply p-4 sm:p-6 lg:p-8 shadow-lg;
+    @apply relative;
+    background-image: 
+      radial-gradient(circle at 30% 20%, rgba(251, 191, 36, 0.1) 0%, transparent 40%),
+      radial-gradient(circle at 70% 80%, rgba(245, 158, 11, 0.1) 0%, transparent 40%);
+  }
+
+  /* Score display */
+  .score-excellent {
+    @apply text-teal-700 bg-teal-50 border border-teal-200;
+  }
+
+  .score-good {
+    @apply text-cyan-700 bg-cyan-50 border border-cyan-200;
+  }
+
+  .score-needs-work {
+    @apply text-orange-700 bg-orange-50 border border-orange-200;
+  }
+
+  /* Subtitle colors for pronunciation feedback */
+  .word-perfect {
+    @apply text-teal-700 bg-teal-100 px-2 py-1 rounded-md font-medium;
+  }
+
+  .word-good {
+    @apply text-cyan-700 bg-cyan-100 px-2 py-1 rounded-md font-medium;
+  }
+
+  .word-warning {
+    @apply text-orange-700 bg-orange-100 px-2 py-1 rounded-md font-medium;
+  }
+
+  .word-error {
+    @apply text-red-700 bg-red-100 px-2 py-1 rounded-md font-medium;
+  }
+
+  /* Stamp/streak UI */
+  .stamp {
+    @apply w-16 h-16 rounded-full;
+    @apply bg-gradient-to-br from-honey-300 to-honey-500;
+    @apply border-4 border-forest-400;
+    @apply flex items-center justify-center;
+    @apply shadow-storybook;
+    @apply text-forest-800 font-bold text-xl;
+    @apply animate-gentle-bounce;
+    transform: rotate(5deg);
+  }
+
+  .stamp.earned {
+    @apply from-forest-300 to-forest-500;
+    @apply border-honey-400;
+    @apply text-cream-50;
+  }
+
+  /* Floating elements */
+  .floating {
+    @apply animate-gentle-bounce;
+  }
+
+  .floating:nth-child(2n) {
+    animation-delay: 1s;
+  }
+
+  .floating:nth-child(3n) {
+    animation-delay: 2s;
+  }
+
+  /* Page transitions */
+  .fade-in {
+    animation: fadeIn 0.8s ease-out forwards;
+  }
+
+  .slide-up {
+    animation: slideUp 0.6s ease-out forwards;
+  }
+
+  .scale-in {
+    animation: scaleIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+  }
+
+  /* Stagger animation delays */
+  .stagger-1 { animation-delay: 0.1s; }
+  .stagger-2 { animation-delay: 0.2s; }
+  .stagger-3 { animation-delay: 0.3s; }
+  .stagger-4 { animation-delay: 0.4s; }
+
+  /* Interactive elements */
+  .interactive:hover {
+    transform: translateY(-2px) rotate(-0.5deg);
+    @apply shadow-lg;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Paper texture overlay */
+  .paper-overlay::before {
+    content: '';
+    @apply absolute inset-0 pointer-events-none;
+    background-image: 
+      radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(255, 177, 153, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 40% 40%, rgba(255, 206, 84, 0.1) 0%, transparent 50%);
+    mix-blend-mode: multiply;
+  }
+}
