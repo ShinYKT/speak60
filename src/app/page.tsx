@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react'
 import ProgressTracker from '@/components/ProgressTracker'
 import LessonModal from '@/components/LessonModal'
 import UpgradeModal from '@/components/UpgradeModal'
-import AnonymousUserDebug from '@/components/AnonymousUserDebug'
+// import AnonymousUserDebug from '@/components/AnonymousUserDebug' // デバッグパネル一時非表示中
 import { AppState, Phrase, ScoringResult, UserProgress } from '@/types'
 import { 
   getOrInitializeProgress, 
@@ -230,10 +230,17 @@ export default function Home() {
 
   return (
     <div className="max-w-4xl mx-auto space-y-4">
-      {/* Development Debug Panel */}
-      {process.env.NODE_ENV === 'development' && (
-        <AnonymousUserDebug />
-      )}
+      {/* Development Debug Panel - TEMPORARILY HIDDEN */}
+      {/* 
+        Anonymous User Debug Panel - コメントアウト中
+        開発時のユーザー状態デバッグ用パネル
+        匿名ユーザーID、フィンガープリント、試行回数、リセット機能等を提供
+        必要時に以下のコメントを解除して再表示可能:
+        
+        {process.env.NODE_ENV === 'development' && (
+          <AnonymousUserDebug />
+        )}
+      */}
 
       
       {/* Progress Tracker */}
@@ -245,6 +252,22 @@ export default function Home() {
         onResetProgress={handleResetProgress}
         onNavigateToDay={handleNavigateToDay}
       />
+
+      {/* Navigation to Vocabulary - Hidden on mobile (footer nav handles this) */}
+      <div className="card-container p-4 hidden md:block">
+        <div className="flex justify-between items-center">
+          <div>
+            <h3 className="font-semibold text-amber-900">英単語帳</h3>
+            <p className="text-sm text-amber-700">基本的な英単語を音声付きで学習しよう</p>
+          </div>
+          <a 
+            href="/vocabulary"
+            className="px-4 py-2 bg-amber-500 text-white rounded-lg hover:bg-amber-600 transition-colors"
+          >
+            英単語帳を開く
+          </a>
+        </div>
+      </div>
 
       {/* Main Action Card */}
       <div className="card-container p-6 sm:p-8">
