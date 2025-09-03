@@ -1,0 +1,2489 @@
+[
+  {
+    "word": "the",
+    "phonetic": "/ðə/",
+    "sfi_rank": 1,
+    "sfi_score": 87.85,
+    "frequency": 60910,
+    "difficulty": "beginner",
+    "category": "function",
+    "meanings": [
+      {
+        "part_of_speech": "article",
+        "definition": "Used to refer to a specific person or thing that is known to the speaker and listener",
+        "definition_japanese": "話し手と聞き手の両方が知っている特定の人や物を指すのに使われる",
+        "examples": [
+          {
+            "english": "The cat is sleeping on the bed.",
+            "japanese": "猫がベッドで寝ています。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "function_word"]
+  },
+  {
+    "word": "be",
+    "phonetic": "/biː/",
+    "sfi_rank": 2,
+    "sfi_score": 86.86,
+    "frequency": 48575,
+    "difficulty": "beginner",
+    "category": "verb",
+    "meanings": [
+      {
+        "part_of_speech": "verb",
+        "definition": "To exist, occur, or have the quality specified",
+        "definition_japanese": "存在する、起こる、または指定された性質を持つ",
+        "examples": [
+          {
+            "english": "I want to be a teacher.",
+            "japanese": "私は先生になりたいです。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "irregular_verb"]
+  },
+  {
+    "word": "and",
+    "phonetic": "/ænd/",
+    "sfi_rank": 3,
+    "sfi_score": 84.88,
+    "frequency": 30789,
+    "difficulty": "beginner",
+    "category": "conjunction",
+    "meanings": [
+      {
+        "part_of_speech": "conjunction",
+        "definition": "Used to connect words, phrases, or clauses",
+        "definition_japanese": "語、句、または節をつなぐために使われる",
+        "examples": [
+          {
+            "english": "I like coffee and tea.",
+            "japanese": "私はコーヒーとお茶が好きです。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "function_word"]
+  },
+  {
+    "word": "of",
+    "phonetic": "/əv/",
+    "sfi_rank": 4,
+    "sfi_score": 84.79,
+    "frequency": 30126,
+    "difficulty": "beginner",
+    "category": "preposition",
+    "meanings": [
+      {
+        "part_of_speech": "preposition",
+        "definition": "Expressing the relationship between a part and a whole",
+        "definition_japanese": "部分と全体の関係を表す",
+        "examples": [
+          {
+            "english": "The color of the sky is blue.",
+            "japanese": "空の色は青です。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "function_word"]
+  },
+  {
+    "word": "to",
+    "phonetic": "/tuː/",
+    "sfi_rank": 5,
+    "sfi_score": 84.66,
+    "frequency": 29272,
+    "difficulty": "beginner",
+    "category": "preposition",
+    "meanings": [
+      {
+        "part_of_speech": "preposition",
+        "definition": "Expressing direction or movement toward a point",
+        "definition_japanese": "ある地点への方向や動きを表す",
+        "examples": [
+          {
+            "english": "I'm going to school.",
+            "japanese": "学校に行きます。"
+          }
+        ]
+      },
+      {
+        "part_of_speech": "particle",
+        "definition": "Used with the base form of a verb to indicate the infinitive",
+        "definition_japanese": "動詞の原形と一緒に使って不定詞を示す",
+        "examples": [
+          {
+            "english": "I want to learn English.",
+            "japanese": "英語を学びたいです。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "function_word"]
+  },
+  {
+    "word": "a",
+    "phonetic": "/eɪ/",
+    "sfi_rank": 6,
+    "sfi_score": 84.45,
+    "frequency": 27872,
+    "difficulty": "beginner",
+    "category": "article",
+    "meanings": [
+      {
+        "part_of_speech": "article",
+        "definition": "Used before a singular noun that is not specific",
+        "definition_japanese": "特定でない単数名詞の前に使われる",
+        "examples": [
+          {
+            "english": "I saw a bird in the garden.",
+            "japanese": "庭で鳥を見ました。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "function_word"]
+  },
+  {
+    "word": "in",
+    "phonetic": "/ɪn/",
+    "sfi_rank": 7,
+    "sfi_score": 83.25,
+    "frequency": 21142,
+    "difficulty": "beginner",
+    "category": "preposition",
+    "meanings": [
+      {
+        "part_of_speech": "preposition",
+        "definition": "Expressing location or position within something",
+        "definition_japanese": "何かの中の位置や場所を表す",
+        "examples": [
+          {
+            "english": "The book is in my bag.",
+            "japanese": "本は私のかばんの中にあります。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "function_word"]
+  },
+  {
+    "word": "have",
+    "phonetic": "/hæv/",
+    "sfi_rank": 8,
+    "sfi_score": 81.53,
+    "frequency": 14210,
+    "difficulty": "beginner",
+    "category": "verb",
+    "meanings": [
+      {
+        "part_of_speech": "verb",
+        "definition": "To possess, own, or hold",
+        "definition_japanese": "所有する、持つ",
+        "examples": [
+          {
+            "english": "I have a new phone.",
+            "japanese": "新しい電話を持っています。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "irregular_verb"]
+  },
+  {
+    "word": "it",
+    "phonetic": "/ɪt/",
+    "sfi_rank": 9,
+    "sfi_score": 81.39,
+    "frequency": 13772,
+    "difficulty": "beginner",
+    "category": "pronoun",
+    "meanings": [
+      {
+        "part_of_speech": "pronoun",
+        "definition": "Used to refer to a thing, animal, or situation previously mentioned",
+        "definition_japanese": "以前に言及された物、動物、または状況を指すのに使われる",
+        "examples": [
+          {
+            "english": "I found my keys. It was under the table.",
+            "japanese": "鍵を見つけました。テーブルの下にありました。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "pronoun"]
+  },
+  {
+    "word": "you",
+    "phonetic": "/juː/",
+    "sfi_rank": 10,
+    "sfi_score": 81.08,
+    "frequency": 12810,
+    "difficulty": "beginner",
+    "category": "pronoun",
+    "meanings": [
+      {
+        "part_of_speech": "pronoun",
+        "definition": "Used to refer to the person or people being addressed",
+        "definition_japanese": "話しかけられている人を指すのに使われる",
+        "examples": [
+          {
+            "english": "How are you today?",
+            "japanese": "今日はいかがですか？"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "pronoun"]
+  },
+  {
+    "word": "he",
+    "phonetic": "/hiː/",
+    "sfi_rank": 11,
+    "sfi_score": 80.42,
+    "frequency": 11017,
+    "difficulty": "beginner",
+    "category": "pronoun",
+    "meanings": [
+      {
+        "part_of_speech": "pronoun",
+        "definition": "Used to refer to a male person or animal previously mentioned",
+        "definition_japanese": "以前に言及された男性の人または動物を指すのに使われる",
+        "examples": [
+          {
+            "english": "John is my friend. He is very kind.",
+            "japanese": "ジョンは私の友人です。彼はとても親切です。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "pronoun"]
+  },
+  {
+    "word": "for",
+    "phonetic": "/fɔːr/",
+    "sfi_rank": 12,
+    "sfi_score": 80.01,
+    "frequency": 10025,
+    "difficulty": "beginner",
+    "category": "preposition",
+    "meanings": [
+      {
+        "part_of_speech": "preposition",
+        "definition": "Indicating the purpose or intended recipient of something",
+        "definition_japanese": "何かの目的や意図された受取人を示す",
+        "examples": [
+          {
+            "english": "This gift is for you.",
+            "japanese": "このプレゼントはあなたのためです。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "function_word"]
+  },
+  {
+    "word": "they",
+    "phonetic": "/ðeɪ/",
+    "sfi_rank": 13,
+    "sfi_score": 79.9,
+    "frequency": 9764,
+    "difficulty": "beginner",
+    "category": "pronoun",
+    "meanings": [
+      {
+        "part_of_speech": "pronoun",
+        "definition": "Used to refer to people, animals, or things previously mentioned",
+        "definition_japanese": "以前に言及された人々、動物、または物を指すのに使われる",
+        "examples": [
+          {
+            "english": "My friends are coming. They will arrive at 6 PM.",
+            "japanese": "友人が来ます。彼らは午後6時に到着します。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "pronoun"]
+  },
+  {
+    "word": "not",
+    "phonetic": "/nɒt/",
+    "sfi_rank": 14,
+    "sfi_score": 79.77,
+    "frequency": 9494,
+    "difficulty": "beginner",
+    "category": "adverb",
+    "meanings": [
+      {
+        "part_of_speech": "adverb",
+        "definition": "Used to form negatives with have, be, will, can, or do",
+        "definition_japanese": "have、be、will、can、doと共に否定形を作るのに使われる",
+        "examples": [
+          {
+            "english": "I do not like vegetables.",
+            "japanese": "野菜が好きではありません。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "function_word"]
+  },
+  {
+    "word": "that",
+    "phonetic": "/ðæt/",
+    "sfi_rank": 15,
+    "sfi_score": 79.37,
+    "frequency": 8653,
+    "difficulty": "beginner",
+    "category": "pronoun",
+    "meanings": [
+      {
+        "part_of_speech": "pronoun",
+        "definition": "Used to identify a specific person or thing observed or heard",
+        "definition_japanese": "観察されたり聞かれたりした特定の人や物を特定するのに使われる",
+        "examples": [
+          {
+            "english": "That is my car.",
+            "japanese": "それは私の車です。"
+          }
+        ]
+      },
+      {
+        "part_of_speech": "conjunction",
+        "definition": "Used to introduce a defining or restrictive clause",
+        "definition_japanese": "定義的または制限的な節を導入するのに使われる",
+        "examples": [
+          {
+            "english": "I believe that you are right.",
+            "japanese": "あなたが正しいと思います。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "function_word"]
+  },
+  {
+    "word": "we",
+    "phonetic": "/wiː/",
+    "sfi_rank": 16,
+    "sfi_score": 79.24,
+    "frequency": 8401,
+    "difficulty": "beginner",
+    "category": "pronoun",
+    "meanings": [
+      {
+        "part_of_speech": "pronoun",
+        "definition": "Used by a speaker to refer to himself or herself and one or more other people",
+        "definition_japanese": "話し手が自分自身と一人以上の他の人を指すのに使われる",
+        "examples": [
+          {
+            "english": "We are going to the park.",
+            "japanese": "私たちは公園に行きます。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "pronoun"]
+  },
+  {
+    "word": "on",
+    "phonetic": "/ɒn/",
+    "sfi_rank": 17,
+    "sfi_score": 78.9,
+    "frequency": 7763,
+    "difficulty": "beginner",
+    "category": "preposition",
+    "meanings": [
+      {
+        "part_of_speech": "preposition",
+        "definition": "In contact with and supported by a surface",
+        "definition_japanese": "表面と接触して支えられている",
+        "examples": [
+          {
+            "english": "The book is on the table.",
+            "japanese": "本はテーブルの上にあります。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "function_word"]
+  },
+  {
+    "word": "with",
+    "phonetic": "/wɪð/",
+    "sfi_rank": 18,
+    "sfi_score": 78.68,
+    "frequency": 7381,
+    "difficulty": "beginner",
+    "category": "preposition",
+    "meanings": [
+      {
+        "part_of_speech": "preposition",
+        "definition": "Accompanied by or in the company of",
+        "definition_japanese": "〜と一緒に、〜を伴って",
+        "examples": [
+          {
+            "english": "I went to the movies with my friend.",
+            "japanese": "友人と一緒に映画を見に行きました。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "function_word"]
+  },
+  {
+    "word": "this",
+    "phonetic": "/ðɪs/",
+    "sfi_rank": 19,
+    "sfi_score": 78.45,
+    "frequency": 7003,
+    "difficulty": "beginner",
+    "category": "pronoun",
+    "meanings": [
+      {
+        "part_of_speech": "pronoun",
+        "definition": "Used to identify a specific person or thing close at hand or being indicated",
+        "definition_japanese": "手の届く場所にある、または示されている特定の人や物を特定するのに使われる",
+        "examples": [
+          {
+            "english": "This is my favorite book.",
+            "japanese": "これは私のお気に入りの本です。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "function_word"]
+  },
+  {
+    "word": "I",
+    "phonetic": "/aɪ/",
+    "sfi_rank": 20,
+    "sfi_score": 78.34,
+    "frequency": 6820,
+    "difficulty": "beginner",
+    "category": "pronoun",
+    "meanings": [
+      {
+        "part_of_speech": "pronoun",
+        "definition": "Used by a speaker to refer to himself or herself",
+        "definition_japanese": "話し手が自分自身を指すのに使われる",
+        "examples": [
+          {
+            "english": "I am a student.",
+            "japanese": "私は学生です。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "pronoun"]
+  },
+  {
+    "word": "do",
+    "phonetic": "/duː/",
+    "sfi_rank": 21,
+    "sfi_score": 78.33,
+    "frequency": 6802,
+    "difficulty": "beginner",
+    "category": "verb",
+    "meanings": [
+      {
+        "part_of_speech": "verb",
+        "definition": "To perform an action or carry out a task",
+        "definition_japanese": "行動を行う、または課題を実行する",
+        "examples": [
+          {
+            "english": "What do you do for work?",
+            "japanese": "お仕事は何をしていますか？"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "irregular_verb", "auxiliary_verb"]
+  },
+  {
+    "word": "as",
+    "phonetic": "/æz/",
+    "sfi_rank": 22,
+    "sfi_score": 78.29,
+    "frequency": 6747,
+    "difficulty": "beginner",
+    "category": "conjunction",
+    "meanings": [
+      {
+        "part_of_speech": "conjunction",
+        "definition": "Used to indicate that something happens during the time when something else is taking place",
+        "definition_japanese": "何か他のことが起こっている間に何かが起こることを示すのに使われる",
+        "examples": [
+          {
+            "english": "As I was walking, it started to rain.",
+            "japanese": "歩いている時に雨が降り始めました。"
+          }
+        ]
+      },
+      {
+        "part_of_speech": "preposition",
+        "definition": "Used to describe the function or character that someone or something has",
+        "definition_japanese": "誰かまたは何かが持つ機能や性格を描写するのに使われる",
+        "examples": [
+          {
+            "english": "He works as a teacher.",
+            "japanese": "彼は教師として働いています。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "function_word"]
+  },
+  {
+    "word": "at",
+    "phonetic": "/æt/",
+    "sfi_rank": 23,
+    "sfi_score": 77.46,
+    "frequency": 5570,
+    "difficulty": "beginner",
+    "category": "preposition",
+    "meanings": [
+      {
+        "part_of_speech": "preposition",
+        "definition": "Expressing location or arrival in a particular place or position",
+        "definition_japanese": "特定の場所や位置での位置や到着を表す",
+        "examples": [
+          {
+            "english": "I will meet you at the station.",
+            "japanese": "駅であなたに会います。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "function_word"]
+  },
+  {
+    "word": "she",
+    "phonetic": "/ʃiː/",
+    "sfi_rank": 24,
+    "sfi_score": 77.16,
+    "frequency": 5195,
+    "difficulty": "beginner",
+    "category": "pronoun",
+    "meanings": [
+      {
+        "part_of_speech": "pronoun",
+        "definition": "Used to refer to a female person or animal previously mentioned",
+        "definition_japanese": "以前に言及された女性の人または動物を指すのに使われる",
+        "examples": [
+          {
+            "english": "Mary is my sister. She is a doctor.",
+            "japanese": "メアリーは私の姉です。彼女は医者です。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "pronoun"]
+  },
+  {
+    "word": "but",
+    "phonetic": "/bʌt/",
+    "sfi_rank": 25,
+    "sfi_score": 77.06,
+    "frequency": 5087,
+    "difficulty": "beginner",
+    "category": "conjunction",
+    "meanings": [
+      {
+        "part_of_speech": "conjunction",
+        "definition": "Used to introduce a phrase or clause contrasting with what has already been mentioned",
+        "definition_japanese": "すでに述べられたこととは対照的な句や節を導入するのに使われる",
+        "examples": [
+          {
+            "english": "I like coffee, but I don't like tea.",
+            "japanese": "コーヒーは好きですが、お茶は好きではありません。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "conjunction"]
+  },
+  {
+    "word": "from",
+    "phonetic": "/frɒm/",
+    "sfi_rank": 26,
+    "sfi_score": 76.63,
+    "frequency": 4598,
+    "difficulty": "beginner",
+    "category": "preposition",
+    "meanings": [
+      {
+        "part_of_speech": "preposition",
+        "definition": "Indicating the point in space at which a journey, motion, or action starts",
+        "definition_japanese": "旅、動き、または行動が始まる空間の点を示す",
+        "examples": [
+          {
+            "english": "I came from Tokyo.",
+            "japanese": "東京から来ました。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "function_word"]
+  },
+  {
+    "word": "by",
+    "phonetic": "/baɪ/",
+    "sfi_rank": 27,
+    "sfi_score": 76.36,
+    "frequency": 4323,
+    "difficulty": "beginner",
+    "category": "preposition",
+    "meanings": [
+      {
+        "part_of_speech": "preposition",
+        "definition": "Indicating the means of achieving something",
+        "definition_japanese": "何かを達成する手段を示す",
+        "examples": [
+          {
+            "english": "I go to work by train.",
+            "japanese": "電車で仕事に行きます。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "function_word"]
+  },
+  {
+    "word": "will",
+    "phonetic": "/wɪl/",
+    "sfi_rank": 28,
+    "sfi_score": 76.23,
+    "frequency": 4195,
+    "difficulty": "beginner",
+    "category": "auxiliary",
+    "meanings": [
+      {
+        "part_of_speech": "auxiliary verb",
+        "definition": "Used to express future tense",
+        "definition_japanese": "未来時制を表すのに使われる",
+        "examples": [
+          {
+            "english": "I will call you tomorrow.",
+            "japanese": "明日あなたに電話します。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "auxiliary_verb", "future"]
+  },
+  {
+    "word": "or",
+    "phonetic": "/ɔːr/",
+    "sfi_rank": 29,
+    "sfi_score": 76.09,
+    "frequency": 4060,
+    "difficulty": "beginner",
+    "category": "conjunction",
+    "meanings": [
+      {
+        "part_of_speech": "conjunction",
+        "definition": "Used to link alternatives",
+        "definition_japanese": "選択肢をつなぐのに使われる",
+        "examples": [
+          {
+            "english": "Would you like coffee or tea?",
+            "japanese": "コーヒーかお茶はいかがですか？"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "conjunction"]
+  },
+  {
+    "word": "say",
+    "phonetic": "/seɪ/",
+    "sfi_rank": 30,
+    "sfi_score": 75.35,
+    "frequency": 3425,
+    "difficulty": "beginner",
+    "category": "verb",
+    "meanings": [
+      {
+        "part_of_speech": "verb",
+        "definition": "To speak words aloud; to express in words",
+        "definition_japanese": "声に出して言葉を話す；言葉で表現する",
+        "examples": [
+          {
+            "english": "What did you say?",
+            "japanese": "何と言いましたか？"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "communication"]
+  },
+  {
+    "word": "go",
+    "phonetic": "/ɡoʊ/",
+    "sfi_rank": 31,
+    "sfi_score": 75.13,
+    "frequency": 3260,
+    "difficulty": "beginner",
+    "category": "verb",
+    "meanings": [
+      {
+        "part_of_speech": "verb",
+        "definition": "To move or travel; to proceed",
+        "definition_japanese": "動く、旅行する；進む",
+        "examples": [
+          {
+            "english": "I go to school every day.",
+            "japanese": "毎日学校に行きます。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "movement", "irregular_verb"]
+  },
+  {
+    "word": "so",
+    "phonetic": "/soʊ/",
+    "sfi_rank": 32,
+    "sfi_score": 75.09,
+    "frequency": 3227,
+    "difficulty": "beginner",
+    "category": "adverb",
+    "meanings": [
+      {
+        "part_of_speech": "adverb",
+        "definition": "To such a great extent",
+        "definition_japanese": "そのような大きな程度に",
+        "examples": [
+          {
+            "english": "The weather is so beautiful today.",
+            "japanese": "今日はとても良い天気です。"
+          }
+        ]
+      },
+      {
+        "part_of_speech": "conjunction",
+        "definition": "Therefore; for that reason",
+        "definition_japanese": "したがって；そのような理由で",
+        "examples": [
+          {
+            "english": "I was tired, so I went to bed early.",
+            "japanese": "疲れていたので、早く寝ました。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "function_word"]
+  },
+  {
+    "word": "all",
+    "phonetic": "/ɔːl/",
+    "sfi_rank": 33,
+    "sfi_score": 75.02,
+    "frequency": 3175,
+    "difficulty": "beginner",
+    "category": "determiner",
+    "meanings": [
+      {
+        "part_of_speech": "determiner",
+        "definition": "Used to refer to the whole quantity or extent of something",
+        "definition_japanese": "何かの全体の量や範囲を指すのに使われる",
+        "examples": [
+          {
+            "english": "All students must attend the meeting.",
+            "japanese": "すべての学生が会議に出席しなければなりません。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "quantifier"]
+  },
+  {
+    "word": "if",
+    "phonetic": "/ɪf/",
+    "sfi_rank": 34,
+    "sfi_score": 74.78,
+    "frequency": 3009,
+    "difficulty": "beginner",
+    "category": "conjunction",
+    "meanings": [
+      {
+        "part_of_speech": "conjunction",
+        "definition": "Used to introduce a conditional clause",
+        "definition_japanese": "条件節を導入するのに使われる",
+        "examples": [
+          {
+            "english": "If it rains, I will stay home.",
+            "japanese": "雨が降ったら、家にいます。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "conditional"]
+  },
+  {
+    "word": "one",
+    "phonetic": "/wʌn/",
+    "sfi_rank": 35,
+    "sfi_score": 74.77,
+    "frequency": 2997,
+    "difficulty": "beginner",
+    "category": "number",
+    "meanings": [
+      {
+        "part_of_speech": "number",
+        "definition": "The number 1",
+        "definition_japanese": "数字の1",
+        "examples": [
+          {
+            "english": "I have one apple.",
+            "japanese": "りんごを一つ持っています。"
+          }
+        ]
+      },
+      {
+        "part_of_speech": "pronoun",
+        "definition": "Used to refer to a person or thing previously mentioned or easily identified",
+        "definition_japanese": "以前に言及されたり簡単に特定できる人や物を指すのに使われる",
+        "examples": [
+          {
+            "english": "I need a pen. Do you have one?",
+            "japanese": "ペンが必要です。一本持っていますか？"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "number"]
+  },
+  {
+    "word": "would",
+    "phonetic": "/wʊd/",
+    "sfi_rank": 36,
+    "sfi_score": 74.77,
+    "frequency": 2997,
+    "difficulty": "beginner",
+    "category": "auxiliary",
+    "meanings": [
+      {
+        "part_of_speech": "auxiliary verb",
+        "definition": "Used to express conditional or hypothetical situations",
+        "definition_japanese": "条件的または仮定的な状況を表すのに使われる",
+        "examples": [
+          {
+            "english": "I would help you if I could.",
+            "japanese": "できるなら手伝うのですが。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "conditional", "auxiliary_verb"]
+  },
+  {
+    "word": "about",
+    "phonetic": "/əˈbaʊt/",
+    "sfi_rank": 37,
+    "sfi_score": 74.72,
+    "frequency": 2967,
+    "difficulty": "beginner",
+    "category": "preposition",
+    "meanings": [
+      {
+        "part_of_speech": "preposition",
+        "definition": "On the subject of; concerning",
+        "definition_japanese": "〜について；〜に関して",
+        "examples": [
+          {
+            "english": "Let's talk about the weather.",
+            "japanese": "天気について話しましょう。"
+          }
+        ]
+      },
+      {
+        "part_of_speech": "adverb",
+        "definition": "Approximately",
+        "definition_japanese": "およそ、約",
+        "examples": [
+          {
+            "english": "It takes about ten minutes.",
+            "japanese": "約10分かかります。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "function_word"]
+  },
+  {
+    "word": "can",
+    "phonetic": "/kæn/",
+    "sfi_rank": 38,
+    "sfi_score": 74.61,
+    "frequency": 2890,
+    "difficulty": "beginner",
+    "category": "auxiliary",
+    "meanings": [
+      {
+        "part_of_speech": "auxiliary verb",
+        "definition": "To be able to; to have the ability or permission to do something",
+        "definition_japanese": "〜できる；何かをする能力や許可がある",
+        "examples": [
+          {
+            "english": "I can speak English.",
+            "japanese": "英語を話すことができます。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "ability", "auxiliary_verb"]
+  },
+  {
+    "word": "which",
+    "phonetic": "/wɪtʃ/",
+    "sfi_rank": 39,
+    "sfi_score": 74.6,
+    "frequency": 2886,
+    "difficulty": "beginner",
+    "category": "pronoun",
+    "meanings": [
+      {
+        "part_of_speech": "pronoun",
+        "definition": "Used to ask for information specifying one or more people or things from a definite set",
+        "definition_japanese": "明確な集合から一人以上の人や物を特定する情報を求めるのに使われる",
+        "examples": [
+          {
+            "english": "Which book do you prefer?",
+            "japanese": "どちらの本がお好みですか？"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "question_word", "relative_pronoun"]
+  },
+  {
+    "word": "there",
+    "phonetic": "/ðeər/",
+    "sfi_rank": 40,
+    "sfi_score": 74.5,
+    "frequency": 2820,
+    "difficulty": "beginner",
+    "category": "adverb",
+    "meanings": [
+      {
+        "part_of_speech": "adverb",
+        "definition": "In, at, or to that place or position",
+        "definition_japanese": "その場所や位置に、で、へ",
+        "examples": [
+          {
+            "english": "Put the book there.",
+            "japanese": "本をそこに置いてください。"
+          }
+        ]
+      },
+      {
+        "part_of_speech": "pronoun",
+        "definition": "Used as the subject of a sentence when the real subject follows the verb",
+        "definition_Japanese": "実際の主語が動詞の後に続く場合に文の主語として使われる",
+        "examples": [
+          {
+            "english": "There are many people in the park.",
+            "japanese": "公園にはたくさんの人がいます。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "location"]
+  },
+  {
+    "word": "know",
+    "phonetic": "/noʊ/",
+    "sfi_rank": 41,
+    "sfi_score": 74.21,
+    "frequency": 2634,
+    "difficulty": "beginner",
+    "category": "verb",
+    "meanings": [
+      {
+        "part_of_speech": "verb",
+        "definition": "To be aware of through observation, inquiry, or information",
+        "definition_japanese": "観察、調査、または情報を通して知っている",
+        "examples": [
+          {
+            "english": "I know the answer.",
+            "japanese": "答えを知っています。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "knowledge", "irregular_verb"]
+  },
+  {
+    "word": "more",
+    "phonetic": "/mɔːr/",
+    "sfi_rank": 42,
+    "sfi_score": 74.2,
+    "frequency": 2631,
+    "difficulty": "beginner",
+    "category": "determiner",
+    "meanings": [
+      {
+        "part_of_speech": "determiner",
+        "definition": "A greater or additional amount or degree",
+        "definition_japanese": "より大きな、または追加の量や程度",
+        "examples": [
+          {
+            "english": "I need more time.",
+            "japanese": "もっと時間が必要です。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "comparative", "quantifier"]
+  },
+  {
+    "word": "get",
+    "phonetic": "/ɡet/",
+    "sfi_rank": 43,
+    "sfi_score": 74.1,
+    "frequency": 2573,
+    "difficulty": "beginner",
+    "category": "verb",
+    "meanings": [
+      {
+        "part_of_speech": "verb",
+        "definition": "To come to have; to obtain or receive",
+        "definition_japanese": "持つようになる；得る、受け取る",
+        "examples": [
+          {
+            "english": "I got a new job.",
+            "japanese": "新しい仕事を得ました。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "acquisition", "irregular_verb"]
+  },
+  {
+    "word": "who",
+    "phonetic": "/huː/",
+    "sfi_rank": 44,
+    "sfi_score": 74.04,
+    "frequency": 2534,
+    "difficulty": "beginner",
+    "category": "pronoun",
+    "meanings": [
+      {
+        "part_of_speech": "pronoun",
+        "definition": "What or which person or people",
+        "definition_japanese": "どの人、誰",
+        "examples": [
+          {
+            "english": "Who is that person?",
+            "japanese": "あの人は誰ですか？"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "question_word", "relative_pronoun"]
+  },
+  {
+    "word": "like",
+    "phonetic": "/laɪk/",
+    "sfi_rank": 45,
+    "sfi_score": 73.92,
+    "frequency": 2465,
+    "difficulty": "beginner",
+    "category": "verb",
+    "meanings": [
+      {
+        "part_of_speech": "verb",
+        "definition": "To find agreeable, enjoyable, or satisfactory",
+        "definition_japanese": "好ましい、楽しい、または満足のいくものと感じる",
+        "examples": [
+          {
+            "english": "I like chocolate.",
+            "japanese": "チョコレートが好きです。"
+          }
+        ]
+      },
+      {
+        "part_of_speech": "preposition",
+        "definition": "Similar to; in the manner of",
+        "definition_japanese": "〜のような；〜のやり方で",
+        "examples": [
+          {
+            "english": "He runs like the wind.",
+            "japanese": "彼は風のように走ります。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "preference"]
+  },
+  {
+    "word": "when",
+    "phonetic": "/wen/",
+    "sfi_rank": 46,
+    "sfi_score": 73.86,
+    "frequency": 2435,
+    "difficulty": "beginner",
+    "category": "adverb",
+    "meanings": [
+      {
+        "part_of_speech": "adverb",
+        "definition": "At what time; at the time that",
+        "definition_japanese": "いつ；〜する時に",
+        "examples": [
+          {
+            "english": "When will you arrive?",
+            "japanese": "いつ到着しますか？"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "question_word", "time"]
+  },
+  {
+    "word": "think",
+    "phonetic": "/θɪŋk/",
+    "sfi_rank": 47,
+    "sfi_score": 73.86,
+    "frequency": 2433,
+    "difficulty": "beginner",
+    "category": "verb",
+    "meanings": [
+      {
+        "part_of_speech": "verb",
+        "definition": "To have a particular opinion, belief, or idea about someone or something",
+        "definition_japanese": "誰かや何かについて特定の意見、信念、または考えを持つ",
+        "examples": [
+          {
+            "english": "I think it's a good idea.",
+            "japanese": "それは良いアイデアだと思います。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "cognition", "irregular_verb"]
+  },
+  {
+    "word": "make",
+    "phonetic": "/meɪk/",
+    "sfi_rank": 48,
+    "sfi_score": 73.73,
+    "frequency": 2359,
+    "difficulty": "beginner",
+    "category": "verb",
+    "meanings": [
+      {
+        "part_of_speech": "verb",
+        "definition": "To create or produce something",
+        "definition_japanese": "何かを作る、または生産する",
+        "examples": [
+          {
+            "english": "I will make dinner tonight.",
+            "japanese": "今夜夕食を作ります。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "creation", "irregular_verb"]
+  },
+  {
+    "word": "time",
+    "phonetic": "/taɪm/",
+    "sfi_rank": 49,
+    "sfi_score": 73.62,
+    "frequency": 2302,
+    "difficulty": "beginner",
+    "category": "noun",
+    "meanings": [
+      {
+        "part_of_speech": "noun",
+        "definition": "The indefinite continued progress of existence and events",
+        "definition_japanese": "存在と出来事の無限に続く進歩",
+        "examples": [
+          {
+            "english": "What time is it?",
+            "japanese": "今何時ですか？"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "temporal", "abstract"]
+  },
+  {
+    "word": "see",
+    "phonetic": "/siː/",
+    "sfi_rank": 50,
+    "sfi_score": 73.48,
+    "frequency": 2226,
+    "difficulty": "beginner",
+    "category": "verb",
+    "meanings": [
+      {
+        "part_of_speech": "verb",
+        "definition": "To perceive with the eyes; to observe",
+        "definition_japanese": "目で知覚する；観察する",
+        "examples": [
+          {
+            "english": "I can see the mountains from here.",
+            "japanese": "ここから山が見えます。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "perception", "irregular_verb"]
+  },
+  {
+    "word": "what",
+    "phonetic": "/wʌt/",
+    "sfi_rank": 51,
+    "sfi_score": 73.43,
+    "frequency": 2204,
+    "difficulty": "beginner",
+    "category": "pronoun",
+    "meanings": [
+      {
+        "part_of_speech": "pronoun",
+        "definition": "Asking for information specifying something",
+        "definition_japanese": "何かを特定する情報を求める",
+        "examples": [
+          {
+            "english": "What is your name?",
+            "japanese": "お名前は何ですか？"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "question_word"]
+  },
+  {
+    "word": "up",
+    "phonetic": "/ʌp/",
+    "sfi_rank": 52,
+    "sfi_score": 73.32,
+    "frequency": 2150,
+    "difficulty": "beginner",
+    "category": "adverb",
+    "meanings": [
+      {
+        "part_of_speech": "adverb",
+        "definition": "Towards a higher place or position",
+        "definition_japanese": "より高い場所や位置に向かって",
+        "examples": [
+          {
+            "english": "Please stand up.",
+            "japanese": "立ち上がってください。"
+          }
+        ]
+      },
+      {
+        "part_of_speech": "preposition",
+        "definition": "From a lower to a higher level on",
+        "definition_japanese": "低いレベルから高いレベルへ",
+        "examples": [
+          {
+            "english": "He walked up the stairs.",
+            "japanese": "彼は階段を上がりました。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "direction"]
+  },
+  {
+    "word": "some",
+    "phonetic": "/sʌm/",
+    "sfi_rank": 53,
+    "sfi_score": 73.28,
+    "frequency": 2130,
+    "difficulty": "beginner",
+    "category": "determiner",
+    "meanings": [
+      {
+        "part_of_speech": "determiner",
+        "definition": "An unspecified amount or number of",
+        "definition_japanese": "特定されていない量や数の",
+        "examples": [
+          {
+            "english": "I need some help.",
+            "japanese": "手伝いが必要です。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "quantifier"]
+  },
+  {
+    "word": "other",
+    "phonetic": "/ˈʌðər/",
+    "sfi_rank": 54,
+    "sfi_score": 73.22,
+    "frequency": 2100,
+    "difficulty": "beginner",
+    "category": "determiner",
+    "meanings": [
+      {
+        "part_of_speech": "determiner",
+        "definition": "Used to refer to a person or thing that is different or distinct from one already mentioned",
+        "definition_japanese": "すでに言及されたものとは違う、または区別される人や物を指すのに使われる",
+        "examples": [
+          {
+            "english": "I have other plans.",
+            "japanese": "他の予定があります。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "comparison"]
+  },
+  {
+    "word": "out",
+    "phonetic": "/aʊt/",
+    "sfi_rank": 55,
+    "sfi_score": 73.15,
+    "frequency": 2064,
+    "difficulty": "beginner",
+    "category": "adverb",
+    "meanings": [
+      {
+        "part_of_speech": "adverb",
+        "definition": "Away from the inside or centre of something",
+        "definition_japanese": "何かの内側や中心から離れて",
+        "examples": [
+          {
+            "english": "Please go out and play.",
+            "japanese": "外に出て遊んでください。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "direction"]
+  },
+  {
+    "word": "good",
+    "phonetic": "/ɡʊd/",
+    "sfi_rank": 56,
+    "sfi_score": 73.09,
+    "frequency": 2038,
+    "difficulty": "beginner",
+    "category": "adjective",
+    "meanings": [
+      {
+        "part_of_speech": "adjective",
+        "definition": "To be desired or approved of; having the right or desired qualities",
+        "definition_japanese": "望ましい、または承認される；適切な、または望ましい性質を持つ",
+        "examples": [
+          {
+            "english": "This is a good book.",
+            "japanese": "これは良い本です。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "quality"]
+  },
+  {
+    "word": "people",
+    "phonetic": "/ˈpiːpəl/",
+    "sfi_rank": 57,
+    "sfi_score": 73.05,
+    "frequency": 2019,
+    "difficulty": "beginner",
+    "category": "noun",
+    "meanings": [
+      {
+        "part_of_speech": "noun",
+        "definition": "Human beings in general or considered collectively",
+        "definition_japanese": "一般的な人間、または集合的に考えられる人間",
+        "examples": [
+          {
+            "english": "Many people like music.",
+            "japanese": "多くの人が音楽を好きです。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "social"]
+  },
+  {
+    "word": "year",
+    "phonetic": "/jɪər/",
+    "sfi_rank": 58,
+    "sfi_score": 72.9,
+    "frequency": 1949,
+    "difficulty": "beginner",
+    "category": "noun",
+    "meanings": [
+      {
+        "part_of_speech": "noun",
+        "definition": "A period of 365 or 366 days",
+        "definition_japanese": "365日または366日の期間",
+        "examples": [
+          {
+            "english": "I study English every year.",
+            "japanese": "毎年英語を勉強します。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "time"]
+  },
+  {
+    "word": "take",
+    "phonetic": "/teɪk/",
+    "sfi_rank": 59,
+    "sfi_score": 72.73,
+    "frequency": 1873,
+    "difficulty": "beginner",
+    "category": "verb",
+    "meanings": [
+      {
+        "part_of_speech": "verb",
+        "definition": "To lay hold of with the hands; to reach for and hold",
+        "definition_japanese": "手で掴む；手を伸ばして持つ",
+        "examples": [
+          {
+            "english": "Please take this book.",
+            "japanese": "この本を取ってください。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "action", "irregular_verb"]
+  },
+  {
+    "word": "no",
+    "phonetic": "/noʊ/",
+    "sfi_rank": 60,
+    "sfi_score": 72.68,
+    "frequency": 1854,
+    "difficulty": "beginner",
+    "category": "determiner",
+    "meanings": [
+      {
+        "part_of_speech": "determiner",
+        "definition": "Not any; not one",
+        "definition_japanese": "一つも〜ない；全く〜ない",
+        "examples": [
+          {
+            "english": "There is no sugar in my coffee.",
+            "japanese": "私のコーヒーに砂糖は入っていません。"
+          }
+        ]
+      },
+      {
+        "part_of_speech": "exclamation",
+        "definition": "Used to give a negative response",
+        "definition_japanese": "否定的な返事をするのに使われる",
+        "examples": [
+          {
+            "english": "No, I don't want to go.",
+            "japanese": "いいえ、行きたくありません。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "negation"]
+  },
+  {
+    "word": "well",
+    "phonetic": "/wel/",
+    "sfi_rank": 61,
+    "sfi_score": 72.64,
+    "frequency": 1835,
+    "difficulty": "beginner",
+    "category": "adverb",
+    "meanings": [
+      {
+        "part_of_speech": "adverb",
+        "definition": "In a good or satisfactory way",
+        "definition_japanese": "良い、または満足のいく方法で",
+        "examples": [
+          {
+            "english": "She speaks English very well.",
+            "japanese": "彼女は英語をとても上手に話します。"
+          }
+        ]
+      },
+      {
+        "part_of_speech": "adjective",
+        "definition": "In good health; not sick",
+        "definition_japanese": "健康で；病気ではない",
+        "examples": [
+          {
+            "english": "I feel well today.",
+            "japanese": "今日は体調が良いです。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "manner", "health"]
+  },
+  {
+    "word": "because",
+    "phonetic": "/bɪˈkɔːz/",
+    "sfi_rank": 62,
+    "sfi_score": 72.61,
+    "frequency": 1824,
+    "difficulty": "beginner",
+    "category": "conjunction",
+    "meanings": [
+      {
+        "part_of_speech": "conjunction",
+        "definition": "For the reason that; since",
+        "definition_japanese": "〜という理由で；〜なので",
+        "examples": [
+          {
+            "english": "I stayed home because it was raining.",
+            "japanese": "雨が降っていたので家にいました。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "causation"]
+  },
+  {
+    "word": "very",
+    "phonetic": "/ˈveri/",
+    "sfi_rank": 63,
+    "sfi_score": 72.53,
+    "frequency": 1792,
+    "difficulty": "beginner",
+    "category": "adverb",
+    "meanings": [
+      {
+        "part_of_speech": "adverb",
+        "definition": "Used to emphasize an adjective or another adverb",
+        "definition_japanese": "形容詞や他の副詞を強調するのに使われる",
+        "examples": [
+          {
+            "english": "The test was very difficult.",
+            "japanese": "そのテストはとても難しかったです。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "intensifier"]
+  },
+  {
+    "word": "just",
+    "phonetic": "/dʒʌst/",
+    "sfi_rank": 64,
+    "sfi_score": 72.43,
+    "frequency": 1751,
+    "difficulty": "beginner",
+    "category": "adverb",
+    "meanings": [
+      {
+        "part_of_speech": "adverb",
+        "definition": "Exactly; only; simply",
+        "definition_japanese": "ちょうど；だけ；単に",
+        "examples": [
+          {
+            "english": "I just arrived home.",
+            "japanese": "ちょうど家に着きました。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "time", "restriction"]
+  },
+  {
+    "word": "come",
+    "phonetic": "/kʌm/",
+    "sfi_rank": 65,
+    "sfi_score": 72.29,
+    "frequency": 1694,
+    "difficulty": "beginner",
+    "category": "verb",
+    "meanings": [
+      {
+        "part_of_speech": "verb",
+        "definition": "To move toward or arrive at a particular place",
+        "definition_japanese": "特定の場所に向かって動く、または到着する",
+        "examples": [
+          {
+            "english": "Please come to my house.",
+            "japanese": "私の家に来てください。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "movement", "irregular_verb"]
+  },
+  {
+    "word": "could",
+    "phonetic": "/kʊd/",
+    "sfi_rank": 66,
+    "sfi_score": 72.27,
+    "frequency": 1688,
+    "difficulty": "beginner",
+    "category": "auxiliary",
+    "meanings": [
+      {
+        "part_of_speech": "auxiliary verb",
+        "definition": "Used to indicate possibility or past ability",
+        "definition_japanese": "可能性や過去の能力を示すのに使われる",
+        "examples": [
+          {
+            "english": "I could help you tomorrow.",
+            "japanese": "明日あなたを手伝えます。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "possibility", "auxiliary_verb"]
+  },
+  {
+    "word": "work",
+    "phonetic": "/wɜːrk/",
+    "sfi_rank": 67,
+    "sfi_score": 72.24,
+    "frequency": 1674,
+    "difficulty": "beginner",
+    "category": "verb",
+    "meanings": [
+      {
+        "part_of_speech": "verb",
+        "definition": "To be engaged in physical or mental activity in order to achieve a purpose",
+        "definition_japanese": "目的を達成するために身体的または精神的活動に従事する",
+        "examples": [
+          {
+            "english": "I work at a hospital.",
+            "japanese": "病院で働いています。"
+          }
+        ]
+      },
+      {
+        "part_of_speech": "noun",
+        "definition": "Activity involving mental or physical effort done to achieve a purpose",
+        "definition_japanese": "目的を達成するために行われる精神的または身体的努力を含む活動",
+        "examples": [
+          {
+            "english": "I have a lot of work to do.",
+            "japanese": "やるべき仕事がたくさんあります。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "employment"]
+  },
+  {
+    "word": "use",
+    "phonetic": "/juːz/",
+    "sfi_rank": 68,
+    "sfi_score": 72.19,
+    "frequency": 1657,
+    "difficulty": "beginner",
+    "category": "verb",
+    "meanings": [
+      {
+        "part_of_speech": "verb",
+        "definition": "To take, hold, or deploy something as a means of accomplishing a purpose",
+        "definition_japanese": "目的を達成する手段として何かを取る、持つ、または展開する",
+        "examples": [
+          {
+            "english": "I use a computer for work.",
+            "japanese": "仕事でコンピューターを使います。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "utilization"]
+  },
+  {
+    "word": "than",
+    "phonetic": "/ðæn/",
+    "sfi_rank": 69,
+    "sfi_score": 72.02,
+    "frequency": 1591,
+    "difficulty": "beginner",
+    "category": "preposition",
+    "meanings": [
+      {
+        "part_of_speech": "preposition",
+        "definition": "Used to introduce the second element in a comparison",
+        "definition_japanese": "比較の第二要素を導入するのに使われる",
+        "examples": [
+          {
+            "english": "She is taller than her brother.",
+            "japanese": "彼女は兄弟より背が高いです。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "comparison"]
+  },
+  {
+    "word": "now",
+    "phonetic": "/naʊ/",
+    "sfi_rank": 70,
+    "sfi_score": 71.94,
+    "frequency": 1563,
+    "difficulty": "beginner",
+    "category": "adverb",
+    "meanings": [
+      {
+        "part_of_speech": "adverb",
+        "definition": "At the present time or moment",
+        "definition_japanese": "現在の時間や瞬間に",
+        "examples": [
+          {
+            "english": "I am studying now.",
+            "japanese": "今勉強しています。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "time", "present"]
+  },
+  {
+    "word": "then",
+    "phonetic": "/ðen/",
+    "sfi_rank": 71,
+    "sfi_score": 71.91,
+    "frequency": 1554,
+    "difficulty": "beginner",
+    "category": "adverb",
+    "meanings": [
+      {
+        "part_of_speech": "adverb",
+        "definition": "At that time; next; after that",
+        "definition_japanese": "その時に；次に；その後",
+        "examples": [
+          {
+            "english": "First we eat, then we study.",
+            "japanese": "まず食事をして、それから勉強します。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "time", "sequence"]
+  },
+  {
+    "word": "also",
+    "phonetic": "/ˈɔːlsoʊ/",
+    "sfi_rank": 72,
+    "sfi_score": 71.91,
+    "frequency": 1552,
+    "difficulty": "beginner",
+    "category": "adverb",
+    "meanings": [
+      {
+        "part_of_speech": "adverb",
+        "definition": "In addition; too; as well",
+        "definition_japanese": "加えて；も；同様に",
+        "examples": [
+          {
+            "english": "I like tea, and I also like coffee.",
+            "japanese": "お茶も好きだし、コーヒーも好きです。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "addition"]
+  },
+  {
+    "word": "into",
+    "phonetic": "/ˈɪntuː/",
+    "sfi_rank": 73,
+    "sfi_score": 71.7,
+    "frequency": 1477,
+    "difficulty": "beginner",
+    "category": "preposition",
+    "meanings": [
+      {
+        "part_of_speech": "preposition",
+        "definition": "Expressing movement or action with the result that something becomes enclosed",
+        "definition_japanese": "何かが囲まれる結果となる動きや行動を表す",
+        "examples": [
+          {
+            "english": "She walked into the room.",
+            "japanese": "彼女は部屋に入りました。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "movement", "direction"]
+  },
+  {
+    "word": "only",
+    "phonetic": "/ˈoʊnli/",
+    "sfi_rank": 74,
+    "sfi_score": 71.69,
+    "frequency": 1475,
+    "difficulty": "beginner",
+    "category": "adverb",
+    "meanings": [
+      {
+        "part_of_speech": "adverb",
+        "definition": "And no one or nothing more besides; solely",
+        "definition_japanese": "それ以外には誰も何もない；だけ",
+        "examples": [
+          {
+            "english": "I have only one book.",
+            "japanese": "本を一冊だけ持っています。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "restriction", "limitation"]
+  },
+  {
+    "word": "look",
+    "phonetic": "/lʊk/",
+    "sfi_rank": 75,
+    "sfi_score": 71.37,
+    "frequency": 1370,
+    "difficulty": "beginner",
+    "category": "verb",
+    "meanings": [
+      {
+        "part_of_speech": "verb",
+        "definition": "To direct one's gaze toward someone or something",
+        "definition_japanese": "誰かや何かに視線を向ける",
+        "examples": [
+          {
+            "english": "Look at the beautiful sunset.",
+            "japanese": "美しい夕日を見てください。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "perception"]
+  },
+  {
+    "word": "want",
+    "phonetic": "/wɑːnt/",
+    "sfi_rank": 76,
+    "sfi_score": 71.31,
+    "frequency": 1354,
+    "difficulty": "beginner",
+    "category": "verb",
+    "meanings": [
+      {
+        "part_of_speech": "verb",
+        "definition": "To have a desire to possess or do something",
+        "definition_japanese": "何かを持ちたい、またはしたいという欲求を持つ",
+        "examples": [
+          {
+            "english": "I want to learn Japanese.",
+            "japanese": "日本語を学びたいです。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "desire"]
+  },
+  {
+    "word": "give",
+    "phonetic": "/ɡɪv/",
+    "sfi_rank": 77,
+    "sfi_score": 71.24,
+    "frequency": 1332,
+    "difficulty": "beginner",
+    "category": "verb",
+    "meanings": [
+      {
+        "part_of_speech": "verb",
+        "definition": "To freely transfer the possession of something to someone",
+        "definition_japanese": "何かの所有権を誰かに自由に移す",
+        "examples": [
+          {
+            "english": "Please give me your phone number.",
+            "japanese": "電話番号を教えてください。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "transfer", "irregular_verb"]
+  },
+  {
+    "word": "first",
+    "phonetic": "/fɜːrst/",
+    "sfi_rank": 78,
+    "sfi_score": 71.21,
+    "frequency": 1321,
+    "difficulty": "beginner",
+    "category": "ordinal",
+    "meanings": [
+      {
+        "part_of_speech": "ordinal number",
+        "definition": "Coming before all others in time or order; 1st",
+        "definition_japanese": "時間や順序において他のすべてより前に来る；1番目の",
+        "examples": [
+          {
+            "english": "This is my first day at school.",
+            "japanese": "これは学校での最初の日です。"
+          }
+        ]
+      },
+      {
+        "part_of_speech": "adverb",
+        "definition": "Before anything else; at the beginning",
+        "definition_japanese": "何よりも先に；最初に",
+        "examples": [
+          {
+            "english": "First, let me introduce myself.",
+            "japanese": "まず、自己紹介させてください。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "order", "sequence"]
+  },
+  {
+    "word": "new",
+    "phonetic": "/nuː/",
+    "sfi_rank": 79,
+    "sfi_score": 71.1,
+    "frequency": 1290,
+    "difficulty": "beginner",
+    "category": "adjective",
+    "meanings": [
+      {
+        "part_of_speech": "adjective",
+        "definition": "Not existing before; made, introduced, or discovered recently",
+        "definition_japanese": "以前に存在しなかった；最近作られた、導入された、または発見された",
+        "examples": [
+          {
+            "english": "I bought a new car.",
+            "japanese": "新しい車を買いました。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "novelty"]
+  },
+  {
+    "word": "way",
+    "phonetic": "/weɪ/",
+    "sfi_rank": 80,
+    "sfi_score": 71.07,
+    "frequency": 1279,
+    "difficulty": "beginner",
+    "category": "noun",
+    "meanings": [
+      {
+        "part_of_speech": "noun",
+        "definition": "A method, style, or manner of doing something",
+        "definition_japanese": "何かをする方法、スタイル、または仕方",
+        "examples": [
+          {
+            "english": "There's a better way to do this.",
+            "japanese": "これをするもっと良い方法があります。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "method"]
+  },
+  {
+    "word": "find",
+    "phonetic": "/faɪnd/",
+    "sfi_rank": 81,
+    "sfi_score": 70.92,
+    "frequency": 1236,
+    "difficulty": "beginner",
+    "category": "verb",
+    "meanings": [
+      {
+        "part_of_speech": "verb",
+        "definition": "To discover or perceive by chance or by searching",
+        "definition_japanese": "偶然または探すことによって発見または知覚する",
+        "examples": [
+          {
+            "english": "I can't find my keys.",
+            "japanese": "鍵が見つかりません。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "discovery", "irregular_verb"]
+  },
+  {
+    "word": "over",
+    "phonetic": "/ˈoʊvər/",
+    "sfi_rank": 82,
+    "sfi_score": 70.92,
+    "frequency": 1235,
+    "difficulty": "beginner",
+    "category": "preposition",
+    "meanings": [
+      {
+        "part_of_speech": "preposition",
+        "definition": "Extending upward from or above",
+        "definition_japanese": "〜から上へ、または上方に伸びる",
+        "examples": [
+          {
+            "english": "The plane flew over the mountains.",
+            "japanese": "飛行機は山の上を飛びました。"
+          }
+        ]
+      },
+      {
+        "part_of_speech": "adverb",
+        "definition": "Expressing movement across the top or above something",
+        "definition_japanese": "何かの上や上方への動きを表す",
+        "examples": [
+          {
+            "english": "Come over here.",
+            "japanese": "こちらに来てください。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "position", "movement"]
+  },
+  {
+    "word": "any",
+    "phonetic": "/ˈeni/",
+    "sfi_rank": 83,
+    "sfi_score": 70.88,
+    "frequency": 1224,
+    "difficulty": "beginner",
+    "category": "determiner",
+    "meanings": [
+      {
+        "part_of_speech": "determiner",
+        "definition": "Used to refer to one or some of a thing regardless of how much or many",
+        "definition_japanese": "どのくらいの量や数に関係なく、何かの一つまたはいくつかを指すのに使われる",
+        "examples": [
+          {
+            "english": "Do you have any questions?",
+            "japanese": "何か質問はありますか？"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "quantifier", "indefinite"]
+  },
+  {
+    "word": "after",
+    "phonetic": "/ˈæftər/",
+    "sfi_rank": 84,
+    "sfi_score": 70.83,
+    "frequency": 1210,
+    "difficulty": "beginner",
+    "category": "preposition",
+    "meanings": [
+      {
+        "part_of_speech": "preposition",
+        "definition": "In the time following an event or another period of time",
+        "definition_japanese": "出来事または他の時間の後の時間に",
+        "examples": [
+          {
+            "english": "Let's meet after lunch.",
+            "japanese": "昼食の後に会いましょう。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "time", "sequence"]
+  },
+  {
+    "word": "day",
+    "phonetic": "/deɪ/",
+    "sfi_rank": 85,
+    "sfi_score": 70.75,
+    "frequency": 1187,
+    "difficulty": "beginner",
+    "category": "noun",
+    "meanings": [
+      {
+        "part_of_speech": "noun",
+        "definition": "A period of twenty-four hours as a unit of time",
+        "definition_japanese": "時間の単位としての24時間の期間",
+        "examples": [
+          {
+            "english": "I exercise every day.",
+            "japanese": "毎日運動します。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "time", "temporal"]
+  },
+  {
+    "word": "where",
+    "phonetic": "/weər/",
+    "sfi_rank": 86,
+    "sfi_score": 70.75,
+    "frequency": 1187,
+    "difficulty": "beginner",
+    "category": "adverb",
+    "meanings": [
+      {
+        "part_of_speech": "adverb",
+        "definition": "In or to what place or position",
+        "definition_japanese": "どの場所や位置に、で",
+        "examples": [
+          {
+            "english": "Where do you live?",
+            "japanese": "どこに住んでいますか？"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "question_word", "location"]
+  },
+  {
+    "word": "thing",
+    "phonetic": "/θɪŋ/",
+    "sfi_rank": 87,
+    "sfi_score": 70.65,
+    "frequency": 1161,
+    "difficulty": "beginner",
+    "category": "noun",
+    "meanings": [
+      {
+        "part_of_speech": "noun",
+        "definition": "An object that one need not, cannot, or does not wish to give a specific name to",
+        "definition_japanese": "特定の名前を付ける必要がない、できない、または付けたくない物体",
+        "examples": [
+          {
+            "english": "What is that thing?",
+            "japanese": "あれは何ですか？"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "general", "object"]
+  },
+  {
+    "word": "most",
+    "phonetic": "/moʊst/",
+    "sfi_rank": 88,
+    "sfi_score": 70.59,
+    "frequency": 1146,
+    "difficulty": "beginner",
+    "category": "determiner",
+    "meanings": [
+      {
+        "part_of_speech": "determiner",
+        "definition": "Greatest in amount, quantity, or degree; the majority of",
+        "definition_japanese": "量、数、または程度において最大の；大部分の",
+        "examples": [
+          {
+            "english": "Most people like music.",
+            "japanese": "ほとんどの人は音楽が好きです。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "superlative", "quantifier"]
+  },
+  {
+    "word": "should",
+    "phonetic": "/ʃʊd/",
+    "sfi_rank": 89,
+    "sfi_score": 70.54,
+    "frequency": 1132,
+    "difficulty": "beginner",
+    "category": "auxiliary",
+    "meanings": [
+      {
+        "part_of_speech": "auxiliary verb",
+        "definition": "Used to indicate obligation, duty, or correctness",
+        "definition_japanese": "義務、責任、または正しさを示すのに使われる",
+        "examples": [
+          {
+            "english": "You should study harder.",
+            "japanese": "もっと一生懸命勉強すべきです。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "obligation", "auxiliary_verb"]
+  },
+  {
+    "word": "need",
+    "phonetic": "/niːd/",
+    "sfi_rank": 90,
+    "sfi_score": 70.53,
+    "frequency": 1129,
+    "difficulty": "beginner",
+    "category": "verb",
+    "meanings": [
+      {
+        "part_of_speech": "verb",
+        "definition": "To require something because it is essential or very important",
+        "definition_japanese": "必要不可欠または非常に重要であるため何かを必要とする",
+        "examples": [
+          {
+            "english": "I need to buy some food.",
+            "japanese": "食べ物を買う必要があります。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "necessity"]
+  },
+  {
+    "word": "much",
+    "phonetic": "/mʌtʃ/",
+    "sfi_rank": 91,
+    "sfi_score": 70.51,
+    "frequency": 1125,
+    "difficulty": "beginner",
+    "category": "determiner",
+    "meanings": [
+      {
+        "part_of_speech": "determiner",
+        "definition": "A large amount of",
+        "definition_japanese": "大量の",
+        "examples": [
+          {
+            "english": "I don't have much time.",
+            "japanese": "あまり時間がありません。"
+          }
+        ]
+      },
+      {
+        "part_of_speech": "adverb",
+        "definition": "To a great degree; very",
+        "definition_japanese": "大きな程度まで；とても",
+        "examples": [
+          {
+            "english": "Thank you very much.",
+            "japanese": "どうもありがとうございます。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "quantifier", "degree"]
+  },
+  {
+    "word": "right",
+    "phonetic": "/raɪt/",
+    "sfi_rank": 92,
+    "sfi_score": 70.47,
+    "frequency": 1113,
+    "difficulty": "beginner",
+    "category": "adjective",
+    "meanings": [
+      {
+        "part_of_speech": "adjective",
+        "definition": "Morally good, justified, or acceptable",
+        "definition_japanese": "道徳的に良い、正当化される、または受け入れられる",
+        "examples": [
+          {
+            "english": "You made the right choice.",
+            "japanese": "正しい選択をしました。"
+          }
+        ]
+      },
+      {
+        "part_of_speech": "adverb",
+        "definition": "On or to the right side",
+        "definition_japanese": "右側に、または右側へ",
+        "examples": [
+          {
+            "english": "Turn right at the corner.",
+            "japanese": "角を右に曲がってください。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "correctness", "direction"]
+  },
+  {
+    "word": "how",
+    "phonetic": "/haʊ/",
+    "sfi_rank": 93,
+    "sfi_score": 70.39,
+    "frequency": 1093,
+    "difficulty": "beginner",
+    "category": "adverb",
+    "meanings": [
+      {
+        "part_of_speech": "adverb",
+        "definition": "In what way or manner; by what means",
+        "definition_japanese": "どのような方法や仕方で；どのような手段で",
+        "examples": [
+          {
+            "english": "How do you spell your name?",
+            "japanese": "お名前はどのように綴りますか？"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "question_word", "method"]
+  },
+  {
+    "word": "back",
+    "phonetic": "/bæk/",
+    "sfi_rank": 94,
+    "sfi_score": 70.22,
+    "frequency": 1051,
+    "difficulty": "beginner",
+    "category": "adverb",
+    "meanings": [
+      {
+        "part_of_speech": "adverb",
+        "definition": "In the opposite direction from which one is facing or moving",
+        "definition_japanese": "向いている、または動いている方向とは反対の方向に",
+        "examples": [
+          {
+            "english": "I'll be back in an hour.",
+            "japanese": "1時間で戻ります。"
+          }
+        ]
+      },
+      {
+        "part_of_speech": "noun",
+        "definition": "The rear surface of the human body",
+        "definition_japanese": "人間の体の後面",
+        "examples": [
+          {
+            "english": "My back hurts.",
+            "japanese": "背中が痛いです。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "direction", "body_part"]
+  },
+  {
+    "word": "mean",
+    "phonetic": "/miːn/",
+    "sfi_rank": 95,
+    "sfi_score": 70.09,
+    "frequency": 1021,
+    "difficulty": "beginner",
+    "category": "verb",
+    "meanings": [
+      {
+        "part_of_speech": "verb",
+        "definition": "To intend to convey, indicate, or refer to",
+        "definition_japanese": "伝える、示す、または言及することを意図する",
+        "examples": [
+          {
+            "english": "What do you mean?",
+            "japanese": "どういう意味ですか？"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "meaning", "irregular_verb"]
+  },
+  {
+    "word": "even",
+    "phonetic": "/ˈiːvən/",
+    "sfi_rank": 96,
+    "sfi_score": 69.95,
+    "frequency": 988,
+    "difficulty": "beginner",
+    "category": "adverb",
+    "meanings": [
+      {
+        "part_of_speech": "adverb",
+        "definition": "Used to emphasize something surprising or extreme",
+        "definition_japanese": "驚くべきことや極端なことを強調するのに使われる",
+        "examples": [
+          {
+            "english": "Even children can understand this.",
+            "japanese": "子供でさえこれを理解できます。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "emphasis"]
+  },
+  {
+    "word": "may",
+    "phonetic": "/meɪ/",
+    "sfi_rank": 97,
+    "sfi_score": 69.82,
+    "frequency": 959,
+    "difficulty": "beginner",
+    "category": "auxiliary",
+    "meanings": [
+      {
+        "part_of_speech": "auxiliary verb",
+        "definition": "Used to express possibility or permission",
+        "definition_japanese": "可能性や許可を表すのに使われる",
+        "examples": [
+          {
+            "english": "It may rain tomorrow.",
+            "japanese": "明日は雨が降るかもしれません。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "possibility", "permission", "auxiliary_verb"]
+  },
+  {
+    "word": "here",
+    "phonetic": "/hɪər/",
+    "sfi_rank": 98,
+    "sfi_score": 69.77,
+    "frequency": 947,
+    "difficulty": "beginner",
+    "category": "adverb",
+    "meanings": [
+      {
+        "part_of_speech": "adverb",
+        "definition": "In, at, or to this place or position",
+        "definition_japanese": "この場所や位置に、で、へ",
+        "examples": [
+          {
+            "english": "Come here, please.",
+            "japanese": "こちらに来てください。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "location", "deictic"]
+  },
+  {
+    "word": "many",
+    "phonetic": "/ˈmeni/",
+    "sfi_rank": 99,
+    "sfi_score": 69.75,
+    "frequency": 945,
+    "difficulty": "beginner",
+    "category": "determiner",
+    "meanings": [
+      {
+        "part_of_speech": "determiner",
+        "definition": "A large number of",
+        "definition_japanese": "多数の",
+        "examples": [
+          {
+            "english": "Many people like pizza.",
+            "japanese": "多くの人がピザを好きです。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "quantifier", "plurality"]
+  },
+  {
+    "word": "such",
+    "phonetic": "/sʌtʃ/",
+    "sfi_rank": 100,
+    "sfi_score": 69.71,
+    "frequency": 936,
+    "difficulty": "beginner",
+    "category": "determiner",
+    "meanings": [
+      {
+        "part_of_speech": "determiner",
+        "definition": "Of the type previously mentioned",
+        "definition_japanese": "以前に言及されたタイプの",
+        "examples": [
+          {
+            "english": "I've never seen such a beautiful sunset.",
+            "japanese": "こんなに美しい夕日を見たことがありません。"
+          }
+        ]
+      }
+    ],
+    "tags": ["ngsl", "essential", "reference", "degree"]
+  }
+]

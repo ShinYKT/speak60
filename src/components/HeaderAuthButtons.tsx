@@ -1,26 +1,24 @@
 'use client'
 
-import { useAuth } from '@/hooks/useAuth'
+import Link from 'next/link'
 import { useState } from 'react'
+import { useAppContext } from '@/contexts/AppContext'
 
 export default function HeaderAuthButtons() {
-  const { user, isAuthenticated, isLoading, signOut } = useAuth()
+  const { supabase, user, isAuthenticated, isLoading } = useAppContext()
   const [isSigningOut, setIsSigningOut] = useState(false)
 
   const handleSignOut = async () => {
     setIsSigningOut(true)
-    const { error } = await signOut()
-    if (error) {
-      console.error('Sign out error:', error)
-      // Could show a toast notification here
-    }
+    await supabase.auth.signOut()
+    // The AppProvider's onAuthStateChange will handle the UI update
     setIsSigningOut(false)
   }
 
   if (isLoading) {
     return (
       <div className="flex items-center gap-2">
-        <div className="w-8 h-8 border-2 border-amber-300 border-t-transparent rounded-full animate-spin"></div>
+        <div className="w-24 h-10 bg-amber-200 rounded-lg animate-pulse"></div>
       </div>
     )
   }
@@ -28,19 +26,15 @@ export default function HeaderAuthButtons() {
   if (isAuthenticated && user) {
     return (
       <div className="flex items-center gap-2">
-        <div className="text-sm text-amber-800 hidden sm:block">
+        <div className="text-sm text-amber-800 hidden sm:block max-w-xs truncate">
           {user.email}
         </div>
         <button
           onClick={handleSignOut}
           disabled={isSigningOut}
-          className={`text-sm px-4 py-2 rounded-lg transition-colors border ${
-            isSigningOut
-              ? 'bg-gray-200 text-gray-400 cursor-not-allowed border-gray-300'
-              : 'bg-white/50 hover:bg-white/70 text-amber-800 border-amber-300'
-          }`}
+          className="text-sm px-4 py-2 rounded-lg transition-colors border bg-white/50 hover:bg-white/70 text-amber-800 border-amber-300"
         >
-          {isSigningOut ? 'ログアウト中...' : 'ログアウト'}
+          {isSigningOut ? '...' : 'ログアウト'}
         </button>
       </div>
     )
@@ -48,18 +42,18 @@ export default function HeaderAuthButtons() {
 
   return (
     <div className="flex items-center gap-2">
-      <button
-        onClick={() => window.location.href = '/auth/login'}
+      <Link
+        href="/auth/login"
         className="text-sm bg-white/50 hover:bg-white/70 text-amber-800 px-4 py-2 rounded-lg transition-colors border border-amber-300"
       >
         ログイン
-      </button>
-      <button
-        onClick={() => window.location.href = '/auth/signup'}
+      </Link>
+      <Link
+        href="/auth/signup"
         className="text-sm bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-600 hover:to-cyan-600 text-white px-4 py-2 rounded-lg transition-all"
       >
         新規登録
-      </button>
+      </Link>
     </div>
   )
 }

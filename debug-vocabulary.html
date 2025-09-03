@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vocabulary Debug</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="p-8">
+    <h1 class="text-2xl font-bold mb-4">Vocabulary API Debug</h1>
+    
+    <div class="space-y-4">
+        <button id="testApi" class="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600">
+            Test API
+        </button>
+        
+        <pre id="output" class="bg-gray-100 p-4 rounded text-sm max-h-96 overflow-y-auto"></pre>
+    </div>
+
+    <script>
+        document.getElementById('testApi').addEventListener('click', async () => {
+            const output = document.getElementById('output');
+            output.textContent = 'Loading...';
+            
+            try {
+                console.log('🔍 Fetching data from API...');
+                const response = await fetch('http://localhost:3002/api/vocabulary');
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP Error: ${response.status}`);
+                }
+                
+                const result = await response.json();
+                
+                console.log('🔍 API Response:', result);
+                
+                // Transform data like the React component does
+                const transformedWords = result.data.map((word) => ({
+                    ...word,
+                    difficulty: word.cefr,
+                    definition_ja: word.definitionJa,
+                    part_of_speech: word.partOfSpeech,
+                    example_ja: word.exampleJa,
+                    audio_url: word.audio?.find((a) => a.url)?.url || null
+                }));
+                
+                console.log('🔍 Transformed words:', transformedWords);
+                console.log('🔍 Words length:', transformedWords.length);
+                console.log('🔍 First word:', transformedWords[0]);
+                
+                output.textContent = JSON.stringify({
+                    originalData: result,
+                    transformedWords: transformedWords,
+                    wordsLength: transformedWords.length
+                }, null, 2);
+                
+            } catch (error) {
+                console.error('Error:', error);
+                output.textContent = 'Error: ' + error.message;
+            }
+        });
+    </script>
+</body>
+</html>

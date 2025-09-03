@@ -1,0 +1,167 @@
+const fs = require('fs').promises;
+const path = require('path');
+
+// 基本的な辞書データを読み込む関数
+async function loadBaseDictionary() {
+  try {
+    const dictPath = path.join(__dirname, '../data/ngsl-dictionary-base.json');
+    const fileContent = await fs.readFile(dictPath, 'utf-8');
+    return JSON.parse(fileContent);
+  } catch (error) {
+    console.error('Error loading base dictionary:', error);
+    return [];
+  }
+}
+
+// Free Dictionary APIから単語情報を取得する関数
+async function fetchWordDataFromFreeDictionary(word) {
+  try {
+    const response = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${word}`);
+    
+    if (!response.ok) {
+      console.log(`❌ Word not found in Free Dictionary API: ${word}`);
+      return null;
+    }
+    
+    const data = await response.json();
+    
+    // APIレスポンスから必要な情報を抽出
+    const wordData = {
+      word: word,
+      phonetic: '',
+      meanings: []
+    };
+    
+    // 音声データ（音素表記）を取得
+    if (data[0].phonetic) {
+      wordData.phonetic = data[0].phonetic;
+    } else if (data[0].phonetics && data[0].phonetics.length > 0) {
+      // 複数の音声データから英語の発音を選択
+      const usPronunciation = data[0].phonetics.find(p => p.text);
+      if (usPronunciation) {
+        wordData.phonetic = usPronunciation.text;
+      }
+    }
+    
+    // 意味と例文を取得
+    if (data[0].meanings && data[0].meanings.length > 0) {
+      for (const meaning of data[0].meanings) {
+        const meaningData = {
+          partOfSpeech: meaning.partOfSpeech,
+          definitions: []
+        };
+        
+        // 各意味の定義と例文を取得
+        for (const definition of meaning.definitions) {
+          const definitionData = {
+            definition: definition.definition,
+            example: definition.example || ''
+          };
+          meaningData.definitions.push(definitionData);
+        }
+        
+        wordData.meanings.push(meaningData);
+      }
+    }
+    
+    console.log(`✅ Fetched data from Free Dictionary API for: ${word}`);
+    return wordData;
+  } catch (error) {
+    console.log(`❌ Error fetching data from Free Dictionary API for: ${word}`, error.message);
+    return null;
+  }
+}
+
+// 品詞が一致する定義を検索する関数
+function findMatchingDefinition(baseMeaning, freeDictMeanings) {
+  // 同じ品詞を持つ意味を検索
+  const matchingMeaning = freeDictMeanings.find(meaning => 
+    meaning.partOfSpeech.toLowerCase() === baseMeaning.partOfSpeech.toLowerCase()
+  );
+  
+  // 一致する品詞があれば、最初の定義を使用
+  if (matchingMeaning && matchingMeaning.definitions.length > 0) {
+    return matchingMeaning.definitions[0];
+  }
+  
+  // 一致する品詞がなければ、最初の意味の最初の定義を使用
+  if (freeDictMeanings.length > 0 && freeDictMeanings[0].definitions.length > 0) {
+    return freeDictMeanings[0].definitions[0];
+  }
+  
+  // 定義が見つからない場合はnullを返す
+  return null;
+}
+
+// メイン処理
+async function main() {
+  try {
+    // 基本的な辞書データを読み込む
+    let baseDictionary = await loadBaseDictionary();
+    console.log(`Loaded base dictionary with ${baseDictionary.length} words`);
+    
+    // 最初の3単語でテスト
+    const testWords = baseDictionary.slice(0, 3);
+    
+    // 例文を追加したデータを格納する配列
+    const enhancedDictionary = [];
+    
+    for (const baseWordData of testWords) {
+      console.log(`\nProcessing word: ${baseWordData.word}`);
+      
+      // Free Dictionary APIから単語情報を取得
+      const freeDictData = await fetchWordDataFromFreeDictionary(baseWordData.word);
+      
+      // 基本データをコピー
+      const enhancedWordData = {
+        word: baseWordData.word,
+        phonetic: freeDictData?.phonetic || '',
+        meanings: []
+      };
+      
+      if (freeDictData) {
+        // 基本データの各意味について、Free Dictionary APIのデータと照合
+        for (const baseMeaning of baseWordData.meanings) {
+          const enhancedMeaning = {
+            partOfSpeech: baseMeaning.partOfSpeech,
+            definition: baseMeaning.definition,
+            example: ''
+          };
+          
+          // 一致する定義を検索
+          const matchingDefinition = findMatchingDefinition(baseMeaning, freeDictData.meanings);
+          
+          if (matchingDefinition) {
+            enhancedMeaning.example = matchingDefinition.example;
+          }
+          
+          enhancedWordData.meanings.push(enhancedMeaning);
+        }
+      } else {
+        // Free Dictionary APIからデータが取得できなかった場合、基本データを使用
+        enhancedWordData.meanings = baseWordData.meanings.map(meaning => ({
+          partOfSpeech: meaning.partOfSpeech,
+          definition: meaning.definition,
+          example: ''
+        }));
+      }
+      
+      enhancedDictionary.push(enhancedWordData);
+    }
+    
+    // 結果をJSONファイルとして保存
+    const outputPath = path.join(__dirname, '../data/ngsl-dictionary-enhanced.json');
+    await fs.writeFile(outputPath, JSON.stringify(enhancedDictionary, null, 2));
+    console.log(`\nSaved enhanced dictionary data to ${outputPath}`);
+    
+    // 統計情報を表示
+    console.log('\n📊 Statistics:');
+    console.log(`- Total words processed: ${testWords.length}`);
+    console.log(`- Words with Free Dictionary API data: ${enhancedDictionary.filter(word => word.phonetic || word.meanings.some(m => m.example)).length}`);
+  } catch (error) {
+    console.error('Error in main process:', error);
+  }
+}
+
+// スクリプトを実行
+main();

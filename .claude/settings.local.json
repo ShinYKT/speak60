@@ -32,7 +32,21 @@
       "Bash(grep:*)",
       "Bash(stripe:*)",
       "Bash(HOMEBREW_NO_AUTO_UPDATE=1 brew install stripe/stripe-cli/stripe)",
-      "Bash(env)"
+      "Bash(env)",
+      "Bash(npm run test:*)",
+      "Bash(psql:*)",
+      "Bash(docker-compose up:*)",
+      "Bash(docker compose:*)",
+      "Bash(docker logs:*)",
+      "Bash(docker exec:*)",
+      "Bash(docker-compose restart:*)",
+      "Bash(aws s3 ls:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(PGPASSWORD=postgres psql -h 127.0.0.1 -p 54321 -U postgres -d postgres -f supabase/migrations/010_strict_vocabulary_schema.sql)",
+      "Bash(PGPASSWORD=postgres psql -h 127.0.0.1 -p 54321 -U postgres -d postgres --set=sslmode=disable -f supabase/migrations/010_strict_vocabulary_schema.sql)",
+      "WebFetch(domain:supabase.com)",
+      "Bash(echo:*)"
     ],
     "additionalDirectories": [
       "/Users/yokoteshinsuke/Projects"

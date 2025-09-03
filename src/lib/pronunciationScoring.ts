@@ -19,11 +19,12 @@ interface WordMatch {
 }
 
 // Main pronunciation scoring function
-export function scorePronunciation(
+export async function scorePronunciation(
+  audioBuffer: Buffer,
   sttResult: STTResult,
   targetPhrase: Phrase,
   audioDuration: number
-): ScoringResult {
+): Promise<ScoringResult> {
   // 1. Word Accuracy Scoring (40 points max)
   const wordAccuracy = calculateWordAccuracy(sttResult.transcript, targetPhrase.text)
   
@@ -31,7 +32,7 @@ export function scorePronunciation(
   const pronunciationScore = calculatePronunciationScore(sttResult, targetPhrase)
   
   // 3. Intonation Scoring (20 points max)
-  const intonationScore = calculateIntonationScore(sttResult, targetPhrase)
+  const intonationScoreResult = await calculateIntonationScore(audioBuffer, targetPhrase)
   
   // 4. Pace Scoring (10 points max)
   const paceScore = calculatePaceScore(audioDuration, targetPhrase.wpmTarget, targetPhrase.text)
@@ -48,13 +49,16 @@ export function scorePronunciation(
   )
   
   return {
-    total: wordAccuracy.score + pronunciationScore.score + intonationScore.score + paceScore.score,
+    total: wordAccuracy.score + pronunciationScore.score + intonationScoreResult.score + paceScore.score,
     words: wordAccuracy.score,
     pron: pronunciationScore.score,
-    intonation: intonationScore.score,
+    intonation: intonationScoreResult.score,
     pace: paceScore.score,
     tokens,
-    highlights
+    highlights,
+    details: {
+      intonation: intonationScoreResult.details
+    }
   }
 }
 
@@ -121,28 +125,33 @@ function calculatePronunciationScore(sttResult: STTResult, targetPhrase: Phrase)
   return { score }
 }
 
-// 3. Intonation Scoring - Placeholder for F0 analysis
-function calculateIntonationScore(sttResult: STTResult, targetPhrase: Phrase): { score: number } {
-  // In production, this would analyze F0 (pitch) contours
-  // For MVP, we'll use a simplified scoring based on overall confidence
-  
-  const confidence = sttResult.confidence || 0
-  
-  // Higher confidence generally correlates with better intonation
-  let intonationScore = 0
-  
-  if (confidence >= 0.9) {
-    intonationScore = 18 + Math.random() * 2 // 18-20 points
-  } else if (confidence >= 0.8) {
-    intonationScore = 15 + Math.random() * 3 // 15-18 points  
-  } else if (confidence >= 0.7) {
-    intonationScore = 12 + Math.random() * 3 // 12-15 points
-  } else {
-    intonationScore = 8 + Math.random() * 4 // 8-12 points
+import { analyzeIntonation, IntonationResult } from './intonationService';
+
+// (中略)
+
+// 3. Intonation Scoring - Now using Azure AI Speech
+async function calculateIntonationScore(audioBuffer: Buffer, targetPhrase: Phrase): Promise<{ score: number; details: IntonationResult | null }> {
+  try {
+    const intonationResult = await analyzeIntonation(audioBuffer, targetPhrase.text);
+    if (intonationResult) {
+      // ProsodyScore is the main indicator for intonation, rhythm, and stress.
+      // We can weigh it higher. Let's say it accounts for 80% of the score.
+      const prosodyComponent = intonationResult.prosodyScore * 0.8;
+      // Other scores like fluency and accuracy can contribute to the remaining 20%.
+      const otherComponents = ((intonationResult.fluencyScore + intonationResult.accuracyScore) / 2) * 0.2;
+      
+      const finalScore = (prosodyComponent + otherComponents) * (20 / 100); // Scale to 20 points
+      
+      return { score: Math.round(finalScore), details: intonationResult };
+    }
+  } catch (error) {
+    console.error("Intonation analysis failed:", error);
   }
   
-  return { score: Math.round(intonationScore) }
+  // Fallback score if API fails
+  return { score: 0, details: null };
 }
+
 
 // 4. Pace Scoring - Compare speaking rate with target WPM
 function calculatePaceScore(audioDuration: number, targetWPM: number, targetText: string): { score: number } {

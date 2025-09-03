@@ -3,7 +3,6 @@
 import { useState, useEffect } from 'react'
 import { getStripe } from '@/lib/stripe'
 import { useAnonymousUser } from '@/hooks/useAnonymousUser'
-import { useAuth } from '@/hooks/useAuth'
 
 interface UpgradeModalProps {
   isOpen: boolean
@@ -15,7 +14,6 @@ export default function UpgradeModal({ isOpen, onClose, trigger = 'manual' }: Up
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const { anonymousId } = useAnonymousUser()
-  const { user, isAuthenticated } = useAuth()
 
   // Reset state when modal opens
   useEffect(() => {
@@ -26,7 +24,7 @@ export default function UpgradeModal({ isOpen, onClose, trigger = 'manual' }: Up
   }, [isOpen])
 
   const handleUpgrade = async () => {
-    if (!anonymousId && !isAuthenticated) {
+    if (!anonymousId) {
       setError('認証エラーが発生しました。ページを再読み込みしてください。')
       return
     }
@@ -43,8 +41,6 @@ export default function UpgradeModal({ isOpen, onClose, trigger = 'manual' }: Up
         },
         body: JSON.stringify({
           anonymousId,
-          email: user?.email,
-          userId: user?.id,
           successUrl: `${window.location.origin}/success?session_id={CHECKOUT_SESSION_ID}`,
           cancelUrl: window.location.origin
         }),

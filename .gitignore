@@ -52,3 +52,11 @@ audio/
 .Trashes
 ehthumbs.db
 Thumbs.db
+
+# Archive and temp files (keep organized but don't track)
+/archive/temp-files/
+/archive/old-api/
+
+# API test response files
+*_api_response.json
+*_response.json

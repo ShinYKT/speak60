@@ -1,196 +1,107 @@
-'use client'
-
-import { useState, useEffect } from 'react'
-import { useRouter } from 'next/navigation'
 import Link from 'next/link'
-import { useAuth } from '@/hooks/useAuth'
+import { signUp, signInWithGoogle } from './actions'
+import { cookies } from 'next/headers'
+import { redirect } from 'next/navigation'
+import { createClient } from '@/lib/supabase/server'
 
-export default function SignupPage() {
-  const [email, setEmail] = useState('')
-  const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null)
-  const router = useRouter()
-  const { signInWithEmail, isLoading, isAuthenticated } = useAuth()
-
-  // Redirect if already authenticated
-  useEffect(() => {
-    if (isAuthenticated) {
-      router.push('/')
-    }
-  }, [isAuthenticated, router])
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    if (!email.trim()) return
-
-    setMessage(null)
-
-    const { error } = await signInWithEmail(email)
-
-    if (error) {
-      setMessage({
-        type: 'error',
-        text: error
-      })
-    } else {
-      setMessage({
-        type: 'success',
-        text: 'アカウント作成リンクをメールに送信しました。メールをご確認ください。'
-      })
-      // Clear form
-      setEmail('')
-    }
-  }
-
-  const handleLoginRedirect = () => {
-    router.push('/auth/login')
+export default async function SignupPage({ searchParams }: { searchParams: { message: string } }) {
+  // 既にログイン済みなら /practice へ
+  const cookieStore = cookies()
+  const supabase = createClient(cookieStore)
+  const { data: { session } } = await supabase.auth.getSession()
+  if (session) {
+    redirect('/practice')
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-amber-50 via-orange-50 to-yellow-50 flex items-center justify-center">
+    <div className="min-h-screen bg-gradient-to-br from-amber-50 via-orange-50 to-yellow-50 flex items-center justify-center py-12">
       <div className="max-w-md w-full mx-4">
         <div className="bg-white rounded-2xl shadow-2xl overflow-hidden">
-          {/* Header */}
           <div className="bg-gradient-to-r from-teal-100 to-cyan-100 p-8 text-center">
             <div className="text-4xl mb-3">🎉</div>
             <h1 className="text-2xl font-bold text-teal-900 mb-2">Speak60へようこそ！</h1>
             <p className="text-teal-700">
-              メールアドレスでアカウントを作成して、英語発音練習を始めましょう
+              アカウントを作成して、英語発音練習を始めましょう
             </p>
           </div>
 
-          {/* Form */}
           <div className="p-8">
-            <form onSubmit={handleSubmit} className="space-y-6">
+            <form action={signUp} className="space-y-6">
               <div>
                 <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
                   メールアドレス
                 </label>
                 <input
-                  type="email"
                   id="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="your@email.com"
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none transition-colors"
+                  name="email"
+                  type="email"
                   required
-                  disabled={isLoading}
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none transition-colors"
+                  placeholder="your@email.com"
+                />
+              </div>
+              <div>
+                <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-2">
+                  パスワード (6文字以上)
+                </label>
+                <input
+                  id="password"
+                  name="password"
+                  type="password"
+                  required
+                  minLength={6}
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none transition-colors"
+                  placeholder="••••••••"
                 />
               </div>
 
-              {/* Features Preview */}
-              <div className="bg-gradient-to-r from-teal-50 to-cyan-50 p-4 rounded-lg border border-teal-200">
-                <h3 className="font-semibold text-teal-800 mb-3">✨ Speak60でできること</h3>
-                <div className="space-y-2 text-sm text-teal-700">
-                  <div className="flex items-center gap-2">
-                    <div className="w-4 h-4 bg-teal-500 rounded-full flex items-center justify-center text-white text-xs">✓</div>
-                    <span>1日1フレーズ×60秒の発音練習</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <div className="w-4 h-4 bg-teal-500 rounded-full flex items-center justify-center text-white text-xs">✓</div>
-                    <span>AI powered 発音分析・採点</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <div className="w-4 h-4 bg-teal-500 rounded-full flex items-center justify-center text-white text-xs">✓</div>
-                    <span>365日分の学習コンテンツ</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <div className="w-4 h-4 bg-teal-500 rounded-full flex items-center justify-center text-white text-xs">✓</div>
-                    <span>学習進捗の自動追跡</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Message */}
-              {message && (
-                <div className={`p-4 rounded-lg ${
-                  message.type === 'success' 
-                    ? 'bg-teal-50 border border-teal-200 text-teal-800' 
-                    : 'bg-red-50 border border-red-200 text-red-800'
-                }`}>
-                  {message.text}
+              {searchParams.message && (
+                <div className="p-4 rounded-lg bg-teal-50 border border-teal-200 text-teal-800">
+                  {searchParams.message}
                 </div>
               )}
 
-              {/* Submit Button */}
               <button
                 type="submit"
-                disabled={isLoading || !email.trim()}
-                className={`w-full py-3 px-4 rounded-lg font-semibold text-white transition-all ${
-                  isLoading || !email.trim()
-                    ? 'bg-gray-400 cursor-not-allowed'
-                    : 'bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-600 hover:to-cyan-600 active:scale-[0.98]'
-                }`}
+                className="w-full py-3 px-4 rounded-lg font-semibold text-white transition-all bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-600 hover:to-cyan-600 active:scale-[0.98]"
               >
-                {isLoading ? (
-                  <span className="flex items-center justify-center gap-2">
-                    <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-                    送信中...
-                  </span>
-                ) : (
-                  '無料でアカウントを作成'
-                )}
+                無料でアカウントを作成
               </button>
             </form>
 
-            {/* Alternative Actions */}
-            <div className="mt-8 space-y-4">
-              <div className="relative">
-                <div className="absolute inset-0 flex items-center">
-                  <div className="w-full border-t border-gray-300" />
-                </div>
-                <div className="relative flex justify-center text-sm">
-                  <span className="px-2 bg-white text-gray-500">すでにアカウントをお持ちですか？</span>
-                </div>
+            <div className="mt-6 relative">
+              <div className="absolute inset-0 flex items-center">
+                <div className="w-full border-t border-gray-300" />
               </div>
+              <div className="relative flex justify-center text-sm">
+                <span className="px-2 bg-white text-gray-500">または</span>
+              </div>
+            </div>
 
+            <form action={signInWithGoogle} className="mt-6">
               <button
-                onClick={handleLoginRedirect}
-                className="w-full py-3 px-4 border border-gray-300 rounded-lg font-semibold text-gray-700 hover:bg-gray-50 transition-colors"
+                type="submit"
+                className="w-full flex justify-center items-center gap-3 py-3 px-4 border border-gray-300 rounded-lg font-semibold text-gray-700 hover:bg-gray-50 transition-colors"
               >
-                ログインはこちら
+                <svg className="w-5 h-5" viewBox="0 0 48 48">
+                  <path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8c-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4C12.955 4 4 12.955 4 24s8.955 20 20 20s20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"></path>
+                  <path fill="#FF3D00" d="M6.306 14.691l6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4C16.318 4 9.656 8.337 6.306 14.691z"></path>
+                  <path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238C29.211 35.091 26.715 36 24 36c-5.222 0-9.519-3.486-11.181-8.264l-6.522 5.025C9.505 39.556 16.227 44 24 44z"></path>
+                  <path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303c-.792 2.237-2.231 4.166-4.087 5.571l6.19 5.238C42.012 36.49 44 30.861 44 24c0-1.341-.138-2.65-.389-3.917z"></path>
+                </svg>
+                Googleで登録
               </button>
+            </form>
 
-              <div className="text-center">
-                <Link
-                  href="/"
-                  className="text-teal-600 hover:text-teal-800 text-sm font-medium"
-                >
-                  ← ホームに戻る
+            <div className="mt-8 text-center">
+              <p className="text-sm text-gray-600">
+                すでにアカウントをお持ちですか？{' '}
+                <Link href="/auth/login" className="font-medium text-teal-600 hover:text-teal-800">
+                  ログインはこちら
                 </Link>
-              </div>
-            </div>
-
-            {/* Terms & Privacy */}
-            <div className="mt-8 p-4 bg-amber-50 border border-amber-200 rounded-lg">
-              <p className="text-amber-800 text-sm">
-                アカウント作成により、
-                <a href="/terms" className="text-amber-900 underline font-medium">利用規約</a>
-                および
-                <a href="/privacy" className="text-amber-900 underline font-medium">プライバシーポリシー</a>
-                に同意したものとみなします。
-              </p>
-            </div>
-
-            {/* Pricing Info */}
-            <div className="mt-6 p-4 bg-green-50 border border-green-200 rounded-lg">
-              <div className="flex items-center gap-3 mb-2">
-                <div className="text-green-600 text-xl">💰</div>
-                <h3 className="font-semibold text-green-800">料金について</h3>
-              </div>
-              <p className="text-green-700 text-sm">
-                <strong>無料体験あり</strong>：まず1回お試しいただけます。<br />
-                継続利用は月額100円（いつでも解約可能）
               </p>
             </div>
           </div>
-        </div>
-
-        {/* Support */}
-        <div className="text-center mt-6 text-sm text-gray-600">
-          <p>ご質問は <br />
-          <a href="mailto:support@speak60.app" className="text-teal-600 hover:underline font-medium">
-            support@speak60.app
-          </a> までお気軽にどうぞ</p>
         </div>
       </div>
     </div>

@@ -1,0 +1,102 @@
+{
+  "word": "set",
+  "word_japanese": "置く、決める、セット",
+  "phonetic": "/sɛt/",
+  "difficulty": "elementary",
+  "primary_category": "actions",
+  "meanings": [
+    {
+      "part_of_speech": "verb",
+      "definition": "To put something in a particular position or place",
+      "definition_japanese": "何かを特定の位置や場所に置く",
+      "example": {
+        "english": "Please set the book on the table.",
+        "japanese": "本をテーブルの上に置いてください。"
+      }
+    },
+    {
+      "part_of_speech": "verb",
+      "definition": "To establish or decide something",
+      "definition_japanese": "何かを確立する、または決める",
+      "example": {
+        "english": "Let's set a meeting time.",
+        "japanese": "会議の時間を決めましょう。"
+      }
+    },
+    {
+      "part_of_speech": "verb",
+      "definition": "To go down below the horizon (sun, moon)",
+      "definition_japanese": "地平線の下に沈む（太陽、月）",
+      "example": {
+        "english": "The sun sets in the west.",
+        "japanese": "太陽は西に沈む。"
+      }
+    },
+    {
+      "part_of_speech": "noun",
+      "definition": "A group of things that belong together",
+      "definition_japanese": "一緒に属する物のグループ",
+      "example": {
+        "english": "I bought a new set of dishes.",
+        "japanese": "新しい食器セットを買いました。"
+      }
+    },
+    {
+      "part_of_speech": "noun",
+      "definition": "A stage or location where a movie or TV show is filmed",
+      "definition_japanese": "映画やテレビ番組が撮影される舞台や場所",
+      "example": {
+        "english": "The actors are on set today.",
+        "japanese": "俳優たちは今日撮影現場にいます。"
+      }
+    },
+    {
+      "part_of_speech": "adjective",
+      "definition": "Fixed or established; not changing",
+      "definition_japanese": "固定された、確立された；変わらない",
+      "example": {
+        "english": "We have a set schedule for classes.",
+        "japanese": "授業には決まった時間割があります。"
+      }
+    },
+    {
+      "part_of_speech": "adjective",
+      "definition": "Ready or prepared for something",
+      "definition_japanese": "何かの準備ができている",
+      "example": {
+        "english": "Are you set for the exam?",
+        "japanese": "試験の準備はできていますか？"
+      }
+    }
+  ],
+  "tags": [
+    "必須単語2800"
+  ],
+  "word_family": {
+    "base_form": "set",
+    "past_tense": "set",
+    "past_participle": "set",
+    "present_participle": "setting",
+    "noun_form": "set",
+    "adjective_form": "set"
+  },
+  "collocations": [
+    "set up",
+    "set off",
+    "set out",
+    "set aside",
+    "tea set",
+    "chess set",
+    "TV set"
+  ],
+  "synonyms": {
+    "verb": ["place", "put", "position", "establish", "arrange"],
+    "noun": ["collection", "group", "series", "kit"],
+    "adjective": ["fixed", "established", "determined", "ready"]
+  },
+  "difficulty_notes": {
+    "pronunciation": "Single syllable, clear consonant cluster /st/",
+    "usage": "Very common word with multiple meanings - context is key",
+    "grammar": "Irregular verb (set-set-set), also functions as noun and adjective"
+  }
+}

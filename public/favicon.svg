@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Background circle with amber color -->
+  <circle cx="50" cy="50" r="45" fill="#FBBF24"/>
+  
+  <!-- Microphone icon -->
+  <path d="M50 25C53.3 25 56 27.7 56 31V45C56 48.3 53.3 51 50 51S44 48.3 44 45V31C44 27.7 46.7 25 50 25Z" fill="white"/>
+  <path d="M42 45V31C42 26.6 45.6 23 50 23S58 26.6 58 31V45C58 49.4 54.4 53 50 53S42 49.4 42 45ZM50 21C44.5 21 40 25.5 40 31V45C40 50.5 44.5 55 50 55S60 50.5 60 45V31C60 25.5 55.5 21 50 21Z" fill="white"/>
+  <path d="M55 55H45C43.9 55 43 55.9 43 57V70C43 74.4 46.6 78 51 78S59 74.4 59 70V57C59 55.9 58.1 55 57 55H55ZM45 57H55V70C55 72.2 53.2 74 51 74S47 72.2 47 70V57H45Z" fill="white"/>
+  <rect x="48" y="65" width="4" height="10" rx="2" fill="white"/>
+</svg>

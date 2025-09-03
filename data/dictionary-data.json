@@ -1,0 +1,261 @@
+[
+  {
+    "word": "the",
+    "phonetic": "/ði/",
+    "meanings": [
+      {
+        "partOfSpeech": "adverb",
+        "definitions": [
+          {
+            "definition": "With a comparative or with more and a verb phrase, establishes a correlation with one or more other such comparatives.",
+            "example": "It looks weaker and weaker, the more I think about it."
+          },
+          {
+            "definition": "With a comparative, and often with for it, indicates a result more like said comparative. This can be negated with none. See none the.",
+            "example": "I'm much the wiser for having had a difficult time like that."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "word": "and",
+    "phonetic": "",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          {
+            "definition": "In rhythm, the second half of a divided beat.",
+            "example": ""
+          }
+        ]
+      },
+      {
+        "partOfSpeech": "conjunction",
+        "definitions": [
+          {
+            "definition": "As a coordinating conjunction; expressing two elements to be taken together or in addition to each other.",
+            "example": ""
+          },
+          {
+            "definition": "(heading) Expressing a condition.",
+            "example": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "word": "of",
+    "phonetic": "/ɔv/",
+    "meanings": [
+      {
+        "partOfSpeech": "preposition",
+        "definitions": [
+          {
+            "definition": "Expressing distance or motion.",
+            "example": ""
+          },
+          {
+            "definition": "Expressing separation.",
+            "example": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "word": "to",
+    "phonetic": "/tʉː/",
+    "meanings": [
+      {
+        "partOfSpeech": "adverb",
+        "definitions": [
+          {
+            "definition": "Toward a closed, touching or engaging position.",
+            "example": "Please push the door to."
+          },
+          {
+            "definition": "Into the wind.",
+            "example": ""
+          }
+        ]
+      },
+      {
+        "partOfSpeech": "preposition",
+        "definitions": [
+          {
+            "definition": "Indicating destination: In the direction of, and arriving at.",
+            "example": "We are walking to the shop."
+          },
+          {
+            "definition": "Used to indicate the target or recipient of an action.",
+            "example": "He devoted himself to education."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "word": "a",
+    "phonetic": "/æɪ/",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          {
+            "definition": "The name of the Latin script letter A/a.",
+            "example": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "word": "in",
+    "phonetic": "/ɪn/",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          {
+            "definition": "A position of power or influence, or a way to get it.",
+            "example": "His parents got him an in with the company."
+          },
+          {
+            "definition": "(chiefly in the plural) One who, or that which, is in; especially, one who is in office.",
+            "example": ""
+          }
+        ]
+      },
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          {
+            "definition": "To enclose.",
+            "example": ""
+          },
+          {
+            "definition": "To take in; to harvest.",
+            "example": ""
+          }
+        ]
+      },
+      {
+        "partOfSpeech": "adjective",
+        "definitions": [
+          {
+            "definition": "Located indoors, especially at home or at one's office or place of work.",
+            "example": "Is Mr. Smith in?"
+          },
+          {
+            "definition": "Located inside something.",
+            "example": "Little by little I pushed the snake into the basket, until finally all of it was in."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "word": "have",
+    "phonetic": "",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          {
+            "definition": "A wealthy or privileged person.",
+            "example": ""
+          },
+          {
+            "definition": "One who has some (contextually specified) thing.",
+            "example": ""
+          }
+        ]
+      },
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          {
+            "definition": "To possess, own.",
+            "example": "I have a house and a car."
+          },
+          {
+            "definition": "To hold, as something at someone's disposal.",
+            "example": "Do you have the key? (not necessarily one's own key)"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "word": "it",
+    "phonetic": "/ɪt/",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          {
+            "definition": "One who is neither a he nor a she; a creature; a dehumanized being.",
+            "example": ""
+          },
+          {
+            "definition": "The person who chases and tries to catch the other players in the playground game of tag.",
+            "example": "In the next game, Adam and Tom will be it…"
+          }
+        ]
+      },
+      {
+        "partOfSpeech": "adjective",
+        "definitions": [
+          {
+            "definition": "Most fashionable.",
+            "example": ""
+          }
+        ]
+      },
+      {
+        "partOfSpeech": "pronoun",
+        "definitions": [
+          {
+            "definition": "The third-person singular personal pronoun that is normally used to refer to an inanimate object or abstract entity, also often used to refer to animals.",
+            "example": "I heard the sound of the school bus - it was early today."
+          },
+          {
+            "definition": "A third-person singular personal pronoun used to refer to a child, especially of unknown gender.",
+            "example": "She took the baby and held it in her arms."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "word": "you",
+    "phonetic": "/jʉː/",
+    "meanings": [
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          {
+            "definition": "To address (a person) using the pronoun you (in the past, especially to use you rather than thou, when you was considered more formal).",
+            "example": ""
+          }
+        ]
+      },
+      {
+        "partOfSpeech": "pronoun",
+        "definitions": [
+          {
+            "definition": "(object pronoun) The people spoken, or written to, as an object.",
+            "example": "Both of you should get ready now."
+          },
+          {
+            "definition": "(reflexive pronoun) (To) yourselves, (to) yourself.",
+            "example": ""
+          }
+        ]
+      }
+    ]
+  }
+]

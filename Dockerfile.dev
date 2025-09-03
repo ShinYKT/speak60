@@ -1,0 +1,19 @@
+# Development Dockerfile for local development only
+# Production deployment uses Vercel's build process
+
+FROM node:20-alpine
+
+WORKDIR /app
+
+# Install dependencies
+COPY package*.json ./
+RUN npm ci || npm install
+
+# Copy application code
+COPY . .
+
+# Expose port
+EXPOSE 3000
+
+# Development server
+CMD ["npm", "run", "dev"]

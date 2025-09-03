@@ -4,7 +4,9 @@
 
 import { Phrase } from '@/types';
 import { normalizeAudioUrl } from './audio';
-import { db } from './database';
+import { DatabaseService } from './database';
+
+const db = new DatabaseService();
 
 // Transform database phrase to client Phrase type
 function transformDbPhrase(dbPhrase: any): Phrase {

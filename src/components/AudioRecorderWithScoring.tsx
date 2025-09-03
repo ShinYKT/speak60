@@ -8,6 +8,7 @@ interface AudioRecorderWithScoringProps {
   onRecordingComplete: (audioBlob: Blob, audioUrl: string) => void
   onRecordingStateChange: (isRecording: boolean, duration: number) => void
   onScoringComplete: (result: ScoringResult) => void
+  onScoringError?: (error: string) => void
   recordingState: RecordingState
   canRecord: boolean
   attemptsRemaining: number
@@ -19,6 +20,7 @@ export default function AudioRecorderWithScoring({
   onRecordingComplete,
   onRecordingStateChange,
   onScoringComplete,
+  onScoringError,
   recordingState,
   canRecord,
   attemptsRemaining,
@@ -188,25 +190,17 @@ export default function AudioRecorderWithScoring({
     } catch (error) {
       console.error('Error scoring recording:', error)
       
-      // Fallback: generate mock score
-      const mockScore: ScoringResult = {
-        total: 75 + Math.floor(Math.random() * 20),
-        words: 30 + Math.floor(Math.random() * 10),
-        pron: 20 + Math.floor(Math.random() * 10),
-        intonation: 15 + Math.floor(Math.random() * 5),
-        pace: 7 + Math.floor(Math.random() * 3),
-        tokens: phrase.text.split(' ').map((word, index) => ({
-          text: word.replace(/[.,!?]/, ''),
-          startMs: index * 600,
-          endMs: (index + 1) * 600,
-          label: Math.random() > 0.7 ? 'warn' : 'good'
-        })),
-        highlights: [
-          { word: 'example', reason: '発音を確認してください' }
-        ]
-      }
+      // Report error to parent component
+      const errorMessage = error instanceof Error 
+        ? error.message 
+        : '採点処理中にエラーが発生しました'
       
-      onScoringComplete(mockScore)
+      if (onScoringError) {
+        onScoringError(errorMessage)
+      } else {
+        // Fallback: Show alert if no error handler provided
+        alert(`採点に失敗しました: ${errorMessage}\nもう一度お試しください。`)
+      }
     } finally {
       setIsScoring(false)
     }

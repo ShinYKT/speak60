@@ -1,13 +1,16 @@
-import { createServiceClient } from './supabase'
+import { supabaseAdmin } from './supabase-admin'
 
 export class DatabaseService {
-  private supabase = createServiceClient()
+  private supabase = supabaseAdmin
 
   // User Management
   async createOrUpdateUser(params: {
     email: string
     anonymousId?: string
   }) {
+    if (!this.supabase) {
+      throw new Error('Supabase client not initialized')
+    }
     const { email, anonymousId } = params
     
     const { data, error } = await this.supabase
@@ -28,6 +31,9 @@ export class DatabaseService {
   }
 
   async getUserByEmail(email: string) {
+    if (!this.supabase) {
+      throw new Error('Supabase client not initialized')
+    }
     const { data, error } = await this.supabase
       .from('users')
       .select('*')
@@ -39,6 +45,9 @@ export class DatabaseService {
   }
 
   async getUserById(userId: string) {
+    if (!this.supabase) {
+      throw new Error('Supabase client not initialized')
+    }
     const { data, error } = await this.supabase
       .from('users')
       .select('*')
@@ -51,6 +60,9 @@ export class DatabaseService {
 
   // Progress Management
   async getUserProgress(userId: string) {
+    if (!this.supabase) {
+      throw new Error('Supabase client not initialized')
+    }
     const { data, error } = await this.supabase
       .rpc('get_or_create_user_progress', {
         p_user_id: userId
@@ -312,6 +324,9 @@ export class DatabaseService {
 
   // Phrases Management
   async getPhraseByDay(dayIndex: number) {
+    if (!this.supabase) {
+      throw new Error('Supabase client not initialized')
+    }
     const { data, error } = await this.supabase
       .rpc('get_phrase_by_day', {
         p_day_index: dayIndex
@@ -321,7 +336,21 @@ export class DatabaseService {
     return data?.[0] || null
   }
 
+  async getPhraseById(phraseId: string) {
+    const { data, error } = await this.supabase
+      .from('phrases')
+      .select('*')
+      .eq('id', phraseId)
+      .single()
+
+    if (error && error.code !== 'PGRST116') throw error
+    return data
+  }
+
   async getPhrasesByCategory(category: string) {
+    if (!this.supabase) {
+      throw new Error('Supabase client not initialized')
+    }
     const { data, error } = await this.supabase
       .rpc('get_phrases_by_category', {
         p_category: category
@@ -332,6 +361,9 @@ export class DatabaseService {
   }
 
   async searchPhrases(query: string) {
+    if (!this.supabase) {
+      throw new Error('Supabase client not initialized')
+    }
     const { data, error } = await this.supabase
       .rpc('search_phrases', {
         p_query: query
@@ -359,6 +391,9 @@ export class DatabaseService {
   }
 
   async getAllPhrases(limit?: number, offset?: number) {
+    if (!this.supabase) {
+      throw new Error('Supabase client not initialized')
+    }
     let query = this.supabase
       .from('phrases')
       .select('*')
@@ -375,6 +410,9 @@ export class DatabaseService {
   }
 
   async getPhraseCategories() {
+    if (!this.supabase) {
+      throw new Error('Supabase client not initialized')
+    }
     const { data, error } = await this.supabase
       .from('phrase_categories')
       .select('*')

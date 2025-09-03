@@ -1,176 +1,143 @@
-'use client'
-
-import { useState, useEffect } from 'react'
-import { useRouter, useSearchParams } from 'next/navigation'
+import { createClient } from '@/lib/supabase/server'
+import { cookies } from 'next/headers'
+import { redirect } from 'next/navigation'
 import Link from 'next/link'
-import { useAuth } from '@/hooks/useAuth'
 
-export default function LoginPage() {
-  const [email, setEmail] = useState('')
-  const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null)
-  const router = useRouter()
-  const searchParams = useSearchParams()
-  const { signInWithEmail, isLoading, isAuthenticated } = useAuth()
-
-  // Redirect if already authenticated
-  useEffect(() => {
-    if (isAuthenticated) {
-      router.push('/')
-    }
-  }, [isAuthenticated, router])
-
-  // Handle URL error parameters
-  useEffect(() => {
-    const error = searchParams.get('error')
-    if (error) {
-      const errorMessages: Record<string, string> = {
-        'authentication_failed': '認証に失敗しました。もう一度お試しください。',
-        'no_code_provided': 'Magic Linkが正しくありません。新しいリンクをリクエストしてください。'
-      }
-      setMessage({
-        type: 'error',
-        text: errorMessages[error] || 'エラーが発生しました。'
-      })
-    }
-  }, [searchParams])
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    if (!email.trim()) return
-
-    setMessage(null)
-
-    const { error } = await signInWithEmail(email)
-
-    if (error) {
-      setMessage({
-        type: 'error',
-        text: error
-      })
-    } else {
-      setMessage({
-        type: 'success',
-        text: 'ログイン用リンクをメールに送信しました。メールをご確認ください。'
-      })
-      // Clear form
-      setEmail('')
-    }
+export default async function LoginPage({ searchParams }: { searchParams: { message: string } }) {
+  // 既にログイン済みなら /practice へ
+  const cookieStore = cookies()
+  const supabaseForCheck = createClient(cookieStore)
+  const { data: { session } } = await supabaseForCheck.auth.getSession()
+  if (session) {
+    redirect('/practice')
   }
 
-  const handleSignupRedirect = () => {
-    router.push('/auth/signup')
+  const handleSignIn = async (formData: FormData) => {
+    'use server'
+    const email = formData.get('email') as string
+    const password = formData.get('password') as string
+    const cookieStore = cookies()
+    const supabase = createClient(cookieStore)
+
+    const { error } = await supabase.auth.signInWithPassword({
+      email,
+      password,
+    })
+
+    if (error) {
+      return redirect(`/auth/login?message=${error.message}`)
+    }
+
+    return redirect('/practice')
+  }
+
+  const handleGoogleSignIn = async () => {
+    'use server'
+    const cookieStore = cookies()
+    const supabase = createClient(cookieStore)
+    const { data, error } = await supabase.auth.signInWithOAuth({
+      provider: 'google',
+      options: {
+        redirectTo: `${process.env.NEXT_PUBLIC_APP_URL}/auth/callback`,
+      },
+    })
+
+    if (data.url) {
+      return redirect(data.url)
+    }
+    
+    return redirect('/auth/login?message=Could not authenticate with Google')
   }
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-amber-50 via-orange-50 to-yellow-50 flex items-center justify-center">
       <div className="max-w-md w-full mx-4">
         <div className="bg-white rounded-2xl shadow-2xl overflow-hidden">
-          {/* Header */}
           <div className="bg-gradient-to-r from-amber-100 to-orange-100 p-8 text-center">
             <div className="text-4xl mb-3">🎤</div>
             <h1 className="text-2xl font-bold text-amber-900 mb-2">Speak60にログイン</h1>
             <p className="text-amber-700">
-              メールアドレスを入力すると、ログイン用リンクをお送りします
+              アカウント情報を入力してください
             </p>
           </div>
 
-          {/* Form */}
           <div className="p-8">
-            <form onSubmit={handleSubmit} className="space-y-6">
+            <form action={handleSignIn} className="space-y-6">
               <div>
                 <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
                   メールアドレス
                 </label>
                 <input
-                  type="email"
                   id="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="your@email.com"
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition-colors"
+                  name="email"
+                  type="email"
                   required
-                  disabled={isLoading}
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition-colors"
+                  placeholder="your@email.com"
                 />
               </div>
 
-              {/* Message */}
-              {message && (
-                <div className={`p-4 rounded-lg ${
-                  message.type === 'success' 
-                    ? 'bg-teal-50 border border-teal-200 text-teal-800' 
-                    : 'bg-red-50 border border-red-200 text-red-800'
-                }`}>
-                  {message.text}
+              <div>
+                <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-2">
+                  パスワード
+                </label>
+                <input
+                  id="password"
+                  name="password"
+                  type="password"
+                  required
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition-colors"
+                  placeholder="••••••••"
+                />
+              </div>
+
+              {searchParams.message && (
+                <div className="p-4 rounded-lg bg-red-50 border border-red-200 text-red-800">
+                  {searchParams.message}
                 </div>
               )}
 
-              {/* Submit Button */}
               <button
                 type="submit"
-                disabled={isLoading || !email.trim()}
-                className={`w-full py-3 px-4 rounded-lg font-semibold text-white transition-all ${
-                  isLoading || !email.trim()
-                    ? 'bg-gray-400 cursor-not-allowed'
-                    : 'bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 active:scale-[0.98]'
-                }`}
+                className="w-full py-3 px-4 rounded-lg font-semibold text-white transition-all bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 active:scale-[0.98]"
               >
-                {isLoading ? (
-                  <span className="flex items-center justify-center gap-2">
-                    <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-                    送信中...
-                  </span>
-                ) : (
-                  'ログイン用リンクを送信'
-                )}
+                ログイン
               </button>
             </form>
 
-            {/* Alternative Actions */}
-            <div className="mt-8 space-y-4">
-              <div className="relative">
-                <div className="absolute inset-0 flex items-center">
-                  <div className="w-full border-t border-gray-300" />
-                </div>
-                <div className="relative flex justify-center text-sm">
-                  <span className="px-2 bg-white text-gray-500">または</span>
-                </div>
+            <div className="mt-6 relative">
+              <div className="absolute inset-0 flex items-center">
+                <div className="w-full border-t border-gray-300" />
               </div>
-
-              <button
-                onClick={handleSignupRedirect}
-                className="w-full py-3 px-4 border border-gray-300 rounded-lg font-semibold text-gray-700 hover:bg-gray-50 transition-colors"
-              >
-                新規アカウントを作成
-              </button>
-
-              <div className="text-center">
-                <Link
-                  href="/"
-                  className="text-teal-600 hover:text-teal-800 text-sm font-medium"
-                >
-                  ← ホームに戻る
-                </Link>
+              <div className="relative flex justify-center text-sm">
+                <span className="px-2 bg-white text-gray-500">または</span>
               </div>
             </div>
+            
+            <form action={handleGoogleSignIn} className="mt-6">
+              <button
+                type="submit"
+                className="w-full flex justify-center items-center gap-3 py-3 px-4 border border-gray-300 rounded-lg font-semibold text-gray-700 hover:bg-gray-50 transition-colors"
+              >
+                <svg className="w-5 h-5" viewBox="0 0 48 48">
+                  <path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8c-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4C12.955 4 4 12.955 4 24s8.955 20 20 20s20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"></path>
+                  <path fill="#FF3D00" d="M6.306 14.691l6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4C16.318 4 9.656 8.337 6.306 14.691z"></path>
+                  <path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238C29.211 35.091 26.715 36 24 36c-5.222 0-9.519-3.486-11.181-8.264l-6.522 5.025C9.505 39.556 16.227 44 24 44z"></path>
+                  <path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303c-.792 2.237-2.231 4.166-4.087 5.571l6.19 5.238C42.012 36.49 44 30.861 44 24c0-1.341-.138-2.65-.389-3.917z"></path>
+                </svg>
+                Googleでログイン
+              </button>
+            </form>
 
-            {/* Info */}
-            <div className="mt-8 p-4 bg-blue-50 border border-blue-200 rounded-lg">
-              <h3 className="font-semibold text-blue-800 mb-2">📧 Magic Link認証について</h3>
-              <ul className="text-blue-700 text-sm space-y-1">
-                <li>• パスワード不要で安全にログイン</li>
-                <li>• リンクは15分間有効</li>
-                <li>• メールが届かない場合はスパムフォルダもご確認ください</li>
-              </ul>
+            <div className="mt-8 text-center">
+              <p className="text-sm text-gray-600">
+                アカウントをお持ちでないですか？{' '}
+                <Link href="/auth/signup" className="font-medium text-teal-600 hover:text-teal-800">
+                  新規登録
+                </Link>
+              </p>
             </div>
           </div>
-        </div>
-
-        {/* Support */}
-        <div className="text-center mt-6 text-sm text-gray-600">
-          <p>問題が発生した場合は <br />
-          <a href="mailto:support@speak60.app" className="text-teal-600 hover:underline font-medium">
-            support@speak60.app
-          </a> までお問い合わせください</p>
         </div>
       </div>
     </div>

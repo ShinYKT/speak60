@@ -177,6 +177,10 @@ async function handleSubscriptionUpdated(subscription: Stripe.Subscription) {
     const existingSubscription = await db.getSubscriptionByStripeId(subscription.id)
     
     if (existingSubscription) {
+      // Handle cancellation at period end
+      const cancelAtPeriodEnd = subscription.cancel_at_period_end
+      const canceledAt = subscription.canceled_at ? new Date(subscription.canceled_at * 1000) : null
+      
       await db.createOrUpdateSubscription({
         userId: existingSubscription.user_id,
         stripeCustomerId: subscription.customer as string,
@@ -185,12 +189,16 @@ async function handleSubscriptionUpdated(subscription: Stripe.Subscription) {
         status: subscription.status,
         currentPeriodStart: new Date(subscription.current_period_start * 1000),
         currentPeriodEnd: new Date(subscription.current_period_end * 1000),
+        cancelAtPeriodEnd,
+        canceledAt,
         anonymousId: existingSubscription.anonymous_id
       })
       
       console.log('Subscription updated:', { 
         subscriptionId: subscription.id, 
-        status: subscription.status 
+        status: subscription.status,
+        cancelAtPeriodEnd,
+        canceledAt
       })
     } else {
       console.warn('Subscription not found in database:', subscription.id)
@@ -231,19 +239,79 @@ async function handleSubscriptionDeleted(subscription: Stripe.Subscription) {
 async function handlePaymentSucceeded(invoice: Stripe.Invoice) {
   console.log('Payment succeeded for invoice:', invoice.id)
   
-  // TODO: In production:
-  // 1. Update payment history
-  // 2. Send payment confirmation email
-  // 3. Extend subscription period if needed
+  try {
+    // Get subscription and update payment history
+    if (invoice.subscription) {
+      const subscription = await stripe.subscriptions.retrieve(invoice.subscription as string)
+      const existingSubscription = await db.getSubscriptionByStripeId(subscription.id)
+      
+      if (existingSubscription) {
+        // Update subscription status to active if it was past_due
+        if (subscription.status === 'active' && existingSubscription.status !== 'active') {
+          await db.createOrUpdateSubscription({
+            userId: existingSubscription.user_id,
+            stripeCustomerId: subscription.customer as string,
+            stripeSubscriptionId: subscription.id,
+            stripePriceId: subscription.items.data[0]?.price.id,
+            status: 'active',
+            currentPeriodStart: new Date(subscription.current_period_start * 1000),
+            currentPeriodEnd: new Date(subscription.current_period_end * 1000),
+            anonymousId: existingSubscription.anonymous_id
+          })
+          
+          console.log('Subscription reactivated after successful payment:', subscription.id)
+        }
+        
+        // TODO: Store payment record in payment history table
+        // await db.createPaymentRecord({
+        //   userId: existingSubscription.user_id,
+        //   stripeInvoiceId: invoice.id,
+        //   amount: invoice.amount_paid,
+        //   currency: invoice.currency,
+        //   status: 'succeeded',
+        //   paidAt: new Date(invoice.status_transitions.paid_at! * 1000)
+        // })
+      }
+    }
+  } catch (error) {
+    console.error('Error handling payment succeeded:', error)
+  }
 }
 
 async function handlePaymentFailed(invoice: Stripe.Invoice) {
   console.log('Payment failed for invoice:', invoice.id)
   
-  // TODO: In production:
-  // 1. Update payment status
-  // 2. Send payment failure notification
-  // 3. Handle dunning logic (retry payments)
+  try {
+    // Get subscription and update status
+    if (invoice.subscription) {
+      const subscription = await stripe.subscriptions.retrieve(invoice.subscription as string)
+      const existingSubscription = await db.getSubscriptionByStripeId(subscription.id)
+      
+      if (existingSubscription) {
+        // Update subscription status to past_due
+        await db.createOrUpdateSubscription({
+          userId: existingSubscription.user_id,
+          stripeCustomerId: subscription.customer as string,
+          stripeSubscriptionId: subscription.id,
+          stripePriceId: subscription.items.data[0]?.price.id,
+          status: subscription.status, // Could be past_due, unpaid, etc.
+          currentPeriodStart: new Date(subscription.current_period_start * 1000),
+          currentPeriodEnd: new Date(subscription.current_period_end * 1000),
+          anonymousId: existingSubscription.anonymous_id
+        })
+        
+        console.log('Subscription status updated due to payment failure:', {
+          subscriptionId: subscription.id,
+          status: subscription.status
+        })
+        
+        // TODO: Send payment failure notification email
+        // TODO: Implement dunning logic (retry payments)
+      }
+    }
+  } catch (error) {
+    console.error('Error handling payment failed:', error)
+  }
 }
 
 // GET endpoint for webhook status

@@ -1,0 +1,82 @@
+[
+  {
+    "word": "the",
+    "phonetic": "/ði/",
+    "meanings": [
+      {
+        "partOfSpeech": "adverb",
+        "definitions": [
+          {
+            "definition": "With a comparative or with more and a verb phrase, establishes a correlation with one or more other such comparatives.",
+            "example": "It looks weaker and weaker, the more I think about it.",
+            "definitionJa": "比較級や動詞句とともに用いられ、他の同様の比較級との関連を示す。",
+            "exampleJa": "それについて考えれば考えるほど、ますます弱くなっているように見える。"
+          },
+          {
+            "definition": "With a comparative, and often with for it, indicates a result more like said comparative. This can be negated with none. See none the.",
+            "example": "I'm much the wiser for having had a difficult time like that.",
+            "definitionJa": "比較級とともに、しばしば for it とともに用いられ、その比較級に似た結果を示す。none で否定することができる。none the を参照。",
+            "exampleJa": "あのような困難な経験をして、私ははるかに賢くなった。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "word": "and",
+    "phonetic": "",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          {
+            "definition": "In rhythm, the second half of a divided beat.",
+            "example": "",
+            "definitionJa": "リズムにおいて、分割された拍の後半。",
+            "exampleJa": ""
+          }
+        ]
+      },
+      {
+        "partOfSpeech": "conjunction",
+        "definitions": [
+          {
+            "definition": "As a coordinating conjunction; expressing two elements to be taken together or in addition to each other.",
+            "example": "",
+            "definitionJa": "並列接続詞として; 2つの要素を一緒に取る、または互いに加えることを表す。",
+            "exampleJa": ""
+          },
+          {
+            "definition": "(heading) Expressing a condition.",
+            "example": "",
+            "definitionJa": "(見出し) 条件を表す。",
+            "exampleJa": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "word": "of",
+    "phonetic": "/ɔv/",
+    "meanings": [
+      {
+        "partOfSpeech": "preposition",
+        "definitions": [
+          {
+            "definition": "Expressing distance or motion.",
+            "example": "",
+            "definitionJa": "距離や動きを表す。",
+            "exampleJa": ""
+          },
+          {
+            "definition": "Expressing separation.",
+            "example": "",
+            "definitionJa": "分離を表す。",
+            "exampleJa": ""
+          }
+        ]
+      }
+    ]
+  }
+]

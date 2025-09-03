@@ -1,113 +1,75 @@
+import { createServerClient } from '@supabase/ssr'
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 
-export function middleware(request: NextRequest) {
-  console.log('Middleware executing for:', request.nextUrl.pathname)
-  const response = NextResponse.next()
+export async function middleware(req: NextRequest) {
+  let res = NextResponse.next({
+    request: { headers: req.headers },
+  })
 
-  // Test header to verify middleware is working
-  response.headers.set('X-Test-Middleware', 'working')
+  // Set minimal security headers (avoid CSP blocking external auth endpoints)
+  res.headers.set('X-Frame-Options', 'DENY')
+  res.headers.set('X-Content-Type-Options', 'nosniff')
+  res.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin')
+  res.headers.set('Permissions-Policy', 'camera=(self), microphone=(self), geolocation=()')
 
-  // Apply basic security headers
-  response.headers.set('X-Frame-Options', 'DENY')
-  response.headers.set('X-Content-Type-Options', 'nosniff')
-  response.headers.set('Content-Security-Policy', "default-src 'self'")
-
-  // Apply comprehensive security headers
-  response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin')
-  response.headers.set('X-XSS-Protection', '1; mode=block')
-  response.headers.set('Permissions-Policy', 'camera=(self), microphone=(self), geolocation=()')
-  
-  // HSTS only in production with HTTPS
-  if (process.env.NODE_ENV === 'production' && request.nextUrl.protocol === 'https:') {
-    response.headers.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains')
+  // Preflight handling for API
+  if (req.method === 'OPTIONS') {
+    return new NextResponse(null, { status: 200, headers: res.headers })
   }
 
-  // Rate limiting headers for API routes
-  if (request.nextUrl.pathname.startsWith('/api/')) {
-    // Basic rate limiting info (actual rate limiting is handled in API routes)
-    response.headers.set('X-RateLimit-Policy', 'Varies by endpoint and authentication status')
-  }
-
-  // CORS headers for API routes
-  if (request.nextUrl.pathname.startsWith('/api/')) {
-    const origin = request.headers.get('origin')
-    const isDevelopment = process.env.NODE_ENV === 'development'
-    
-    const allowedOrigins = isDevelopment 
-      ? ['http://localhost:3000', 'http://localhost:3001', 'http://localhost:3002']
-      : ['https://speak60.app', 'https://www.speak60.app']
-
-    if (origin && allowedOrigins.includes(origin)) {
-      response.headers.set('Access-Control-Allow-Origin', origin)
+  // Create Supabase server client and sync auth cookies through middleware
+  const supabase = createServerClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    {
+      cookies: {
+        get(name: string) {
+          return req.cookies.get(name)?.value
+        },
+        set(name: string, value: string, options: any) {
+          req.cookies.set({ name, value, ...options })
+          res = NextResponse.next({ request: { headers: req.headers } })
+          res.cookies.set({ name, value, ...options })
+        },
+        remove(name: string, options: any) {
+          req.cookies.set({ name, value: '', ...options })
+          res = NextResponse.next({ request: { headers: req.headers } })
+          res.cookies.set({ name, value: '', ...options })
+        },
+      },
     }
-    
-    response.headers.set('Access-Control-Allow-Methods', 'GET, POST, PUT, PATCH, DELETE, OPTIONS')
-    response.headers.set('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-CSRF-Token')
-    response.headers.set('Access-Control-Allow-Credentials', 'true')
+  )
+
+  // テスト/開発用の偽セッション（Playwrightで利用）
+  let session: any = null
+  if (process.env.TEST_FAKE_AUTH === '1') {
+    session = { user: { id: 'test-user-id', email: 'test@example.com' } }
+  } else {
+    const {
+      data: { session: realSession },
+    } = await supabase.auth.getSession()
+    session = realSession
   }
 
-  // Handle preflight OPTIONS requests
-  if (request.method === 'OPTIONS') {
-    return new NextResponse(null, { status: 200, headers: response.headers })
+  const { pathname } = req.nextUrl
+  const protectedRoutes = ['/practice', '/vocabulary', '/phrases', '/history', '/account']
+
+  // Redirect unauthenticated users away from protected routes
+  if (!session && protectedRoutes.some((p) => pathname.startsWith(p))) {
+    return NextResponse.redirect(new URL('/auth/login', req.url))
   }
 
-  // Block suspicious requests
-  const userAgent = request.headers.get('user-agent') || ''
-  const suspiciousPatterns = [
-    /bot/i,
-    /crawler/i,
-    /scanner/i,
-    /sqlmap/i,
-    /nmap/i,
-    /nikto/i
-  ]
-
-  // Only block obviously malicious user agents, not legitimate crawlers
-  if (suspiciousPatterns.some(pattern => pattern.test(userAgent)) && 
-      !userAgent.includes('Googlebot') && 
-      !userAgent.includes('Bingbot')) {
-    
-    const suspiciousResponse = new NextResponse('Forbidden', { status: 403 })
-    suspiciousResponse.headers.set('X-Blocked-Reason', 'Suspicious User Agent')
-    return suspiciousResponse
+  // Redirect signed-in users from landing or auth pages to practice
+  if (session && (pathname === '/' || pathname.startsWith('/auth'))) {
+    return NextResponse.redirect(new URL('/practice', req.url))
   }
 
-  // Block requests with suspicious paths
-  const path = request.nextUrl.pathname
-  const suspiciousPaths = [
-    '/wp-admin',
-    '/admin',
-    '/.env',
-    '/config',
-    '/.git',
-    '/backup',
-    '/phpmyadmin',
-    '/wp-content',
-    '/wp-includes'
-  ]
-
-  if (suspiciousPaths.some(suspiciousPath => path.startsWith(suspiciousPath))) {
-    const suspiciousResponse = new NextResponse('Not Found', { status: 404 })
-    suspiciousResponse.headers.set('X-Blocked-Reason', 'Suspicious Path')
-    return suspiciousResponse
-  }
-
-  // Add request ID for tracking
-  const requestId = crypto.randomUUID()
-  response.headers.set('X-Request-ID', requestId)
-
-  return response
+  return res
 }
 
 export const config = {
   matcher: [
-    /*
-     * Match all request paths except for the ones starting with:
-     * - _next/static (static files)
-     * - _next/image (image optimization files)
-     * - favicon.ico (favicon file)
-     */
     '/((?!_next/static|_next/image|favicon.ico).*)',
   ],
 }

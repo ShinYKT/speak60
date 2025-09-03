@@ -1,110 +1,60 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { useAuth } from '@/hooks/useAuth'
+import { User, SupabaseClient } from '@supabase/supabase-js'
 
-interface SubscriptionData {
+export interface SubscriptionInfo {
   isActive: boolean
-  isLoading: boolean
-  subscription: any | null
-  error: string | null
+  planType: 'free' | 'starter' | 'basic' | 'premium'
   canAttempt: boolean
-  attemptsRemaining: number
-  planType: 'free' | 'premium'
-  currentPeriodEnd: Date | null
+  isLoading: boolean
 }
 
-export function useSubscription(): SubscriptionData {
-  const { user, isAuthenticated, isLoading: authLoading } = useAuth()
-  const [subscription, setSubscription] = useState<any | null>(null)
+// The hook now accepts a Supabase client and a user object
+export function useSubscription(supabase: SupabaseClient, user: User | null): SubscriptionInfo {
+  const [subscription, setSubscription] = useState<any>(null)
   const [isLoading, setIsLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
-    let isMounted = true
+    if (!user) {
+      setIsLoading(false)
+      return
+    }
 
     const fetchSubscription = async () => {
-      if (authLoading) return
-      
       setIsLoading(true)
-      setError(null)
-
       try {
-        if (!isAuthenticated || !user) {
-          // Anonymous user - always free plan
-          if (isMounted) {
-            setSubscription(null)
-            setIsLoading(false)
-          }
-          return
-        }
+        const { data, error } = await supabase
+          .from('subscriptions')
+          .select('*')
+          .eq('user_id', user.id)
+          .in('status', ['trialing', 'active'])
+          .single()
 
-        // Fetch user subscription status
-        const response = await fetch('/api/subscription/status', {
-          method: 'GET',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-        })
-
-        if (!response.ok) {
-          if (response.status === 404) {
-            // No subscription found - this is normal for new users
-            if (isMounted) {
-              setSubscription(null)
-              setIsLoading(false)
-            }
-            return
-          }
-          throw new Error(`HTTP ${response.status}`)
+        if (error && error.code !== 'PGRST116') { // PGRST116 = no rows found
+          throw error
         }
-
-        const data = await response.json()
-        
-        if (isMounted) {
-          setSubscription(data.subscription)
-          setIsLoading(false)
-        }
+        setSubscription(data)
       } catch (error) {
         console.error('Error fetching subscription:', error)
-        if (isMounted) {
-          setError(error instanceof Error ? error.message : 'Failed to load subscription')
-          setIsLoading(false)
-        }
+      } finally {
+        setIsLoading(false)
       }
     }
 
     fetchSubscription()
+  }, [user, supabase])
 
-    return () => {
-      isMounted = false
-    }
-  }, [user, isAuthenticated, authLoading])
-
-  // Calculate subscription status
-  const isActive = subscription && 
-    ['active', 'trialing'].includes(subscription.status) &&
-    (!subscription.current_period_end || new Date(subscription.current_period_end) > new Date())
-
-  const planType = isActive ? 'premium' : 'free'
+  const isActive = !!subscription && ['trialing', 'active'].includes(subscription.status)
   
-  // For free users, they get 1 attempt per day
-  // For premium users, they get unlimited attempts  
-  const canAttempt = isActive || planType === 'free'
-  const attemptsRemaining = isActive ? Infinity : 1
-
-  const currentPeriodEnd = subscription?.current_period_end 
-    ? new Date(subscription.current_period_end)
-    : null
+  const planType = isActive ? (subscription.plan_id === 'premium' ? 'premium' : 'basic') : 'free'
+  
+  const canAttempt = isActive
 
   return {
-    isActive: !!isActive,
-    isLoading,
-    subscription,
-    error,
-    canAttempt,
-    attemptsRemaining,
+    isActive,
     planType,
-    currentPeriodEnd,
+    canAttempt,
+    isLoading,
   }
 }
