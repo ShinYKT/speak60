@@ -1,16 +1,13 @@
-import { createClient } from '@/lib/supabase/server'
 import { cookies } from 'next/headers'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
+import LoginForm from '@/components/auth/LoginForm'
+import { getServerSession } from 'next-auth'
+import { authOptions } from '@/app/api/auth/[...nextauth]/route'
 
 export default async function LoginPage({ searchParams }: { searchParams: { message: string } }) {
-  // 既にログイン済みなら /practice へ
-  const cookieStore = cookies()
-  const supabaseForCheck = createClient(cookieStore)
-  const { data: { session } } = await supabaseForCheck.auth.getSession()
-  if (session) {
-    redirect('/practice')
-  }
+  const session = await getServerSession(authOptions)
+  if (session) redirect('/practice')
 
   const handleSignIn = async (formData: FormData) => {
     'use server'
@@ -62,48 +59,7 @@ export default async function LoginPage({ searchParams }: { searchParams: { mess
           </div>
 
           <div className="p-8">
-            <form action={handleSignIn} className="space-y-6">
-              <div>
-                <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
-                  メールアドレス
-                </label>
-                <input
-                  id="email"
-                  name="email"
-                  type="email"
-                  required
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition-colors"
-                  placeholder="your@email.com"
-                />
-              </div>
-
-              <div>
-                <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-2">
-                  パスワード
-                </label>
-                <input
-                  id="password"
-                  name="password"
-                  type="password"
-                  required
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition-colors"
-                  placeholder="••••••••"
-                />
-              </div>
-
-              {searchParams.message && (
-                <div className="p-4 rounded-lg bg-red-50 border border-red-200 text-red-800">
-                  {searchParams.message}
-                </div>
-              )}
-
-              <button
-                type="submit"
-                className="w-full py-3 px-4 rounded-lg font-semibold text-white transition-all bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 active:scale-[0.98]"
-              >
-                ログイン
-              </button>
-            </form>
+            <LoginForm />
 
             <div className="mt-6 relative">
               <div className="absolute inset-0 flex items-center">

@@ -2,61 +2,26 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
-import { createClient } from '@/lib/supabase/client'
+import { useSession, signOut } from 'next-auth/react'
 
 export default function LandingHeaderAuthButtons() {
-  const supabase = createClient()
-  const [isLoading, setIsLoading] = useState(true)
-  const [isAuthenticated, setIsAuthenticated] = useState(false)
+  const { data: session, status } = useSession()
   const [email, setEmail] = useState<string | null>(null)
 
   useEffect(() => {
-    const load = async () => {
-      try {
-        const res = await fetch('/api/auth/session', { credentials: 'include' })
-        const data = await res.json()
-        setIsAuthenticated(!!data?.isAuthenticated)
-        setEmail(data?.user?.email || null)
-      } finally {
-        setIsLoading(false)
-      }
-    }
-    load()
+    setEmail(session?.user?.email ?? null)
+  }, [session])
 
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-      setIsAuthenticated(!!session?.user)
-      setEmail(session?.user?.email ?? null)
-    })
-
-    return () => subscription.unsubscribe()
-  }, [supabase])
-
-  const handleSignOut = async () => {
-    await supabase.auth.signOut()
-    setIsAuthenticated(false)
-    setEmail(null)
-  }
-
-  if (isLoading) {
+  if (status === 'loading') {
     return <div className="w-24 h-10 bg-gray-200 rounded-lg animate-pulse"></div>
   }
 
-  if (isAuthenticated) {
+  if (session?.user) {
     return (
       <div className="flex items-center gap-2">
         <span className="text-sm text-amber-800 hidden sm:block max-w-xs truncate">{email}</span>
-        <Link
-          href="/practice"
-          className="text-sm bg-teal-500 hover:bg-teal-600 text-white px-4 py-2 rounded-lg transition-colors"
-        >
-          アプリへ
-        </Link>
-        <button
-          onClick={handleSignOut}
-          className="text-sm px-4 py-2 rounded-lg transition-colors border bg-white/50 hover:bg-white/70 text-amber-800 border-amber-300"
-        >
-          ログアウト
-        </button>
+        <Link href="/practice" className="text-sm bg-teal-500 hover:bg-teal-600 text-white px-4 py-2 rounded-lg transition-colors">アプリへ</Link>
+        <button onClick={() => signOut({ redirect: true, callbackUrl: '/' })} className="text-sm px-4 py-2 rounded-lg transition-colors border bg-white/50 hover:bg-white/70 text-amber-800 border-amber-300">ログアウト</button>
       </div>
     )
   }

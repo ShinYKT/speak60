@@ -2,31 +2,264 @@
 
 ```yaml
 - generic [active] [ref=e1]:
-  - generic [ref=e3]:
-    - generic [ref=e4]:
-      - heading "Matching Platform" [level=1] [ref=e5]
-      - heading "アカウントにログイン" [level=2] [ref=e6]
-    - generic [ref=e7]:
-      - generic [ref=e8]:
-        - generic [ref=e9]:
-          - generic [ref=e10]: メールアドレス
-          - textbox "your@example.com" [ref=e12]
-        - generic [ref=e13]:
-          - generic [ref=e14]: パスワード
-          - generic [ref=e15]:
-            - textbox "パスワードを入力" [ref=e16]
-            - button [ref=e19] [cursor=pointer]:
-              - img [ref=e20] [cursor=pointer]
-      - generic [ref=e23]:
-        - generic [ref=e24]:
-          - checkbox "ログイン状態を保持" [ref=e25]
-          - generic [ref=e26]: ログイン状態を保持
-        - link "パスワードを忘れた方" [ref=e28] [cursor=pointer]:
-          - /url: /auth/forgot-password
-      - button "ログイン" [ref=e29] [cursor=pointer]
-      - generic [ref=e31]:
-        - text: アカウントをお持ちでない方は
-        - link "新規登録" [ref=e32] [cursor=pointer]:
-          - /url: /auth/register
-  - alert [ref=e33]
+  - banner [ref=e2]:
+    - generic [ref=e3]:
+      - link "S Speak60 英語発音練習" [ref=e4] [cursor=pointer]:
+        - /url: /
+        - generic [ref=e6] [cursor=pointer]: S
+        - generic [ref=e7] [cursor=pointer]:
+          - heading "Speak60" [level=1] [ref=e8] [cursor=pointer]
+          - paragraph [ref=e9] [cursor=pointer]: 英語発音練習
+      - generic [ref=e10]:
+        - generic [ref=e11]: test@example.com
+        - link "アプリへ" [ref=e12] [cursor=pointer]:
+          - /url: /practice
+        - button "ログアウト" [ref=e13] [cursor=pointer]
+  - main [ref=e14]:
+    - generic [ref=e17]:
+      - generic [ref=e18]:
+        - heading "1日たった60秒で、 自信がつく 英語発音。" [level=1] [ref=e20]:
+          - text: 1日たった60秒で、
+          - generic [ref=e21]:
+            - text: 自信がつく
+            - text: 英語発音。
+        - paragraph [ref=e22]: Speak60は、毎日1つのフレーズを練習するだけで、あなたの英語が劇的に変わる。 忙しいあなたでも、これなら続く。
+        - link "今すぐ無料で試す" [ref=e24] [cursor=pointer]:
+          - /url: "#pricing"
+      - img "Speak60アプリの画面" [ref=e27]
+    - generic [ref=e29]:
+      - generic [ref=e30]:
+        - heading "その一言が、 言えなかった。" [level=2] [ref=e31]:
+          - text: その一言が、
+          - generic [ref=e32]: 言えなかった。
+        - paragraph [ref=e33]: 英語であと一歩が踏み出せない、そんな経験ありませんか？
+      - generic [ref=e34]:
+        - generic [ref=e35]:
+          - generic [ref=e36]: 😥
+          - heading "会議で、また黙ってしまった" [level=3] [ref=e37]
+          - paragraph [ref=e38]: 頭の中では意見があるのに、発音に自信がなくて、結局なにも言えずに終わる…
+        - generic [ref=e39]:
+          - generic [ref=e40]: ✈️
+          - heading "旅行先で、楽しさ半減" [level=3] [ref=e41]
+          - paragraph [ref=e42]: 簡単な単語しか出てこない。もっと現地の人と話せたら、旅はもっと楽しいはずなのに…
+        - generic [ref=e43]:
+          - generic [ref=e44]: 📚
+          - heading "買っただけの教材の山" [level=3] [ref=e45]
+          - paragraph [ref=e46]: 「いつかやろう」が、もう1年。忙しい毎日で、まとまった学習時間は確保できない…
+    - generic [ref=e48]:
+      - heading "想像してみてください、 英語を話す、新しいあなたの未来を。" [level=2] [ref=e49]:
+        - text: 想像してみてください、
+        - generic [ref=e50]: 英語を話す、新しいあなたの未来を。
+      - paragraph [ref=e51]: たった60秒の習慣が、あなたの世界を大きく広げます。
+      - generic [ref=e52]:
+        - generic [ref=e53]:
+          - generic [ref=e54]: 💼
+          - heading "仕事で、頼られる存在に。" [level=3] [ref=e55]
+          - paragraph [ref=e56]: 海外の同僚とスムーズに議論を交わし、プロジェクトを成功に導く。あなたの意見が、世界を動かす。
+        - generic [ref=e57]:
+          - generic [ref=e58]: 🌍
+          - heading "旅が、もっと自由に。" [level=3] [ref=e59]
+          - paragraph [ref=e60]: ガイドブックにない道を歩き、現地の人と笑い合う。言葉の壁を越え、一生の思い出を作る。
+        - generic [ref=e61]:
+          - generic [ref=e62]: 🎬
+          - heading "文化を、深く味わう。" [level=3] [ref=e63]
+          - paragraph [ref=e64]: 字幕なしで映画のジョークに笑い、洋楽の歌詞に心を揺さぶられる。コンテンツを100%楽しむ。
+    - generic [ref=e66]:
+      - generic [ref=e67]:
+        - heading "Speak60なら、続けられる、だから変われる。" [level=2] [ref=e68]:
+          - text: Speak60なら、
+          - generic [ref=e69]: 続けられる、だから変われる。
+        - paragraph [ref=e70]: あなたの「変わりたい」を、テクノロジーで全力サポート。
+      - generic [ref=e71]:
+        - generic [ref=e72]:
+          - generic [ref=e73]:
+            - generic [ref=e75]: 🎤
+            - heading "録音＆即時スコアリング" [level=3] [ref=e76]
+            - paragraph [ref=e77]: あなたの発音を録音すると、AIが即座に点数化。客観的なフィードバックで、自分の成長が手に取るようにわかります。
+          - img "スコア画面" [ref=e79]
+        - generic [ref=e80]:
+          - generic [ref=e81]:
+            - generic [ref=e83]: 🎨
+            - heading "視覚的なフィードバック" [level=3] [ref=e84]
+            - paragraph [ref=e85]: うまく発音できた単語は緑色、少し違う単語は黄色でハイライト。どこを直せばいいか一目でわかるから、上達が早い！
+          - img "色分けフィードバック" [ref=e87]
+        - generic [ref=e88]:
+          - generic [ref=e89]:
+            - generic [ref=e91]: 🗓️
+            - heading "継続が楽しくなる仕組み" [level=3] [ref=e92]
+            - paragraph [ref=e93]: 毎日の練習はカレンダーに記録され、スタンプが貯まります。連続練習記録（ストリーク）で、モチベーションが自然と続きます。
+          - img "練習カレンダー" [ref=e95]
+    - generic [ref=e97]:
+      - heading "たったの 3ステップ で、 未来への一歩を踏み出そう。" [level=2] [ref=e98]:
+        - text: たったの
+        - generic [ref=e99]: 3ステップ
+        - text: で、
+        - text: 未来への一歩を踏み出そう。
+      - generic [ref=e100]:
+        - generic [ref=e102]:
+          - generic [ref=e103]: "1"
+          - generic [ref=e104]: 📖
+          - heading "フレーズを確認" [level=3] [ref=e105]
+          - paragraph [ref=e106]: 今日のフレーズとお手本音声を聞く
+        - generic [ref=e108]:
+          - generic [ref=e109]: "2"
+          - generic [ref=e110]: 🗣️
+          - heading "発音を録音" [level=3] [ref=e111]
+          - paragraph [ref=e112]: マイクボタンを押してあなたの声を聞かせる
+        - generic [ref=e114]:
+          - generic [ref=e115]: "3"
+          - generic [ref=e116]: 📊
+          - heading "結果をチェック" [level=3] [ref=e117]
+          - paragraph [ref=e118]: AIの分析結果を見て改善点を知る
+    - generic [ref=e120]:
+      - heading "あなたの目標に合わせた、4つのプラン" [level=2] [ref=e121]
+      - paragraph [ref=e122]: あなたの学習スタイルで、未来への投資を始めましょう。
+      - generic [ref=e123]:
+        - generic [ref=e124]:
+          - heading "Free" [level=3] [ref=e125]
+          - paragraph [ref=e126]: 体験と単語学習
+          - paragraph [ref=e127]: ¥0
+          - paragraph [ref=e128]: コア機能の楽しさと、単語帳の便利さを知る。
+          - list [ref=e129]:
+            - listitem [ref=e130]:
+              - generic [ref=e131]: ✓
+              - generic [ref=e132]: Day1のフレーズ練習 (2回まで)
+            - listitem [ref=e133]:
+              - generic [ref=e134]: ✓
+              - generic [ref=e135]: 必須単語2800へのアクセス
+          - link "無料で始める" [ref=e137] [cursor=pointer]:
+            - /url: /practice
+        - generic [ref=e138]:
+          - heading "Starter" [level=3] [ref=e139]
+          - paragraph [ref=e140]: 毎日の習慣化
+          - paragraph [ref=e141]:
+            - text: ¥100
+            - generic [ref=e142]: (税込)/月
+          - paragraph [ref=e143]: 圧倒的な価格で、毎日の学習習慣を身につける。
+          - list [ref=e144]:
+            - listitem [ref=e145]:
+              - generic [ref=e146]: ✓
+              - generic [ref=e148]: 「今日の一文」練習し放題
+            - listitem [ref=e149]:
+              - generic [ref=e150]: ✓
+              - generic [ref=e151]: 必須単語2800へのアクセス
+            - listitem [ref=e152]:
+              - generic [ref=e153]: ✓
+              - generic [ref=e154]: 広告の非表示
+          - link "100円で始める" [ref=e156] [cursor=pointer]:
+            - /url: /practice
+        - generic [ref=e157]:
+          - generic [ref=e158]: おすすめ
+          - heading "Basic" [level=3] [ref=e159]
+          - paragraph [ref=e160]: 復習で定着
+          - paragraph [ref=e161]:
+            - text: ¥480
+            - generic [ref=e162]: (税込)/月
+          - paragraph [ref=e163]: 過去のフレーズも復習して、知識を確実に自分のものに。
+          - list [ref=e164]:
+            - listitem [ref=e165]:
+              - generic [ref=e166]: ✓
+              - generic [ref=e167]: Starterプランの全機能
+            - listitem [ref=e168]:
+              - generic [ref=e169]: ✓
+              - generic [ref=e171]: 過去の全フレーズ練習し放題
+            - listitem [ref=e172]:
+              - generic [ref=e173]: ✓
+              - generic [ref=e174]: 忘却曲線に基づく復習 (SRS)
+          - link "Basicプランで始める" [ref=e176] [cursor=pointer]:
+            - /url: /practice
+        - generic [ref=e177]:
+          - generic [ref=e178]: AIパーソナルコーチ
+          - heading "Premium" [level=3] [ref=e179]
+          - paragraph [ref=e180]: 弱点克服と発音の完成
+          - paragraph [ref=e181]:
+            - text: ¥980
+            - generic [ref=e182]: (税込)/月
+          - paragraph [ref=e183]: AIがあなたの弱点を分析し、発音を完成の域まで引き上げる。
+          - list [ref=e184]:
+            - listitem [ref=e185]:
+              - generic [ref=e186]: ✓
+              - generic [ref=e187]: Basicプランの全機能
+            - listitem [ref=e188]:
+              - generic [ref=e189]: ✓
+              - generic [ref=e190]:
+                - generic [ref=e191]: 高度な発音分析
+                - text: (イントネーション等)
+            - listitem [ref=e192]:
+              - generic [ref=e193]: ✓
+              - generic [ref=e195]: ウィークポイント集中ドリル
+            - listitem [ref=e196]:
+              - generic [ref=e197]: ✓
+              - generic [ref=e198]: カスタムフレーズ練習機能
+            - listitem [ref=e199]:
+              - generic [ref=e200]: ✓
+              - generic [ref=e201]: 特別コンテンツへのアクセス
+          - link "最高の体験を始める" [ref=e203] [cursor=pointer]:
+            - /url: /practice
+      - paragraph [ref=e204]:
+        - text: ※全有料プランで、年額払いなら
+        - generic [ref=e205]: 実質2ヶ月分無料！
+        - text: いつでも解約可能です。
+    - generic [ref=e207]:
+      - generic [ref=e208]:
+        - heading "喜びの 声 が続々！" [level=2] [ref=e209]:
+          - text: 喜びの
+          - generic [ref=e210]: 声
+          - text: が続々！
+        - paragraph [ref=e211]: 多くのユーザーが、Speak60で発音の向上を実感しています。
+      - generic [ref=e212]:
+        - generic [ref=e213]:
+          - generic [ref=e214]:
+            - img "A.Kさん" [ref=e215]
+            - generic [ref=e216]:
+              - heading "A.Kさん (会社員)" [level=4] [ref=e217]
+              - paragraph [ref=e218]: ★★★★★
+          - paragraph [ref=e219]: 「毎朝の通勤中に60秒だけ。これなら無理なく続けられます。自分の声が客観的に評価されるのが新鮮で、ゲーム感覚で楽しんでいます。」
+        - generic [ref=e220]:
+          - generic [ref=e221]:
+            - img "Y.Sさん" [ref=e222]
+            - generic [ref=e223]:
+              - heading "Y.Sさん (学生)" [level=4] [ref=e224]
+              - paragraph [ref=e225]: ★★★★★
+          - paragraph [ref=e226]: 「留学前に発音を矯正したくて始めました。色で間違いを指摘してくれるので、どこを意識すればいいか分かりやすい！月100円は安すぎます。」
+        - generic [ref=e227]:
+          - generic [ref=e228]:
+            - img "T.Mさん" [ref=e229]
+            - generic [ref=e230]:
+              - heading "T.Mさん (主婦)" [level=4] [ref=e231]
+              - paragraph [ref=e232]: ★★★★☆
+          - paragraph [ref=e233]: 「子供と一緒に毎日挑戦しています。お手本と聞き比べながら、楽しく英語に触れる良い機会になっています。デザインが可愛くて好きです。」
+    - generic [ref=e235]:
+      - heading "よくある質問" [level=2] [ref=e236]
+      - generic [ref=e237]:
+        - group [ref=e239]:
+          - generic "どのプランを選べばいいですか？ +" [ref=e240] [cursor=pointer]:
+            - generic [ref=e241] [cursor=pointer]: どのプランを選べばいいですか？
+            - generic [ref=e242] [cursor=pointer]: +
+        - group [ref=e244]:
+          - generic "英語が全くの初心者でも大丈夫ですか？ +" [ref=e245] [cursor=pointer]:
+            - generic [ref=e246] [cursor=pointer]: 英語が全くの初心者でも大丈夫ですか？
+            - generic [ref=e247] [cursor=pointer]: +
+        - group [ref=e249]:
+          - generic "支払い方法は何がありますか？ +" [ref=e250] [cursor=pointer]:
+            - generic [ref=e251] [cursor=pointer]: 支払い方法は何がありますか？
+            - generic [ref=e252] [cursor=pointer]: +
+        - group [ref=e254]:
+          - generic "有料プランの解約はいつでもできますか？ +" [ref=e255] [cursor=pointer]:
+            - generic [ref=e256] [cursor=pointer]: 有料プランの解約はいつでもできますか？
+            - generic [ref=e257] [cursor=pointer]: +
+    - generic [ref=e259]:
+      - heading "さあ、あなたの番です。" [level=2] [ref=e260]
+      - paragraph [ref=e261]:
+        - text: たった60秒の小さな一歩が、
+        - text: あなたの未来を大きく変える。
+      - link "今すぐ、最高のスタートを切る" [ref=e263] [cursor=pointer]:
+        - /url: "#pricing"
+      - generic [ref=e264]:
+        - link "利用規約" [ref=e265] [cursor=pointer]:
+          - /url: /terms
+        - link "プライバシーポリシー" [ref=e266] [cursor=pointer]:
+          - /url: /privacy
+      - paragraph [ref=e267]: © 2025 Speak60. All Rights Reserved.
+  - alert [ref=e268]
 ```

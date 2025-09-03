@@ -1,0 +1,41 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]:
+      - link "S Speak60 英語発音練習" [ref=e4] [cursor=pointer]:
+        - /url: /
+        - generic [ref=e6] [cursor=pointer]: S
+        - generic [ref=e7] [cursor=pointer]:
+          - heading "Speak60" [level=1] [ref=e8] [cursor=pointer]
+          - paragraph [ref=e9] [cursor=pointer]: 英語発音練習
+      - generic [ref=e10]:
+        - link "アプリへ" [ref=e11] [cursor=pointer]:
+          - /url: /practice
+        - button "ログアウト" [ref=e12] [cursor=pointer]
+  - main [ref=e13]:
+    - generic [ref=e16]:
+      - generic [ref=e17]:
+        - generic [ref=e18]: 🎤
+        - heading "Speak60にログイン" [level=1] [ref=e19]
+        - paragraph [ref=e20]: アカウント情報を入力してください
+      - generic [ref=e21]:
+        - generic [ref=e22]:
+          - generic [ref=e23]:
+            - generic [ref=e24]: メールアドレス
+            - textbox "メールアドレス" [ref=e25]
+          - generic [ref=e26]:
+            - generic [ref=e27]: パスワード
+            - textbox "パスワード" [ref=e28]
+          - button "ログイン" [ref=e29] [cursor=pointer]
+        - generic [ref=e34]: または
+        - button "Googleでログイン" [ref=e36] [cursor=pointer]:
+          - img [ref=e37] [cursor=pointer]
+          - text: Googleでログイン
+        - paragraph [ref=e43]:
+          - text: アカウントをお持ちでないですか？
+          - link "新規登録" [ref=e44] [cursor=pointer]:
+            - /url: /auth/signup
+  - alert [ref=e45]
+```

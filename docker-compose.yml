@@ -1,4 +1,15 @@
 services:
+  db:
+    image: postgres:15
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: speak60
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
   frontend:
     build:
       context: .
@@ -13,4 +24,10 @@ services:
       - .env.local
     environment:
       - NODE_ENV=development
+      - DATABASE_URL=postgresql://postgres:postgres@db:5432/speak60
+      - NEXTAUTH_URL=http://localhost:3000
+      - NEXTAUTH_SECRET=please-set-a-long-random-string
     command: npm run dev
+
+volumes:
+  pgdata:

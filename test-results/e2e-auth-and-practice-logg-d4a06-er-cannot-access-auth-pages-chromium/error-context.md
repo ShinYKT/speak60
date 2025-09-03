@@ -2,31 +2,41 @@
 
 ```yaml
 - generic [active] [ref=e1]:
-  - generic [ref=e3]:
-    - generic [ref=e4]:
-      - heading "Matching Platform" [level=1] [ref=e5]
-      - heading "アカウントにログイン" [level=2] [ref=e6]
-    - generic [ref=e7]:
-      - generic [ref=e8]:
-        - generic [ref=e9]:
-          - generic [ref=e10]: メールアドレス
-          - textbox "your@example.com" [ref=e12]
-        - generic [ref=e13]:
-          - generic [ref=e14]: パスワード
-          - generic [ref=e15]:
-            - textbox "パスワードを入力" [ref=e16]
-            - button [ref=e19] [cursor=pointer]:
-              - img [ref=e20] [cursor=pointer]
-      - generic [ref=e23]:
-        - generic [ref=e24]:
-          - checkbox "ログイン状態を保持" [ref=e25]
-          - generic [ref=e26]: ログイン状態を保持
-        - link "パスワードを忘れた方" [ref=e28] [cursor=pointer]:
-          - /url: /auth/forgot-password
-      - button "ログイン" [ref=e29] [cursor=pointer]
-      - generic [ref=e31]:
-        - text: アカウントをお持ちでない方は
-        - link "新規登録" [ref=e32] [cursor=pointer]:
-          - /url: /auth/register
-  - alert [ref=e33]
+  - banner [ref=e2]:
+    - generic [ref=e3]:
+      - link "S Speak60 英語発音練習" [ref=e4] [cursor=pointer]:
+        - /url: /
+        - generic [ref=e6] [cursor=pointer]: S
+        - generic [ref=e7] [cursor=pointer]:
+          - heading "Speak60" [level=1] [ref=e8] [cursor=pointer]
+          - paragraph [ref=e9] [cursor=pointer]: 英語発音練習
+      - generic [ref=e10]:
+        - generic [ref=e11]: test@example.com
+        - link "アプリへ" [ref=e12] [cursor=pointer]:
+          - /url: /practice
+        - button "ログアウト" [ref=e13] [cursor=pointer]
+  - main [ref=e14]:
+    - generic [ref=e17]:
+      - generic [ref=e18]:
+        - generic [ref=e19]: 🎤
+        - heading "Speak60にログイン" [level=1] [ref=e20]
+        - paragraph [ref=e21]: アカウント情報を入力してください
+      - generic [ref=e22]:
+        - generic [ref=e23]:
+          - generic [ref=e24]:
+            - generic [ref=e25]: メールアドレス
+            - textbox "メールアドレス" [ref=e26]
+          - generic [ref=e27]:
+            - generic [ref=e28]: パスワード
+            - textbox "パスワード" [ref=e29]
+          - button "ログイン" [ref=e30] [cursor=pointer]
+        - generic [ref=e35]: または
+        - button "Googleでログイン" [ref=e37] [cursor=pointer]:
+          - img [ref=e38] [cursor=pointer]
+          - text: Googleでログイン
+        - paragraph [ref=e44]:
+          - text: アカウントをお持ちでないですか？
+          - link "新規登録" [ref=e45] [cursor=pointer]:
+            - /url: /auth/signup
+  - alert [ref=e46]
 ```

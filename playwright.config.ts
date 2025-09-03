@@ -30,6 +30,8 @@ export default defineConfig({
     timeout: 120000,
     env: {
       TEST_FAKE_AUTH: '1',
+      NEXTAUTH_SECRET: 'test-secret',
+      NEXTAUTH_URL: 'http://localhost:3000',
     },
   },
 });

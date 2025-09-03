@@ -2,20 +2,19 @@
 
 import Link from 'next/link'
 import { useState } from 'react'
-import { useAppContext } from '@/contexts/AppContext'
+import { useSession, signOut } from 'next-auth/react'
 
 export default function HeaderAuthButtons() {
-  const { supabase, user, isAuthenticated, isLoading } = useAppContext()
+  const { data: session, status } = useSession()
   const [isSigningOut, setIsSigningOut] = useState(false)
 
   const handleSignOut = async () => {
     setIsSigningOut(true)
-    await supabase.auth.signOut()
-    // The AppProvider's onAuthStateChange will handle the UI update
+    await signOut({ redirect: false })
     setIsSigningOut(false)
   }
 
-  if (isLoading) {
+  if (status === 'loading') {
     return (
       <div className="flex items-center gap-2">
         <div className="w-24 h-10 bg-amber-200 rounded-lg animate-pulse"></div>
@@ -23,11 +22,11 @@ export default function HeaderAuthButtons() {
     )
   }
 
-  if (isAuthenticated && user) {
+  if (session?.user?.email) {
     return (
       <div className="flex items-center gap-2">
         <div className="text-sm text-amber-800 hidden sm:block max-w-xs truncate">
-          {user.email}
+          {session.user.email}
         </div>
         <button
           onClick={handleSignOut}

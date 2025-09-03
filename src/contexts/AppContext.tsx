@@ -1,14 +1,18 @@
 'use client'
 
-import { createContext, useContext, useState, useEffect, ReactNode } from 'react'
-import { SupabaseClient, User } from '@supabase/supabase-js'
-import { createClient } from '@/lib/supabase/client'
-import { SubscriptionInfo, useSubscription } from '@/hooks/useSubscription'
+import { createContext, useContext, useState, ReactNode } from 'react'
+import { useSession } from 'next-auth/react'
+
+interface SubscriptionInfo {
+  isActive: boolean
+  planType: 'free' | 'starter' | 'basic' | 'premium'
+  canAttempt: boolean
+  isLoading: boolean
+}
 
 interface AppContextType {
-  supabase: SupabaseClient
   isLoading: boolean
-  user: User | null
+  user: { id: string; email: string } | null
   isAuthenticated: boolean
   subscription: SubscriptionInfo
 }
@@ -16,45 +20,18 @@ interface AppContextType {
 const AppContext = createContext<AppContextType | undefined>(undefined)
 
 export function AppProvider({ children }: { children: ReactNode }) {
-  const supabase = createClient()
-  const [isLoading, setIsLoading] = useState(true)
-  const [user, setUser] = useState<User | null>(null)
-  const subscription = useSubscription(supabase, user) // Pass supabase client to the hook
+  const { data: session, status } = useSession()
+  const [subscription] = useState<SubscriptionInfo>({
+    isActive: true,
+    planType: 'basic',
+    canAttempt: true,
+    isLoading: false,
+  })
 
-  useEffect(() => {
-    const getInitialUser = async () => {
-      try {
-        // ブラウザからはサーバー経由でセッションを取得（端末のローカル環境非依存）
-        const res = await fetch('/api/auth/session', { credentials: 'include' })
-        const data = await res.json()
-        if (data?.isAuthenticated && data.user) {
-          setUser(data.user)
-        } else {
-          setUser(null)
-        }
-      } catch (_) {
-        setUser(null)
-      } finally {
-        setIsLoading(false)
-      }
-    }
-
-    getInitialUser()
-
-    const { data: { subscription: authSubscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-      setUser(session?.user ?? null)
-    })
-
-    return () => {
-      authSubscription.unsubscribe()
-    }
-  }, [supabase])
-
-  const value = {
-    supabase,
-    isLoading,
-    user,
-    isAuthenticated: !!user,
+  const value: AppContextType = {
+    isLoading: status === 'loading',
+    user: session?.user ? { id: (session.user as any).id ?? '', email: session.user.email ?? '' } : null,
+    isAuthenticated: !!session?.user,
     subscription,
   }
 

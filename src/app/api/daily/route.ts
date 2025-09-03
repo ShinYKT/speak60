@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { calculateCurrentDay, getProgressPercentage, getDayInfo } from '@/lib/dayProgression';
-import { getPhraseByDay, getAllPhrases } from '@/lib/phrases';
+import { prisma } from '@/lib/prisma';
 
 interface DailyRequest {
   currentDay?: number;
@@ -10,18 +10,13 @@ interface DailyRequest {
 
 // Get phrase for specific day from database
 async function getPhraseForDayFromDB(dayNumber: number) {
-  const phrase = await getPhraseByDay(dayNumber);
-  
-  if (!phrase) {
-    throw new Error(`Phrase for day ${dayNumber} not found in database`);
-  }
-  
+  const phrase = await prisma.phrase.findUnique({ where: { dayIndex: dayNumber } })
+  if (!phrase) throw new Error(`Phrase for day ${dayNumber} not found in database`)
   return {
     ...phrase,
-    audioUrl: phrase.audioUrl || `https://cdn.speak60.app/v1/en-us/${phrase.voice}/${phrase.id}.opus`,
     normalizedText: phrase.text.toLowerCase(),
     wordCount: phrase.text.split(' ').length,
-    duration: 3.0,
+    duration: phrase.estimatedDuration ?? 3.0,
     complexity: phrase.difficulty || 2,
     targets: [],
     wpmTarget: 120,
@@ -118,14 +113,9 @@ export async function GET(request: NextRequest) {
     const isCompleted = completedDays.includes(currentDay);
     
     // Get voice distribution from all phrases
-    const allPhrases = await getAllPhrases();
-    const voiceDistribution = {
-      nova: allPhrases.filter(p => p.voice === 'nova').length,
-      shimmer: allPhrases.filter(p => p.voice === 'shimmer').length,
-      echo: allPhrases.filter(p => p.voice === 'echo').length,
-      fable: allPhrases.filter(p => p.voice === 'fable').length,
-      onyx: allPhrases.filter(p => p.voice === 'onyx').length
-    };
+    const totalPhrases = await prisma.phrase.count();
+    const counts = await prisma.phrase.groupBy({ by: ['voice'], _count: { voice: true } });
+    const voiceDistribution = counts.reduce((acc: any, c) => { acc[c.voice || 'unknown'] = c._count.voice; return acc }, {} as any);
     
     return NextResponse.json({
       currentDay,
@@ -141,7 +131,7 @@ export async function GET(request: NextRequest) {
       },
       metadata: {
         version: '365.1.0',
-        totalPhrases: allPhrases.length,
+        totalPhrases,
         source: 'Speak60 365-Day Complete Curriculum',
         description: 'Complete year-long English learning journey with 5-voice system',
         audioProvider: 'OpenAI TTS Multi-Voice (Nova, Shimmer, Echo, Fable, Onyx)',

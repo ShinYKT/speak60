@@ -1,14 +1,12 @@
 import Link from 'next/link'
-import { signUp, signInWithGoogle } from './actions'
-import { cookies } from 'next/headers'
 import { redirect } from 'next/navigation'
-import { createClient } from '@/lib/supabase/server'
+import SignupForm from '@/components/auth/SignupForm'
+import { getServerSession } from 'next-auth'
+import { authOptions } from '@/app/api/auth/[...nextauth]/route'
 
 export default async function SignupPage({ searchParams }: { searchParams: { message: string } }) {
   // 既にログイン済みなら /practice へ
-  const cookieStore = cookies()
-  const supabase = createClient(cookieStore)
-  const { data: { session } } = await supabase.auth.getSession()
+  const session = await getServerSession(authOptions)
   if (session) {
     redirect('/practice')
   }
@@ -26,48 +24,7 @@ export default async function SignupPage({ searchParams }: { searchParams: { mes
           </div>
 
           <div className="p-8">
-            <form action={signUp} className="space-y-6">
-              <div>
-                <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
-                  メールアドレス
-                </label>
-                <input
-                  id="email"
-                  name="email"
-                  type="email"
-                  required
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none transition-colors"
-                  placeholder="your@email.com"
-                />
-              </div>
-              <div>
-                <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-2">
-                  パスワード (6文字以上)
-                </label>
-                <input
-                  id="password"
-                  name="password"
-                  type="password"
-                  required
-                  minLength={6}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none transition-colors"
-                  placeholder="••••••••"
-                />
-              </div>
-
-              {searchParams.message && (
-                <div className="p-4 rounded-lg bg-teal-50 border border-teal-200 text-teal-800">
-                  {searchParams.message}
-                </div>
-              )}
-
-              <button
-                type="submit"
-                className="w-full py-3 px-4 rounded-lg font-semibold text-white transition-all bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-600 hover:to-cyan-600 active:scale-[0.98]"
-              >
-                無料でアカウントを作成
-              </button>
-            </form>
+            <SignupForm />
 
             <div className="mt-6 relative">
               <div className="absolute inset-0 flex items-center">

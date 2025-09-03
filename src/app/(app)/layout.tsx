@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { Inter, Noto_Sans_JP } from 'next/font/google'
 import '../globals.css'
 import AppLayoutClient from '@/components/AppLayoutClient'
-import { AppProvider } from '@/contexts/AppContext' // Import the AppProvider
+import Providers from '@/components/Providers'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -26,8 +26,8 @@ export default function AppLayout({
   children: React.ReactNode
 }) {
   return (
-    <AppProvider>
+    <Providers>
       <AppLayoutClient>{children}</AppLayoutClient>
-    </AppProvider>
+    </Providers>
   )
 }
