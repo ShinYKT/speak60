@@ -60,3 +60,10 @@ Thumbs.db
 # API test response files
 *_api_response.json
 *_response.json
+
+# local tools/cache (contains editor caches)
+.serena/
+
+# Large datasets (track via LFS or keep local only)
+data/JMdict_e
+data/speak60_vocab_e2j_pos_en_renamed.jsonl
