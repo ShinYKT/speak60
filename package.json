@@ -13,15 +13,17 @@
     "test:api": "playwright test tests/api",
     "test:e2e": "playwright test tests/e2e",
     "test:ui": "playwright test --ui",
+    "postinstall": "prisma generate",
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev --name init",
-    "prisma:seed": "ts-node prisma/seed.ts"
+    "prisma:seed": "node prisma/seed.js"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.879.0",
     "@fingerprintjs/fingerprintjs": "^4.6.2",
     "@google/generative-ai": "^0.24.1",
     "@heroicons/react": "^2.2.0",
+    "@prisma/client": "^5.22.0",
     "@stripe/stripe-js": "^7.9.0",
     "@supabase/auth-helpers-nextjs": "^0.10.0",
     "@supabase/ssr": "^0.7.0",
@@ -29,6 +31,7 @@
     "@types/jsonwebtoken": "^9.0.10",
     "@types/nodemailer": "^7.0.1",
     "@types/recharts": "^2.0.1",
+    "bcrypt": "^5.1.1",
     "better-sqlite3": "^12.2.0",
     "csv-parse": "^6.1.0",
     "deepl-node": "^1.19.0",
@@ -40,6 +43,7 @@
     "mime-types": "^3.0.1",
     "music-metadata": "^11.8.3",
     "next": "^14.2.7",
+    "next-auth": "^4.24.11",
     "node-fetch": "^3.3.2",
     "nodemailer": "^7.0.5",
     "playwright": "^1.55.0",
@@ -48,10 +52,7 @@
     "recharts": "^3.1.2",
     "resend": "^6.0.1",
     "stripe": "^18.4.0",
-    "zod": "^4.1.5",
-    "next-auth": "^4.24.7",
-    "@prisma/client": "^5.19.1",
-    "bcrypt": "^5.1.1"
+    "zod": "^4.1.5"
   },
   "devDependencies": {
     "@playwright/test": "^1.55.0",
@@ -62,9 +63,9 @@
     "eslint": "^8.57.0",
     "eslint-config-next": "14.2.7",
     "postcss": "^8.4.41",
+    "prisma": "^5.22.0",
     "tailwindcss": "^3.4.10",
-    "typescript": "^5.5.4",
-    "prisma": "^5.19.1",
-    "ts-node": "^10.9.2"
+    "ts-node": "^10.9.2",
+    "typescript": "^5.5.4"
   }
 }
