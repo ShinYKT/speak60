@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
+import { signIn } from 'next-auth/react'
 
 export default function SignupForm() {
   const router = useRouter()
@@ -21,7 +22,19 @@ export default function SignupForm() {
     })
     setLoading(false)
     if (res.ok) {
-      router.replace('/auth/login')
+      // サインアップ成功後に即ログイン（メール確認なし）
+      const login = await signIn('credentials', {
+        redirect: false,
+        email,
+        password,
+      })
+
+      if (login?.ok) {
+        router.replace('/practice')
+      } else {
+        // 念のためログインに失敗した場合はログイン画面へ誘導
+        router.replace('/auth/login')
+      }
     } else {
       const data = await res.json().catch(() => ({}))
       setError(data?.error || '登録に失敗しました')
@@ -45,4 +58,3 @@ export default function SignupForm() {
     </form>
   )
 }
-
