@@ -1,5 +1,7 @@
 generator client {
-  provider = "prisma-client-js"
+  provider      = "prisma-client-js"
+  // Alpine (musl) 環境で OpenSSL 3.0 を明示し、誤検出で 1.1.x が選ばれる問題を回避
+  binaryTargets = ["native", "linux-musl-arm64-openssl-3.0.x"]
 }
 
 datasource db {
@@ -84,3 +86,156 @@ model UserProgress {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
+// --- Vocabulary (minimal schema to support UI) ---
+model VocabularyWord {
+  id               String   @id @default(cuid())
+  word             String
+  word_japanese    String
+  phonetic         String?
+  cefr             String?
+  primary_category String?
+  is_active        Boolean  @default(true)
+  created_at       DateTime @default(now())
+
+  meanings         VocabularyMeaning[]
+  wordFamily       VocabularyWordFamily[]
+  collocations     VocabularyCollocation[]
+  audio            VocabularyAudio[]
+  learningNotes    VocabularyLearningNote[]
+  tagRelations     VocabularyTagRelation[]
+}
+
+model VocabularyMeaning {
+  id                   String             @id @default(cuid())
+  vocabulary_id        String
+  part_of_speech       String
+  definition           String
+  definition_japanese  String?
+  order_index          Int                @default(0)
+  example              VocabularyExample?
+
+  word VocabularyWord @relation(fields: [vocabulary_id], references: [id], onDelete: Cascade)
+}
+
+model VocabularyExample {
+  id          String             @id @default(cuid())
+  meaning_id  String             @unique
+  english     String
+  japanese    String
+
+  meaning VocabularyMeaning @relation(fields: [meaning_id], references: [id], onDelete: Cascade)
+}
+
+model VocabularyWordFamily {
+  id            String  @id @default(cuid())
+  vocabulary_id String
+  relation_type String?
+  word_form     String
+
+  word VocabularyWord @relation(fields: [vocabulary_id], references: [id], onDelete: Cascade)
+}
+
+model VocabularyCollocation {
+  id            String  @id @default(cuid())
+  vocabulary_id String
+  type          String?
+  value         String
+
+  word VocabularyWord @relation(fields: [vocabulary_id], references: [id], onDelete: Cascade)
+}
+
+model VocabularyAudio {
+  id            String  @id @default(cuid())
+  vocabulary_id String
+  accent        String?
+  url           String
+
+  word VocabularyWord @relation(fields: [vocabulary_id], references: [id], onDelete: Cascade)
+}
+
+model VocabularyLearningNote {
+  id            String  @id @default(cuid())
+  vocabulary_id String
+  note          String
+
+  word VocabularyWord @relation(fields: [vocabulary_id], references: [id], onDelete: Cascade)
+}
+
+model VocabularyTag {
+  id          String  @id @default(cuid())
+  name        String  @unique
+  description String?
+  color       String? 
+  is_system   Boolean @default(false)
+
+  relations VocabularyTagRelation[]
+}
+
+model VocabularyTagRelation {
+  id               String          @id @default(cuid())
+  vocabulary_id    String
+  vocabulary_tag_id String
+
+  word VocabularyWord @relation(fields: [vocabulary_id], references: [id], onDelete: Cascade)
+  tag  VocabularyTag  @relation(fields: [vocabulary_tag_id], references: [id], onDelete: Cascade)
+}
+
+// --- Vocabulary Generation Jobs (async orchestration) ---
+model VocabGenJob {
+  id          String   @id @default(cuid())
+  status      String   @default("pending") // pending|running|completed|failed
+  total       Int
+  processed   Int      @default(0)
+  nextIndex   Int      @default(0)
+  seed        String?
+  wordsJson   String?  // JSON string of words array if provided
+  category    String?  @default("basic")
+  cefr        String?  @default("A1")
+  chunkSize   Int      @default(20)
+  lastRunAt   DateTime?
+  error       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// --- Subscriptions & Billing ---
+model Subscription {
+  id                    String   @id @default(cuid())
+  userId                String
+  stripeCustomerId      String
+  stripeSubscriptionId  String   @unique
+  stripePriceId         String?
+  status                String
+  currentPeriodStart    DateTime?
+  currentPeriodEnd      DateTime?
+  cancelAtPeriodEnd     Boolean  @default(false)
+  canceledAt            DateTime?
+  anonymousId           String?
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  @@index([userId])
+}
+
+model BillingHistory {
+  id                   String   @id @default(cuid())
+  userId               String
+  subscriptionId       String
+  stripeInvoiceId      String   @unique
+  amountCents          Int
+  status               String
+  billingDate          DateTime
+  periodStart          DateTime?
+  periodEnd            DateTime?
+  description          String?
+  paymentMethodType    String?
+  paymentMethodBrand   String?
+  paymentMethodLast4   String?
+  invoicePdfUrl        String?
+  invoiceNumber        String?
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  @@index([userId])
+  @@index([subscriptionId])
+}
