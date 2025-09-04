@@ -1,27 +1,28 @@
 # Development Dockerfile for local development only
 # Production deployment uses Vercel's build process
 
-FROM node:20-bookworm
+FROM node:20-alpine
 
 WORKDIR /app
 
-# 必要ランタイム（OpenSSL等）を準備
-RUN apt-get update \
-  && apt-get install -y --no-install-recommends openssl ca-certificates \
-  && rm -rf /var/lib/apt/lists/*
+# 必要ランタイム/ビルド依存（openssl3, C++ runtime, node-gyp toolchain）
+RUN apk add --no-cache openssl libstdc++ python3 make g++
 
-# Install dependencies
+# Prisma スキーマを先にコピー（キャッシュ効率）
+COPY prisma ./prisma
 COPY package*.json ./
+
+# 依存インストール
 RUN npm ci --legacy-peer-deps || npm install --legacy-peer-deps
 
-# Copy application code
-COPY . .
-
-# Prisma Client の生成（コンテナ内プラットフォーム向けに生成）
+# Prisma Client 生成（postinstall と二重化で確実に）
 RUN npx prisma generate
 
-# Expose port
+# 残りのソース
+COPY . .
+
+# ポート公開
 EXPOSE 3000
 
-# Development server
+# 開発サーバ
 CMD ["npm", "run", "dev"]

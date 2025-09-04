@@ -41,6 +41,8 @@ services:
       - DATABASE_URL=postgresql://postgres:postgres@db:5432/speak60
       - NEXTAUTH_URL=http://localhost:3000
       - NEXTAUTH_SECRET=please-set-a-long-random-string
+      # Prisma に OpenSSL3 の musl バイナリを明示（検出失敗の保険）
+      - PRISMA_QUERY_ENGINE_LIBRARY=/app/node_modules/.prisma/client/libquery_engine-linux-musl-arm64-openssl-3.0.x.so.node
     command: npm run dev
 
 volumes:
