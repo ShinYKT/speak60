@@ -1,75 +1,96 @@
-import { supabaseAdmin } from './supabase-admin'
+import { prisma } from './prisma'
+import bcrypt from 'bcrypt'
+import crypto from 'crypto'
 
 export class DatabaseService {
-  private supabase = supabaseAdmin
-
   // User Management
   async createOrUpdateUser(params: {
     email: string
     anonymousId?: string
   }) {
-    if (!this.supabase) {
-      throw new Error('Supabase client not initialized')
-    }
     const { email, anonymousId } = params
     
-    const { data, error } = await this.supabase
-      .from('users')
-      .upsert({
-        email: email.toLowerCase(),
-        anonymous_id: anonymousId,
-        last_login_at: new Date().toISOString()
-      }, {
-        onConflict: 'email',
-        ignoreDuplicates: false
+    try {
+      // Magic link などパスワード未設定の作成に対応するため、
+      // 新規作成時はダミーの強ランダム値をハッシュ化して保存する
+      const placeholderHash = await bcrypt.hash(
+        crypto.randomBytes(16).toString('hex'),
+        10
+      )
+
+      const user = await prisma.user.upsert({
+        where: { email: email.toLowerCase() },
+        update: {
+          anonymousId: anonymousId,
+          lastLoginAt: new Date(),
+          updatedAt: new Date()
+        },
+        create: {
+          email: email.toLowerCase(),
+          passwordHash: placeholderHash,
+          anonymousId: anonymousId,
+          lastLoginAt: new Date()
+        }
       })
-      .select()
-      .single()
-    
-    if (error) throw error
-    return data
+      
+      return user
+    } catch (error) {
+      console.error('Error creating/updating user:', error)
+      throw error
+    }
   }
 
   async getUserByEmail(email: string) {
-    if (!this.supabase) {
-      throw new Error('Supabase client not initialized')
+    try {
+      const user = await prisma.user.findUnique({
+        where: { email: email.toLowerCase() }
+      })
+      
+      return user
+    } catch (error) {
+      console.error('Error getting user by email:', error)
+      throw error
     }
-    const { data, error } = await this.supabase
-      .from('users')
-      .select('*')
-      .eq('email', email.toLowerCase())
-      .single()
-    
-    if (error && error.code !== 'PGRST116') throw error
-    return data
   }
 
   async getUserById(userId: string) {
-    if (!this.supabase) {
-      throw new Error('Supabase client not initialized')
+    try {
+      const user = await prisma.user.findUnique({
+        where: { id: userId }
+      })
+      
+      return user
+    } catch (error) {
+      console.error('Error getting user by ID:', error)
+      throw error
     }
-    const { data, error } = await this.supabase
-      .from('users')
-      .select('*')
-      .eq('id', userId)
-      .single()
-    
-    if (error && error.code !== 'PGRST116') throw error
-    return data
   }
 
   // Progress Management
   async getUserProgress(userId: string) {
-    if (!this.supabase) {
-      throw new Error('Supabase client not initialized')
-    }
-    const { data, error } = await this.supabase
-      .rpc('get_or_create_user_progress', {
-        p_user_id: userId
+    try {
+      // ユーザーの進捗情報を取得、存在しない場合は作成
+      let progress = await prisma.userProgress.findUnique({
+        where: { userId: userId }
       })
-    
-    if (error) throw error
-    return data?.[0] || null
+      
+      if (!progress) {
+        progress = await prisma.userProgress.create({
+          data: {
+            userId: userId,
+            currentDay: 1,
+            completedDays: [],
+            streakCount: 0,
+            totalPhrasesCompleted: 0
+          }
+        })
+      }
+      
+      return progress
+    } catch (error) {
+      console.error('Error getting user progress:', error)
+      throw error
+    }
   }
 
   async updateUserProgress(params: {
@@ -81,24 +102,31 @@ export class DatabaseService {
   }) {
     const { userId, ...updates } = params
     
-    const updateData: any = {}
-    if (updates.currentDay !== undefined) updateData.current_day = updates.currentDay
-    if (updates.completedDays !== undefined) updateData.completed_days = updates.completedDays
-    if (updates.streakCount !== undefined) updateData.streak_count = updates.streakCount
-    if (updates.totalPhrasesCompleted !== undefined) updateData.total_phrases_completed = updates.totalPhrasesCompleted
+    try {
+      const updateData: any = {}
+      if (updates.currentDay !== undefined) updateData.currentDay = updates.currentDay
+      if (updates.completedDays !== undefined) updateData.completedDays = updates.completedDays
+      if (updates.streakCount !== undefined) updateData.streakCount = updates.streakCount
+      if (updates.totalPhrasesCompleted !== undefined) updateData.totalPhrasesCompleted = updates.totalPhrasesCompleted
+      updateData.updatedAt = new Date()
 
-    const { data, error } = await this.supabase
-      .from('user_progress')
-      .upsert({
-        user_id: userId,
-        ...updateData,
-        updated_at: new Date().toISOString()
+      const progress = await prisma.userProgress.upsert({
+        where: { userId: userId },
+        update: updateData,
+        create: {
+          userId: userId,
+          currentDay: updates.currentDay || 1,
+          completedDays: updates.completedDays || [],
+          streakCount: updates.streakCount || 0,
+          totalPhrasesCompleted: updates.totalPhrasesCompleted || 0
+        }
       })
-      .select()
-      .single()
-    
-    if (error) throw error
-    return data
+      
+      return progress
+    } catch (error) {
+      console.error('Error updating user progress:', error)
+      throw error
+    }
   }
 
   // Audio File Management
@@ -113,59 +141,77 @@ export class DatabaseService {
     fileSize: number
     expiresAt: Date
   }) {
-    const { data, error } = await this.supabase
-      .from('audio_files')
-      .insert({
-        id: params.id,
-        user_id: params.userId || null,
-        anonymous_id: params.anonymousId || null,
-        phrase_id: params.phraseId,
-        original_name: params.originalName,
-        stored_path: params.storedPath,
-        mime_type: params.mimeType,
-        file_size: params.fileSize,
-        expires_at: params.expiresAt.toISOString()
+    try {
+      const audioFile = await prisma.audioFile.create({
+        data: {
+          id: params.id,
+          userId: params.userId || null,
+          anonymousId: params.anonymousId || null,
+          phraseId: params.phraseId,
+          originalName: params.originalName,
+          storedPath: params.storedPath,
+          mimeType: params.mimeType,
+          fileSize: params.fileSize,
+          expiresAt: params.expiresAt
+        }
       })
-      .select()
-      .single()
-
-    if (error) throw error
-    return data
+      
+      return audioFile
+    } catch (error) {
+      console.error('Error storing audio file metadata:', error)
+      throw error
+    }
   }
 
   async getAudioFile(audioFileId: string) {
-    const { data, error } = await this.supabase
-      .from('audio_files')
-      .select('*')
-      .eq('id', audioFileId)
-      .is('deleted_at', null)
-      .single()
-
-    if (error && error.code !== 'PGRST116') throw error
-    return data
+    try {
+      const audioFile = await prisma.audioFile.findUnique({
+        where: { 
+          id: audioFileId,
+          deletedAt: null
+        }
+      })
+      
+      return audioFile
+    } catch (error) {
+      console.error('Error getting audio file:', error)
+      throw error
+    }
   }
 
   async updateAudioFileScoring(audioFileId: string, scoringResult: any) {
-    const { data, error } = await this.supabase
-      .from('audio_files')
-      .update({
-        scoring_completed: true,
-        scoring_result: scoringResult
+    try {
+      const audioFile = await prisma.audioFile.update({
+        where: { id: audioFileId },
+        data: {
+          scoringCompleted: true,
+          scoringResult: scoringResult
+        }
       })
-      .eq('id', audioFileId)
-      .select()
-      .single()
-
-    if (error) throw error
-    return data
+      
+      return audioFile
+    } catch (error) {
+      console.error('Error updating audio file scoring:', error)
+      throw error
+    }
   }
 
   async cleanupExpiredAudioFiles() {
-    const { data, error } = await this.supabase
-      .rpc('cleanup_expired_audio_files')
-
-    if (error) throw error
-    return data as number
+    try {
+      // 期限切れの音声ファイルを削除
+      const expiredFiles = await prisma.audioFile.deleteMany({
+        where: {
+          expiresAt: {
+            lt: new Date()
+          }
+        }
+      })
+      
+      return expiredFiles.count
+    } catch (error) {
+      console.error('Error cleaning up expired audio files:', error)
+      throw error
+    }
   }
 
   // Subscription Management
@@ -179,50 +225,92 @@ export class DatabaseService {
     currentPeriodEnd?: Date
     anonymousId?: string
   }) {
-    const { data, error } = await this.supabase
-      .from('subscriptions')
-      .upsert({
-        user_id: params.userId,
-        stripe_customer_id: params.stripeCustomerId,
-        stripe_subscription_id: params.stripeSubscriptionId,
-        stripe_price_id: params.stripePriceId,
-        status: params.status,
-        current_period_start: params.currentPeriodStart?.toISOString(),
-        current_period_end: params.currentPeriodEnd?.toISOString(),
-        anonymous_id: params.anonymousId,
-        updated_at: new Date().toISOString()
-      }, {
-        onConflict: 'stripe_subscription_id',
-        ignoreDuplicates: false
+    try {
+      const subscription = await prisma.subscription.upsert({
+        where: { stripeSubscriptionId: params.stripeSubscriptionId },
+        update: {
+          userId: params.userId,
+          stripeCustomerId: params.stripeCustomerId,
+          stripePriceId: params.stripePriceId,
+          status: params.status,
+          currentPeriodStart: params.currentPeriodStart,
+          currentPeriodEnd: params.currentPeriodEnd,
+          anonymousId: params.anonymousId,
+          updatedAt: new Date(),
+        },
+        create: {
+          userId: params.userId,
+          stripeCustomerId: params.stripeCustomerId,
+          stripeSubscriptionId: params.stripeSubscriptionId,
+          stripePriceId: params.stripePriceId,
+          status: params.status,
+          currentPeriodStart: params.currentPeriodStart,
+          currentPeriodEnd: params.currentPeriodEnd,
+          anonymousId: params.anonymousId,
+        },
       })
-      .select()
-      .single()
-
-    if (error) throw error
-    return data
+      
+      return subscription
+    } catch (error) {
+      console.error('Error creating/updating subscription:', error)
+      throw error
+    }
   }
 
   async getSubscriptionByUserId(userId: string) {
-    const { data, error } = await this.supabase
-      .from('subscriptions')
-      .select('*')
-      .eq('user_id', userId)
-      .in('status', ['active', 'trialing'])
-      .single()
-
-    if (error && error.code !== 'PGRST116') throw error
-    return data
+    try {
+      const subscription = await prisma.subscription.findFirst({
+        where: { 
+          userId: userId, 
+          status: { in: ['active', 'trialing'] } 
+        },
+        orderBy: { updatedAt: 'desc' },
+      })
+      
+      return subscription ? {
+        user_id: subscription.userId,
+        stripe_customer_id: subscription.stripeCustomerId,
+        stripe_subscription_id: subscription.stripeSubscriptionId,
+        stripe_price_id: subscription.stripePriceId,
+        status: subscription.status,
+        current_period_start: subscription.currentPeriodStart,
+        current_period_end: subscription.currentPeriodEnd,
+        cancel_at_period_end: subscription.cancelAtPeriodEnd,
+        canceled_at: subscription.canceledAt,
+        anonymous_id: subscription.anonymousId,
+        updated_at: subscription.updatedAt,
+        id: subscription.id,
+      } : null
+    } catch (error) {
+      console.error('Error getting subscription by user ID:', error)
+      throw error
+    }
   }
 
   async getSubscriptionByStripeId(stripeSubscriptionId: string) {
-    const { data, error } = await this.supabase
-      .from('subscriptions')
-      .select('*')
-      .eq('stripe_subscription_id', stripeSubscriptionId)
-      .single()
-
-    if (error && error.code !== 'PGRST116') throw error
-    return data
+    try {
+      const subscription = await prisma.subscription.findUnique({
+        where: { stripeSubscriptionId: stripeSubscriptionId }
+      })
+      
+      return subscription ? {
+        user_id: subscription.userId,
+        stripe_customer_id: subscription.stripeCustomerId,
+        stripe_subscription_id: subscription.stripeSubscriptionId,
+        stripe_price_id: subscription.stripePriceId,
+        status: subscription.status,
+        current_period_start: subscription.currentPeriodStart,
+        current_period_end: subscription.currentPeriodEnd,
+        cancel_at_period_end: subscription.cancelAtPeriodEnd,
+        canceled_at: subscription.canceledAt,
+        anonymous_id: subscription.anonymousId,
+        updated_at: subscription.updatedAt,
+        id: subscription.id,
+      } : null
+    } catch (error) {
+      console.error('Error getting subscription by Stripe ID:', error)
+      throw error
+    }
   }
 
   // Anonymous User Rate Limiting
@@ -231,29 +319,61 @@ export class DatabaseService {
     fingerprint?: string
     ipAddress?: string
   }) {
-    const { data, error } = await this.supabase
-      .rpc('check_anonymous_rate_limit', {
-        p_anonymous_id: params.anonymousId,
-        p_fingerprint: params.fingerprint || null,
-        p_ip_address: params.ipAddress || null
+    try {
+      // 匿名ユーザーのレート制限をチェック
+      // 簡略化のために、同じanonymousIdからのリクエストを1日1回に制限
+      const today = new Date().toISOString().split('T')[0]
+      
+      const existingAttempt = await prisma.anonymousAttempt.findUnique({
+        where: {
+          anonymousId_attemptDate: {
+            anonymousId: params.anonymousId,
+            attemptDate: today
+          }
+        }
       })
-
-    if (error) throw error
-    return data as boolean
+      
+      // 既に今日の試行がある場合は制限する
+      if (existingAttempt) {
+        return false
+      }
+      
+      // 新しい試行を記録
+      await prisma.anonymousAttempt.create({
+        data: {
+          anonymousId: params.anonymousId,
+          attemptDate: today,
+          fingerprint: params.fingerprint,
+          ipAddress: params.ipAddress
+        }
+      })
+      
+      return true
+    } catch (error) {
+      console.error('Error checking anonymous rate limit:', error)
+      // エラー時は制限しない
+      return true
+    }
   }
 
   async getAnonymousAttempts(anonymousId: string, date?: string) {
-    const targetDate = date || new Date().toISOString().split('T')[0]
-    
-    const { data, error } = await this.supabase
-      .from('anonymous_attempts')
-      .select('*')
-      .eq('anonymous_id', anonymousId)
-      .eq('attempt_date', targetDate)
-      .single()
-
-    if (error && error.code !== 'PGRST116') throw error
-    return data
+    try {
+      const targetDate = date || new Date().toISOString().split('T')[0]
+      
+      const attempt = await prisma.anonymousAttempt.findUnique({
+        where: {
+          anonymousId_attemptDate: {
+            anonymousId: anonymousId,
+            attemptDate: targetDate
+          }
+        }
+      })
+      
+      return attempt
+    } catch (error) {
+      console.error('Error getting anonymous attempts:', error)
+      throw error
+    }
   }
 
   // Scoring Attempts History
@@ -273,104 +393,125 @@ export class DatabaseService {
     processingTime?: number
     sttService?: string
   }) {
-    const { data, error } = await this.supabase
-      .from('scoring_attempts')
-      .insert({
-        user_id: params.userId || null,
-        anonymous_id: params.anonymousId || null,
-        phrase_id: params.phraseId,
-        audio_file_id: params.audioFileId || null,
-        score_total: params.scoreTotal,
-        score_words: params.scoreWords,
-        score_pronunciation: params.scorePronunciation,
-        score_intonation: params.scoreIntonation,
-        score_pace: params.scorePace,
-        transcript: params.transcript,
-        confidence: params.confidence,
-        recording_duration: params.recordingDuration,
-        processing_time: params.processingTime,
-        stt_service: params.sttService || 'mock'
+    try {
+      const scoringAttempt = await prisma.scoringAttempt.create({
+        data: {
+          userId: params.userId || null,
+          anonymousId: params.anonymousId || null,
+          phraseId: params.phraseId,
+          audioFileId: params.audioFileId || null,
+          scoreTotal: params.scoreTotal,
+          scoreWords: params.scoreWords,
+          scorePronunciation: params.scorePronunciation,
+          scoreIntonation: params.scoreIntonation,
+          scorePace: params.scorePace,
+          transcript: params.transcript,
+          confidence: params.confidence,
+          recordingDuration: params.recordingDuration,
+          processingTime: params.processingTime,
+          sttService: params.sttService || 'mock'
+        }
       })
-      .select()
-      .single()
-
-    if (error) throw error
-    return data
+      
+      return scoringAttempt
+    } catch (error) {
+      console.error('Error storing scoring attempt:', error)
+      throw error
+    }
   }
 
   async getUserScoringHistory(userId: string, limit: number = 10) {
-    const { data, error } = await this.supabase
-      .from('scoring_attempts')
-      .select('*')
-      .eq('user_id', userId)
-      .order('created_at', { ascending: false })
-      .limit(limit)
-
-    if (error) throw error
-    return data || []
+    try {
+      const scoringAttempts = await prisma.scoringAttempt.findMany({
+        where: { userId: userId },
+        orderBy: { createdAt: 'desc' },
+        take: limit
+      })
+      
+      return scoringAttempts
+    } catch (error) {
+      console.error('Error getting user scoring history:', error)
+      throw error
+    }
   }
 
   async getAnonymousScoringHistory(anonymousId: string, limit: number = 10) {
-    const { data, error } = await this.supabase
-      .from('scoring_attempts')
-      .select('*')
-      .eq('anonymous_id', anonymousId)
-      .order('created_at', { ascending: false })
-      .limit(limit)
-
-    if (error) throw error
-    return data || []
+    try {
+      const scoringAttempts = await prisma.scoringAttempt.findMany({
+        where: { anonymousId: anonymousId },
+        orderBy: { createdAt: 'desc' },
+        take: limit
+      })
+      
+      return scoringAttempts
+    } catch (error) {
+      console.error('Error getting anonymous scoring history:', error)
+      throw error
+    }
   }
 
   // Phrases Management
   async getPhraseByDay(dayIndex: number) {
-    if (!this.supabase) {
-      throw new Error('Supabase client not initialized')
-    }
-    const { data, error } = await this.supabase
-      .rpc('get_phrase_by_day', {
-        p_day_index: dayIndex
+    try {
+      const phrase = await prisma.phrase.findUnique({
+        where: { dayIndex: dayIndex }
       })
-
-    if (error) throw error
-    return data?.[0] || null
+      
+      return phrase
+    } catch (error) {
+      console.error('Error getting phrase by day:', error)
+      throw error
+    }
   }
 
   async getPhraseById(phraseId: string) {
-    const { data, error } = await this.supabase
-      .from('phrases')
-      .select('*')
-      .eq('id', phraseId)
-      .single()
-
-    if (error && error.code !== 'PGRST116') throw error
-    return data
+    try {
+      const phrase = await prisma.phrase.findUnique({
+        where: { id: phraseId }
+      })
+      
+      return phrase
+    } catch (error) {
+      console.error('Error getting phrase by ID:', error)
+      throw error
+    }
   }
 
   async getPhrasesByCategory(category: string) {
-    if (!this.supabase) {
-      throw new Error('Supabase client not initialized')
-    }
-    const { data, error } = await this.supabase
-      .rpc('get_phrases_by_category', {
-        p_category: category
+    try {
+      const phrases = await prisma.phrase.findMany({
+        where: { 
+          category: category,
+          isActive: true
+        },
+        orderBy: { dayIndex: 'asc' }
       })
-
-    if (error) throw error
-    return data || []
+      
+      return phrases
+    } catch (error) {
+      console.error('Error getting phrases by category:', error)
+      throw error
+    }
   }
 
   async searchPhrases(query: string) {
-    if (!this.supabase) {
-      throw new Error('Supabase client not initialized')
-    }
-    const { data, error } = await this.supabase
-      .rpc('search_phrases', {
-        p_query: query
+    try {
+      const phrases = await prisma.phrase.findMany({
+        where: {
+          OR: [
+            { text: { contains: query, mode: 'insensitive' } },
+            { japanese: { contains: query } }
+          ],
+          isActive: true
+        },
+        orderBy: { dayIndex: 'asc' }
       })
-
-    if (error) throw error
-    return data || []
+      
+      return phrases
+    } catch (error) {
+      console.error('Error searching phrases:', error)
+      throw error
+    }
   }
 
   async updatePhraseStatistics(params: {
@@ -379,48 +520,68 @@ export class DatabaseService {
     completionTime: number
     wasSkipped?: boolean
   }) {
-    const { error } = await this.supabase
-      .rpc('update_phrase_statistics', {
-        p_phrase_id: params.phraseId,
-        p_score: params.score,
-        p_completion_time: params.completionTime,
-        p_was_skipped: params.wasSkipped || false
+    try {
+      // フレーズの統計情報を更新
+      await prisma.phrase.update({
+        where: { id: params.phraseId },
+        data: {
+          totalAttempts: {
+            increment: 1
+          },
+          totalScore: {
+            increment: params.score
+          },
+          totalTimeSpent: {
+            increment: params.completionTime
+          },
+          timesSkipped: {
+            increment: params.wasSkipped ? 1 : 0
+          },
+          updatedAt: new Date()
+        }
       })
-
-    if (error) throw error
+    } catch (error) {
+      console.error('Error updating phrase statistics:', error)
+      throw error
+    }
   }
 
   async getAllPhrases(limit?: number, offset?: number) {
-    if (!this.supabase) {
-      throw new Error('Supabase client not initialized')
+    try {
+      let query = prisma.phrase.findMany({
+        where: { isActive: true },
+        orderBy: { dayIndex: 'asc' }
+      })
+      
+      if (limit) {
+        query = query.take(limit)
+      }
+      
+      if (offset) {
+        query = query.skip(offset)
+      }
+      
+      const phrases = await query
+      
+      return phrases
+    } catch (error) {
+      console.error('Error getting all phrases:', error)
+      throw error
     }
-    let query = this.supabase
-      .from('phrases')
-      .select('*')
-      .eq('is_active', true)
-      .order('day_index')
-
-    if (limit) query = query.limit(limit)
-    if (offset) query = query.range(offset, offset + (limit || 50) - 1)
-
-    const { data, error } = await query
-    
-    if (error) throw error
-    return data || []
   }
 
   async getPhraseCategories() {
-    if (!this.supabase) {
-      throw new Error('Supabase client not initialized')
+    try {
+      const categories = await prisma.phraseCategory.findMany({
+        where: { isActive: true },
+        orderBy: { sortOrder: 'asc' }
+      })
+      
+      return categories
+    } catch (error) {
+      console.error('Error getting phrase categories:', error)
+      throw error
     }
-    const { data, error } = await this.supabase
-      .from('phrase_categories')
-      .select('*')
-      .eq('is_active', true)
-      .order('sort_order')
-
-    if (error) throw error
-    return data || []
   }
 
   // STT Usage Tracking
@@ -440,29 +601,31 @@ export class DatabaseService {
     errorCode?: string
     errorMessage?: string
   }) {
-    const { data, error } = await this.supabase
-      .from('stt_usage')
-      .insert({
-        user_id: params.userId || null,
-        anonymous_id: params.anonymousId || null,
-        provider: params.provider,
-        audio_file_id: params.audioFileId || null,
-        audio_duration_seconds: params.audioDurationSeconds,
-        file_size_bytes: params.fileSizeBytes,
-        audio_format: params.audioFormat,
-        transcript_length: params.transcriptLength || null,
-        confidence_score: params.confidenceScore || null,
-        word_count: params.wordCount || null,
-        processing_time_ms: params.processingTimeMs || null,
-        success: params.success,
-        error_code: params.errorCode || null,
-        error_message: params.errorMessage || null
+    try {
+      const sttUsage = await prisma.sttUsage.create({
+        data: {
+          userId: params.userId || null,
+          anonymousId: params.anonymousId || null,
+          provider: params.provider,
+          audioFileId: params.audioFileId || null,
+          audioDurationSeconds: params.audioDurationSeconds,
+          fileSizeBytes: params.fileSizeBytes,
+          audioFormat: params.audioFormat,
+          transcriptLength: params.transcriptLength || null,
+          confidenceScore: params.confidenceScore || null,
+          wordCount: params.wordCount || null,
+          processingTimeMs: params.processingTimeMs || null,
+          success: params.success,
+          errorCode: params.errorCode || null,
+          errorMessage: params.errorMessage || null
+        }
       })
-      .select()
-      .single()
-
-    if (error) throw error
-    return data
+      
+      return sttUsage
+    } catch (error) {
+      console.error('Error recording STT usage:', error)
+      throw error
+    }
   }
 
   async getSTTUsageStats(params: {
@@ -470,36 +633,90 @@ export class DatabaseService {
     anonymousId?: string
     daysBack?: number
   }) {
-    const { data, error } = await this.supabase
-      .rpc('get_stt_usage_stats', {
-        p_user_id: params.userId || null,
-        p_anonymous_id: params.anonymousId || null,
-        p_days_back: params.daysBack || 30
+    try {
+      // STT使用統計を取得
+      // 簡略化のために、指定された日数分の統計を集計
+      const daysBack = params.daysBack || 30
+      const startDate = new Date()
+      startDate.setDate(startDate.getDate() - daysBack)
+      
+      const usages = await prisma.sttUsage.findMany({
+        where: {
+          OR: [
+            { userId: params.userId || undefined },
+            { anonymousId: params.anonymousId || undefined }
+          ],
+          createdAt: {
+            gte: startDate
+          }
+        }
       })
-
-    if (error) throw error
-    return data?.[0] || null
+      
+      // 統計を計算
+      const totalUsages = usages.length
+      const successfulUsages = usages.filter(u => u.success).length
+      const totalDuration = usages.reduce((sum, u) => sum + (u.audioDurationSeconds || 0), 0)
+      const totalWords = usages.reduce((sum, u) => sum + (u.wordCount || 0), 0)
+      
+      return {
+        totalUsages,
+        successfulUsages,
+        successRate: totalUsages > 0 ? (successfulUsages / totalUsages) * 100 : 0,
+        totalDuration,
+        totalWords,
+        averageWordsPerMinute: totalDuration > 0 ? (totalWords / totalDuration) * 60 : 0
+      }
+    } catch (error) {
+      console.error('Error getting STT usage stats:', error)
+      throw error
+    }
   }
 
   async getDailySTTSummary(date?: string) {
-    const { data, error } = await this.supabase
-      .rpc('get_daily_stt_summary', {
-        p_date: date || new Date().toISOString().split('T')[0]
+    try {
+      const targetDate = date ? new Date(date) : new Date()
+      const startOfDay = new Date(targetDate)
+      startOfDay.setHours(0, 0, 0, 0)
+      const endOfDay = new Date(targetDate)
+      endOfDay.setHours(23, 59, 59, 999)
+      
+      const usages = await prisma.sttUsage.findMany({
+        where: {
+          createdAt: {
+            gte: startOfDay,
+            lte: endOfDay
+          }
+        }
       })
-
-    if (error) throw error
-    return data || []
+      
+      return usages
+    } catch (error) {
+      console.error('Error getting daily STT summary:', error)
+      throw error
+    }
   }
 
   // Refund Management
   async checkRefundEligibility(subscriptionId: string) {
-    const { data, error } = await this.supabase
-      .rpc('is_refund_eligible', {
-        p_subscription_id: subscriptionId
+    try {
+      const subscription = await prisma.subscription.findUnique({
+        where: { id: subscriptionId }
       })
-
-    if (error) throw error
-    return data as boolean
+      
+      if (!subscription) {
+        return false
+      }
+      
+      // サブスクリプションが作成されてから7日以内であれば返金可能
+      const now = new Date()
+      const subscriptionAge = now.getTime() - subscription.createdAt.getTime()
+      const sevenDaysInMs = 7 * 24 * 60 * 60 * 1000
+      
+      return subscriptionAge <= sevenDaysInMs
+    } catch (error) {
+      console.error('Error checking refund eligibility:', error)
+      throw error
+    }
   }
 
   async createRefundRequest(params: {
@@ -508,124 +725,136 @@ export class DatabaseService {
     reason: string
     reasonDetails?: string
   }) {
-    const { data, error } = await this.supabase
-      .rpc('create_refund_request', {
-        p_user_id: params.userId,
-        p_subscription_id: params.subscriptionId,
-        p_reason: params.reason,
-        p_reason_details: params.reasonDetails || null
+    try {
+      const refundRequest = await prisma.refundRequest.create({
+        data: {
+          userId: params.userId,
+          subscriptionId: params.subscriptionId,
+          reason: params.reason,
+          reasonDetails: params.reasonDetails || null
+        }
       })
-
-    if (error) throw error
-    return data?.[0] || null
+      
+      return refundRequest
+    } catch (error) {
+      console.error('Error creating refund request:', error)
+      throw error
+    }
   }
 
   async getUserRefundRequests(userId: string, limit: number = 10) {
-    const { data, error } = await this.supabase
-      .rpc('get_user_refund_requests', {
-        p_user_id: userId,
-        p_limit: limit
+    try {
+      const refundRequests = await prisma.refundRequest.findMany({
+        where: { userId: userId },
+        orderBy: { createdAt: 'desc' },
+        take: limit
       })
-
-    if (error) throw error
-    return data || []
+      
+      return refundRequests
+    } catch (error) {
+      console.error('Error getting user refund requests:', error)
+      throw error
+    }
   }
 
   async getRefundRequest(requestId: string) {
-    const { data, error } = await this.supabase
-      .from('refund_requests')
-      .select(`
-        *,
-        subscription:subscriptions(*)
-      `)
-      .eq('id', requestId)
-      .single()
-
-    if (error && error.code !== 'PGRST116') throw error
-    return data
+    try {
+      const refundRequest = await prisma.refundRequest.findUnique({
+        where: { id: requestId },
+        include: {
+          subscription: true
+        }
+      })
+      
+      return refundRequest
+    } catch (error) {
+      console.error('Error getting refund request:', error)
+      throw error
+    }
   }
 
   async updateRefundRequestStatus(requestId: string, status: string, failureReason?: string) {
-    const updateData: any = { 
-      status,
-      updated_at: new Date().toISOString()
-    }
-    
-    if (status === 'failed' && failureReason) {
-      updateData.failure_reason = failureReason
-    }
+    try {
+      const updateData: any = { 
+        status: status,
+        updatedAt: new Date()
+      }
+      
+      if (status === 'failed' && failureReason) {
+        updateData.failureReason = failureReason
+      }
 
-    const { data, error } = await this.supabase
-      .from('refund_requests')
-      .update(updateData)
-      .eq('id', requestId)
-      .select()
-      .single()
-
-    if (error) throw error
-    return data
+      const refundRequest = await prisma.refundRequest.update({
+        where: { id: requestId },
+        data: updateData
+      })
+      
+      return refundRequest
+    } catch (error) {
+      console.error('Error updating refund request status:', error)
+      throw error
+    }
   }
 
   async processRefundRequest(requestId: string, stripeRefundId: string, processedBy: string = 'system') {
-    const { data, error } = await this.supabase
-      .rpc('process_refund_request', {
-        p_request_id: requestId,
-        p_stripe_refund_id: stripeRefundId,
-        p_processed_by: processedBy
+    try {
+      await prisma.refundRequest.update({
+        where: { id: requestId },
+        data: {
+          status: 'processed',
+          stripeRefundId: stripeRefundId,
+          processedBy: processedBy,
+          processedAt: new Date(),
+          updatedAt: new Date()
+        }
       })
-
-    if (error) throw error
-    return data as boolean
+      
+      return true
+    } catch (error) {
+      console.error('Error processing refund request:', error)
+      throw error
+    }
   }
 
   async getRefundReasons() {
     try {
-      const { data, error } = await this.supabase
-        .from('refund_reasons')
-        .select('*')
-        .eq('is_active', true)
-        .order('sort_order')
-
-      if (error) {
-        // If table doesn't exist, return default reasons
-        if (error.code === 'PGRST205') {
-          return [
-            { reason_code: 'not_satisfied', display_text: 'サービスに満足できませんでした', sort_order: 1 },
-            { reason_code: 'technical_issues', display_text: '技術的な問題がありました', sort_order: 2 },
-            { reason_code: 'accidental_purchase', display_text: '間違って購入してしまいました', sort_order: 3 },
-            { reason_code: 'changed_mind', display_text: '考えが変わりました', sort_order: 4 },
-            { reason_code: 'financial_reasons', display_text: '経済的な理由', sort_order: 5 },
-            { reason_code: 'found_alternative', display_text: '他のサービスを見つけました', sort_order: 6 },
-            { reason_code: 'other', display_text: 'その他', sort_order: 99 }
-          ]
-        }
-        throw error
-      }
-      return data || []
-    } catch (err) {
-      console.error('Failed to get refund reasons:', err)
-      // Fallback to default reasons
+      const refundReasons = await prisma.refundReason.findMany({
+        where: { isActive: true },
+        orderBy: { sortOrder: 'asc' }
+      })
+      
+      return refundReasons
+    } catch (error) {
+      console.error('Error getting refund reasons:', error)
+      // デフォルトの返金理由を返す
       return [
-        { reason_code: 'not_satisfied', display_text: 'サービスに満足できませんでした', sort_order: 1 },
-        { reason_code: 'technical_issues', display_text: '技術的な問題がありました', sort_order: 2 },
-        { reason_code: 'accidental_purchase', display_text: '間違って購入してしまいました', sort_order: 3 },
-        { reason_code: 'changed_mind', display_text: '考えが変わりました', sort_order: 4 },
-        { reason_code: 'financial_reasons', display_text: '経済的な理由', sort_order: 5 },
-        { reason_code: 'found_alternative', display_text: '他のサービスを見つけました', sort_order: 6 },
-        { reason_code: 'other', display_text: 'その他', sort_order: 99 }
+        { reasonCode: 'not_satisfied', displayText: 'サービスに満足できませんでした', sortOrder: 1 },
+        { reasonCode: 'technical_issues', displayText: '技術的な問題がありました', sortOrder: 2 },
+        { reasonCode: 'accidental_purchase', displayText: '間違って購入してしまいました', sortOrder: 3 },
+        { reasonCode: 'changed_mind', displayText: '考えが変わりました', sortOrder: 4 },
+        { reasonCode: 'financial_reasons', displayText: '経済的な理由', sortOrder: 5 },
+        { reasonCode: 'found_alternative', displayText: '他のサービスを見つけました', sortOrder: 6 },
+        { reasonCode: 'other', displayText: 'その他', sortOrder: 99 }
       ]
     }
   }
 
   // Subscription Management
   async getSubscriptionDetails(userId: string) {
-    const { data, error } = await this.supabase
-      .rpc('get_subscription_details', {
-        p_user_id: userId
+    try {
+      const subscription = await prisma.subscription.findFirst({
+        where: { 
+          userId: userId,
+          status: { in: ['active', 'trialing'] } 
+        },
+        orderBy: { createdAt: 'desc' }
       })
-
-    if (error) throw error
-    return data?.[0] || null
+      
+      return subscription
+    } catch (error) {
+      console.error('Error getting subscription details:', error)
+      throw error
+    }
   }
 
   async cancelSubscription(params: {
@@ -634,39 +863,64 @@ export class DatabaseService {
     cancelImmediately?: boolean
     cancellationReason?: string
   }) {
-    const { data, error } = await this.supabase
-      .rpc('cancel_subscription', {
-        p_user_id: params.userId,
-        p_subscription_id: params.subscriptionId,
-        p_cancel_immediately: params.cancelImmediately || false,
-        p_cancellation_reason: params.cancellationReason || 'user_requested'
-      })
+    try {
+      const updateData: any = {
+        cancelAtPeriodEnd: !params.cancelImmediately,
+        canceledAt: new Date(),
+        cancellationReason: params.cancellationReason || 'user_requested',
+        updatedAt: new Date()
+      }
+      
+      // 即時キャンセルの場合はステータスを直接変更
+      if (params.cancelImmediately) {
+        updateData.status = 'canceled'
+      }
 
-    if (error) throw error
-    return data?.[0] || null
+      const subscription = await prisma.subscription.update({
+        where: { id: params.subscriptionId },
+        data: updateData
+      })
+      
+      return subscription
+    } catch (error) {
+      console.error('Error canceling subscription:', error)
+      throw error
+    }
   }
 
   async reactivateSubscription(userId: string, subscriptionId: string) {
-    const { data, error } = await this.supabase
-      .rpc('reactivate_subscription', {
-        p_user_id: userId,
-        p_subscription_id: subscriptionId
+    try {
+      const subscription = await prisma.subscription.update({
+        where: { id: subscriptionId },
+        data: {
+          cancelAtPeriodEnd: false,
+          canceledAt: null,
+          cancellationReason: null,
+          updatedAt: new Date()
+        }
       })
-
-    if (error) throw error
-    return data?.[0] || null
+      
+      return subscription
+    } catch (error) {
+      console.error('Error reactivating subscription:', error)
+      throw error
+    }
   }
 
   // Billing History Management
   async getUserBillingHistory(userId: string, limit: number = 12) {
-    const { data, error } = await this.supabase
-      .rpc('get_user_billing_history', {
-        p_user_id: userId,
-        p_limit: limit
+    try {
+      const billingHistory = await prisma.billingHistory.findMany({
+        where: { userId: userId },
+        orderBy: { billingDate: 'desc' },
+        take: limit
       })
-
-    if (error) throw error
-    return data || []
+      
+      return billingHistory
+    } catch (error) {
+      console.error('Error getting user billing history:', error)
+      throw error
+    }
   }
 
   async createBillingRecord(params: {
@@ -685,52 +939,61 @@ export class DatabaseService {
     invoicePdfUrl?: string
     invoiceNumber?: string
   }) {
-    const { data, error } = await this.supabase
-      .rpc('create_billing_record', {
-        p_user_id: params.userId,
-        p_subscription_id: params.subscriptionId,
-        p_stripe_invoice_id: params.stripeInvoiceId,
-        p_amount_cents: params.amountCents,
-        p_status: params.status,
-        p_billing_date: params.billingDate,
-        p_period_start: params.periodStart || null,
-        p_period_end: params.periodEnd || null,
-        p_description: params.description || null,
-        p_payment_method_type: params.paymentMethodType || null,
-        p_payment_method_brand: params.paymentMethodBrand || null,
-        p_payment_method_last4: params.paymentMethodLast4 || null,
-        p_invoice_pdf_url: params.invoicePdfUrl || null,
-        p_invoice_number: params.invoiceNumber || null
+    try {
+      const billingRecord = await prisma.billingHistory.create({
+        data: {
+          userId: params.userId,
+          subscriptionId: params.subscriptionId,
+          stripeInvoiceId: params.stripeInvoiceId,
+          amountCents: params.amountCents,
+          status: params.status,
+          billingDate: new Date(params.billingDate),
+          periodStart: params.periodStart ? new Date(params.periodStart) : null,
+          periodEnd: params.periodEnd ? new Date(params.periodEnd) : null,
+          description: params.description || null,
+          paymentMethodType: params.paymentMethodType || null,
+          paymentMethodBrand: params.paymentMethodBrand || null,
+          paymentMethodLast4: params.paymentMethodLast4 || null,
+          invoicePdfUrl: params.invoicePdfUrl || null,
+          invoiceNumber: params.invoiceNumber || null
+        }
       })
-
-    if (error) throw error
-    return data
+      
+      return billingRecord
+    } catch (error) {
+      console.error('Error creating billing record:', error)
+      throw error
+    }
   }
 
   async updateBillingRecordStatus(stripeInvoiceId: string, status: string) {
-    const { data, error } = await this.supabase
-      .from('billing_history')
-      .update({ 
-        status,
-        updated_at: new Date().toISOString()
+    try {
+      const billingRecord = await prisma.billingHistory.update({
+        where: { stripeInvoiceId: stripeInvoiceId },
+        data: { 
+          status: status,
+          updatedAt: new Date()
+        }
       })
-      .eq('stripe_invoice_id', stripeInvoiceId)
-      .select()
-      .single()
-
-    if (error && error.code !== 'PGRST116') throw error
-    return data
+      
+      return billingRecord
+    } catch (error) {
+      console.error('Error updating billing record status:', error)
+      throw error
+    }
   }
 
   // Health check
   async healthCheck() {
-    const { data, error } = await this.supabase
-      .from('users')
-      .select('count')
-      .limit(1)
-
-    if (error) throw error
-    return { status: 'ok', timestamp: new Date().toISOString() }
+    try {
+      // データベース接続を確認するために、ユーザーテーブルのカウントを取得
+      const userCount = await prisma.user.count()
+      
+      return { status: 'ok', timestamp: new Date().toISOString(), userCount }
+    } catch (error) {
+      console.error('Database health check failed:', error)
+      throw error
+    }
   }
 }
 
