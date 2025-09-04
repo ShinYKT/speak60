@@ -1,12 +1,14 @@
 # Development Dockerfile for local development only
 # Production deployment uses Vercel's build process
 
-FROM node:20-alpine
+FROM node:20-bookworm
 
 WORKDIR /app
 
-# Prisma のネイティブエンジンが要求する OpenSSL/GLIBC 互換を追加
-RUN apk add --no-cache openssl1.1-compat libc6-compat
+# 必要ランタイム（OpenSSL等）を準備
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends openssl ca-certificates \
+  && rm -rf /var/lib/apt/lists/*
 
 # Install dependencies
 COPY package*.json ./
@@ -15,7 +17,7 @@ RUN npm ci --legacy-peer-deps || npm install --legacy-peer-deps
 # Copy application code
 COPY . .
 
-# Prisma Client の生成
+# Prisma Client の生成（コンテナ内プラットフォーム向けに生成）
 RUN npx prisma generate
 
 # Expose port
