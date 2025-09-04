@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { useRouter, usePathname } from 'next/navigation'
-import { createBrowserClient } from '@supabase/ssr'
+import { signOut } from 'next-auth/react'
 import Link from 'next/link'
 
 interface AdminLayoutProps {
@@ -15,10 +15,6 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
   const [mounted, setMounted] = useState(false)
   const router = useRouter()
   const pathname = usePathname()
-  const supabase = createBrowserClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-  )
 
   // Initialize client-side only data
   useEffect(() => {
@@ -32,7 +28,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
   }, [])
 
   const handleLogout = async () => {
-    await supabase.auth.signOut()
+    await signOut({ redirect: false })
     router.push('/admin/login')
   }
 

@@ -566,7 +566,7 @@ export default function VocabularyManagement() {
                     </div>
                     <div>
                       <span className="font-medium text-gray-700">出典: </span>
-                      <span className="text-gray-600">{selectedWord.source || 'generated'}</span>
+                      <span className="text-gray-600">{(selectedWord as any).source || 'generated'}</span>
                     </div>
                   </div>
                   
@@ -680,15 +680,15 @@ export default function VocabularyManagement() {
                 )}
 
                 {/* Additional Information */}
-                {(selectedWord.synonyms?.length > 0 || selectedWord.antonyms?.length > 0) && (
+                {(((selectedWord as any).synonyms?.length ?? 0) > 0 || ((selectedWord as any).antonyms?.length ?? 0) > 0) && (
                   <div className="bg-gray-50 rounded-xl p-6 mt-6">
                     <h3 className="text-lg font-semibold text-gray-900 mb-4">関連語</h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      {selectedWord.synonyms?.length > 0 && (
+                      {(((selectedWord as any).synonyms?.length ?? 0) > 0) && (
                         <div>
                           <h4 className="font-medium text-gray-700 mb-2">類義語:</h4>
                           <div className="flex flex-wrap gap-2">
-                            {selectedWord.synonyms.map((synonym: string, index: number) => (
+                            {(selectedWord as any).synonyms.map((synonym: string, index: number) => (
                               <span key={index} className="px-2 py-1 bg-green-100 text-green-800 text-sm rounded">
                                 {synonym}
                               </span>
@@ -696,11 +696,11 @@ export default function VocabularyManagement() {
                           </div>
                         </div>
                       )}
-                      {selectedWord.antonyms?.length > 0 && (
+                      {(((selectedWord as any).antonyms?.length ?? 0) > 0) && (
                         <div>
                           <h4 className="font-medium text-gray-700 mb-2">対義語:</h4>
                           <div className="flex flex-wrap gap-2">
-                            {selectedWord.antonyms.map((antonym: string, index: number) => (
+                            {(selectedWord as any).antonyms.map((antonym: string, index: number) => (
                               <span key={index} className="px-2 py-1 bg-red-100 text-red-800 text-sm rounded">
                                 {antonym}
                               </span>

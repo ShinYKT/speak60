@@ -1,7 +1,7 @@
 'use client'
 
-import { useEffect, useState } from 'react'
-import { useSearchParams, useRouter } from 'next/navigation'
+import { useEffect, useState, Suspense } from 'react'
+import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 
 interface VerificationResult {
@@ -19,14 +19,17 @@ interface VerificationResult {
 export default function VerifyMagicLinkPage() {
   const [isVerifying, setIsVerifying] = useState(true)
   const [result, setResult] = useState<VerificationResult | null>(null)
-  const searchParams = useSearchParams()
   const router = useRouter()
-  
-  const token = searchParams?.get('token')
-  const redirectTo = searchParams?.get('redirect')
+  const [token, setToken] = useState<string | null>(null)
+  const [redirectTo, setRedirectTo] = useState<string | null>(null)
 
   useEffect(() => {
-    if (!token) {
+    const params = new URLSearchParams(typeof window !== 'undefined' ? window.location.search : '')
+    const t = params.get('token')
+    const r = params.get('redirect')
+    setToken(t)
+    setRedirectTo(r)
+    if (!t) {
       setResult({
         success: false,
         error: 'Magic link token is missing. Please check your email and click the correct link.'
@@ -35,8 +38,8 @@ export default function VerifyMagicLinkPage() {
       return
     }
 
-    verifyMagicLink(token)
-  }, [token])
+    verifyMagicLink(t)
+  }, [])
 
   const verifyMagicLink = async (token: string) => {
     try {
@@ -108,6 +111,7 @@ export default function VerifyMagicLinkPage() {
   }
 
   return (
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center">認証中...</div>}>
     <div className="min-h-screen bg-gradient-to-br from-amber-50 via-orange-50 to-yellow-50 flex items-center justify-center">
       <div className="max-w-md w-full mx-4">
         <div className="bg-white rounded-2xl shadow-2xl overflow-hidden">
@@ -201,5 +205,7 @@ export default function VerifyMagicLinkPage() {
         </div>
       </div>
     </div>
+    </Suspense>
   )
 }
+export const dynamic = 'force-dynamic'

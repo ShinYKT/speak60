@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react'
 import AdminLayout from '@/components/admin/AdminLayout'
-import { supabaseAdmin } from '@/lib/supabase-admin'
 
 interface DashboardStats {
   totalUsers: number
@@ -26,7 +25,7 @@ export default function AdminDashboard() {
     try {
       setLoading(true)
       
-      // Mock data for development (replace with real data when Supabase is set up)
+      // 初期値（API失敗時のフォールバック）
       const mockStats = {
         totalUsers: 156,
         activeSubscriptions: 23,
@@ -35,54 +34,24 @@ export default function AdminDashboard() {
         todayAttempts: 47,
         avgScore: 78.5
       }
-      
+      // 管理KPI APIから取得（Prisma集計）
       try {
-        // Try to get real data from Supabase
-        const { count: totalUsers, error: usersError } = await supabaseAdmin
-          .from('users')
-          .select('*', { count: 'exact', head: true })
-        
-        if (!usersError) {
-          // If users table exists, get other data
-          const { count: activeSubscriptions } = await supabaseAdmin
-            .from('users')
-            .select('*', { count: 'exact', head: true })
-            .eq('subscription_status', 'active')
-          
-          const { count: totalAttempts } = await supabaseAdmin
-            .from('attempts')
-            .select('*', { count: 'exact', head: true })
-          
-          const today = new Date().toISOString().split('T')[0]
-          const { count: todayAttempts } = await supabaseAdmin
-            .from('attempts')
-            .select('*', { count: 'exact', head: true })
-            .gte('created_at', `${today}T00:00:00.000Z`)
-            .lt('created_at', `${today}T23:59:59.999Z`)
-          
-          const { data: scoreData } = await supabaseAdmin
-            .from('attempts')
-            .select('score_total')
-            .not('score_total', 'is', null)
-          
-          const avgScore = scoreData && scoreData.length > 0 
-            ? scoreData.reduce((sum, attempt) => sum + (attempt.score_total || 0), 0) / scoreData.length
-            : 0
-
+        const res = await fetch('/api/admin/analytics')
+        if (res.ok) {
+          const data = await res.json()
+          const k = data?.kpis || {}
           setStats({
-            totalUsers: totalUsers || 0,
-            activeSubscriptions: activeSubscriptions || 0,
-            totalAttempts: totalAttempts || 0,
-            vocabularyWords: 28,
-            todayAttempts: todayAttempts || 0,
-            avgScore: Math.round(avgScore * 10) / 10
+            totalUsers: k.totalUsers ?? mockStats.totalUsers,
+            activeSubscriptions: k.activeSubscriptions ?? 0,
+            totalAttempts: k.totalAttempts ?? 0,
+            vocabularyWords: mockStats.vocabularyWords,
+            todayAttempts: k.todayAttempts ?? 0,
+            avgScore: k.avgScore ?? 0,
           })
         } else {
-          // Use mock data if tables don't exist
           setStats(mockStats)
         }
-      } catch (supabaseError) {
-        console.log('Using mock data - Supabase tables not set up yet')
+      } catch (err) {
         setStats(mockStats)
       }
     } catch (err) {

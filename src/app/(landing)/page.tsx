@@ -226,7 +226,7 @@ export default function LandingPage() {
 
             {/* Premium Plan */}
             <div className="plan-card premium-card rounded-2xl p-6 flex flex-col bg-white relative">
-              <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-teal-500 text-white px-4 py-1 rounded-full text-sm font-bold shadow-lg">AIパーソナルコーチ</div>
+              <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-teal-500 text-white px-4 py-1 rounded-full text-sm font-bold shadow-lg whitespace-nowrap">AIパーソナルコーチ</div>
               <h3 className="text-2xl font-bold accent-gradient-text">Premium</h3>
               <p className="mt-2 text-teal-600">弱点克服と発音の完成</p>
               <p className="mt-4 text-5xl font-black saddle-brown">¥980<span className="text-xl font-bold text-amber-700">(税込)/月</span></p>

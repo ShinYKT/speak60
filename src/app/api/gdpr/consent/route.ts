@@ -1,8 +1,9 @@
 import { NextRequest } from 'next/server'
-import { createServerClient } from '@supabase/ssr'
-import { cookies } from 'next/headers'
+import { getServerSession } from 'next-auth'
+import { authOptions } from '@/lib/auth-options'
 import { securityMiddleware, secureResponse } from '@/middleware/security'
 import { logSecurityEvent } from '@/lib/security'
+import { prisma } from '@/lib/prisma'
 
 export interface ConsentRecord {
   consent_type: string
@@ -16,20 +17,10 @@ export interface ConsentRecord {
 
 export async function GET(request: NextRequest) {
   try {
-    const supabase = createServerClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.SUPABASE_SERVICE_ROLE_KEY!,
-      {
-        cookies: {
-          getAll: () => cookies().getAll().map(({ name, value }) => ({ name, value })),
-          setAll: () => {}
-        }
-      }
-    )
-
-    const { data: { user } } = await supabase.auth.getUser()
+    const session = await getServerSession(authOptions)
+    const user = session?.user
     
-    if (!user) {
+    if (!user || !user.email) {
       return secureResponse({ error: 'Unauthorized' }, 401)
     }
 
@@ -37,16 +28,15 @@ export async function GET(request: NextRequest) {
     const securityCheck = await securityMiddleware(request, user.id)
     if (securityCheck) return securityCheck
 
-    // Get user's consent records
-    const { data: consents, error } = await supabase
-      .from('data_consent')
-      .select('*')
-      .eq('user_id', user.id)
-      .order('created_at', { ascending: false })
-
-    if (error) {
-      throw error
-    }
+    // Get user's consent records from Prisma
+    const consents = await prisma.dataConsent.findMany({
+      where: {
+        userId: user.id
+      },
+      orderBy: {
+        createdAt: 'desc'
+      }
+    })
 
     return secureResponse({
       consents: consents || [],
@@ -71,20 +61,10 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   try {
-    const supabase = createServerClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.SUPABASE_SERVICE_ROLE_KEY!,
-      {
-        cookies: {
-          getAll: () => cookies().getAll().map(({ name, value }) => ({ name, value })),
-          setAll: () => {}
-        }
-      }
-    )
-
-    const { data: { user } } = await supabase.auth.getUser()
+    const session = await getServerSession(authOptions)
+    const user = session?.user
     
-    if (!user) {
+    if (!user || !user.email) {
       return secureResponse({ error: 'Unauthorized' }, 401)
     }
 
@@ -112,70 +92,60 @@ export async function POST(request: NextRequest) {
     const consentVersion = process.env.GDPR_CONSENT_VERSION || '1.0'
 
     // Check if consent record already exists
-    const { data: existingConsent, error: checkError } = await supabase
-      .from('data_consent')
-      .select('*')
-      .eq('user_id', user.id)
-      .eq('consent_type', consent_type)
-      .eq('purpose', purpose)
-      .single()
+    const existingConsent = await prisma.dataConsent.findUnique({
+      where: {
+        userId_consentType_purpose: {
+          userId: user.id,
+          consentType: consent_type,
+          purpose: purpose
+        }
+      }
+    })
 
-    if (checkError && checkError.code !== 'PGRST116') { // PGRST116 = no rows returned
-      throw checkError
-    }
-
-    const now = new Date().toISOString()
+    const now = new Date()
     const consentData = {
-      user_id: user.id,
-      consent_type,
+      userId: user.id,
+      consentType: consent_type,
       status,
       purpose,
-      legal_basis,
+      legalBasis: legal_basis,
       version: consentVersion,
-      given_at: status === 'given' ? now : null,
-      withdrawn_at: status === 'withdrawn' ? now : null,
-      ip_address: request.headers.get('x-forwarded-for') || request.ip,
-      user_agent: request.headers.get('user-agent')
+      givenAt: status === 'given' ? now : null,
+      withdrawnAt: status === 'withdrawn' ? now : null,
+      ipAddress: request.headers.get('x-forwarded-for') || request.ip,
+      userAgent: request.headers.get('user-agent')
     }
 
     let result
     if (existingConsent) {
       // Update existing consent
-      const { data, error } = await supabase
-        .from('data_consent')
-        .update({
+      result = await prisma.dataConsent.update({
+        where: {
+          id: existingConsent.id
+        },
+        data: {
           ...consentData,
-          updated_at: now
-        })
-        .eq('id', existingConsent.id)
-        .select()
-        .single()
-
-      if (error) throw error
-      result = data
+          updatedAt: now
+        }
+      })
     } else {
       // Create new consent record
-      const { data, error } = await supabase
-        .from('data_consent')
-        .insert(consentData)
-        .select()
-        .single()
-
-      if (error) throw error
-      result = data
+      result = await prisma.dataConsent.create({
+        data: consentData
+      })
     }
 
     // Log the consent change
     await logSecurityEvent({
-      event_type: 'gdpr_consent_updated',
-      user_id: user.id,
-      ip_address: request.headers.get('x-forwarded-for') || request.ip,
-      user_agent: request.headers.get('user-agent'),
+      eventType: 'gdpr_consent_updated',
+      userId: user.id,
+      ipAddress: request.headers.get('x-forwarded-for') || request.ip,
+      userAgent: request.headers.get('user-agent'),
       details: {
-        consent_type,
+        consentType: consent_type,
         status,
         purpose,
-        legal_basis,
+        legalBasis: legal_basis,
         version: consentVersion,
         action: existingConsent ? 'updated' : 'created'
       }
@@ -190,24 +160,14 @@ export async function POST(request: NextRequest) {
   } catch (error) {
     console.error('GDPR consent POST API error:', error)
     
-    const supabase = createServerClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.SUPABASE_SERVICE_ROLE_KEY!,
-      {
-        cookies: {
-          getAll: () => cookies().getAll().map(({ name, value }) => ({ name, value })),
-          setAll: () => {}
-        }
-      }
-    )
-    
-    const { data: { user } } = await supabase.auth.getUser().catch(() => ({ data: { user: null } }))
+    const session = await getServerSession(authOptions)
+    const user = session?.user
     
     await logSecurityEvent({
-      event_type: 'gdpr_consent_error',
-      user_id: user?.id,
-      ip_address: request.headers.get('x-forwarded-for') || request.ip,
-      user_agent: request.headers.get('user-agent'),
+      eventType: 'gdpr_consent_error',
+      userId: user?.id,
+      ipAddress: request.headers.get('x-forwarded-for') || request.ip,
+      userAgent: request.headers.get('user-agent'),
       details: { 
         error: error instanceof Error ? error.message : 'Unknown error'
       }

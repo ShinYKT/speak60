@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
-import { cookies } from 'next/headers'
-import { createClient } from '@/lib/supabase/server'
+import { getServerSession } from 'next-auth'
+import { authOptions } from '@/lib/auth-options'
 
 export async function GET() {
   try {
@@ -12,20 +12,14 @@ export async function GET() {
       })
     }
 
-    const cookieStore = cookies()
-    const supabase = createClient(cookieStore)
-    const { data: { session }, error } = await supabase.auth.getSession()
-
-    if (error) {
-      return NextResponse.json({ user: null, isAuthenticated: false, error: error.message }, { status: 200 })
-    }
+    const session = await getServerSession(authOptions)
+    const user = session?.user ? { id: (session.user as any).id ?? '', email: session.user.email ?? '' } : null
 
     return NextResponse.json({
-      user: session?.user ? { id: session.user.id, email: session.user.email } : null,
+      user,
       isAuthenticated: !!session?.user,
     })
   } catch (e: any) {
     return NextResponse.json({ user: null, isAuthenticated: false, error: e?.message || 'unknown' }, { status: 200 })
   }
 }
-

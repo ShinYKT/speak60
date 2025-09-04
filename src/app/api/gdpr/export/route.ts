@@ -1,25 +1,16 @@
 import { NextRequest } from 'next/server'
-import { createServerClient } from '@supabase/ssr'
-import { cookies } from 'next/headers'
+import { getServerSession } from 'next-auth'
+import { authOptions } from '@/lib/auth-options'
 import { securityMiddleware, secureResponse } from '@/middleware/security'
 import { exportUserData, logSecurityEvent } from '@/lib/security'
+import { prisma } from '@/lib/prisma'
 
 export async function POST(request: NextRequest) {
   try {
-    const supabase = createServerClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.SUPABASE_SERVICE_ROLE_KEY!,
-      {
-        cookies: {
-          getAll: () => cookies().getAll().map(({ name, value }) => ({ name, value })),
-          setAll: () => {}
-        }
-      }
-    )
-
-    const { data: { user } } = await supabase.auth.getUser()
+    const session = await getServerSession(authOptions)
+    const user = session?.user
     
-    if (!user) {
+    if (!user || !user.email) {
       return secureResponse({ error: 'Unauthorized' }, 401)
     }
 
@@ -32,41 +23,35 @@ export async function POST(request: NextRequest) {
 
     // Log the data export request
     await logSecurityEvent({
-      event_type: 'gdpr_data_export',
-      user_id: user.id,
-      ip_address: request.headers.get('x-forwarded-for') || request.ip,
-      user_agent: request.headers.get('user-agent'),
+      eventType: 'gdpr_data_export',
+      userId: user.id,
+      ipAddress: request.headers.get('x-forwarded-for') || request.ip,
+      userAgent: request.headers.get('user-agent'),
       details: { 
-        data_types: Object.keys(userData),
-        total_records: Object.values(userData).reduce((sum, arr) => 
+        dataTypes: Object.keys(userData),
+        totalRecords: Object.values(userData).reduce((sum, arr) => 
           sum + (Array.isArray(arr) ? arr.length : 1), 0
         )
       }
     })
 
     return secureResponse({
-      user_data: userData,
-      export_date: new Date().toISOString(),
+      userData: userData,
+      exportDate: new Date().toISOString(),
       format: 'json'
     })
 
   } catch (error) {
     console.error('GDPR export API error:', error)
     
+    const session = await getServerSession(authOptions)
+    const user = session?.user
+    
     await logSecurityEvent({
-      event_type: 'gdpr_export_error',
-      user_id: (await createServerClient(
-        process.env.NEXT_PUBLIC_SUPABASE_URL!,
-        process.env.SUPABASE_SERVICE_ROLE_KEY!,
-        {
-          cookies: {
-            getAll: () => cookies().getAll().map(({ name, value }) => ({ name, value })),
-            setAll: () => {}
-          }
-        }
-      ).auth.getUser()).data.user?.id,
-      ip_address: request.headers.get('x-forwarded-for') || request.ip,
-      user_agent: request.headers.get('user-agent'),
+      eventType: 'gdpr_export_error',
+      userId: user?.id,
+      ipAddress: request.headers.get('x-forwarded-for') || request.ip,
+      userAgent: request.headers.get('user-agent'),
       details: { 
         error: error instanceof Error ? error.message : 'Unknown error'
       }

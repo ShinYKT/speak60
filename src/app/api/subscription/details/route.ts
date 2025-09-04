@@ -155,3 +155,4 @@ function getSubscriptionStatusInfo(
     description: 'サブスクリプションの状態を確認中です'
   }
 }
+export const dynamic = 'force-dynamic'

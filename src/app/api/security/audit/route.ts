@@ -1,25 +1,16 @@
 import { NextRequest } from 'next/server'
-import { createServerClient } from '@supabase/ssr'
-import { cookies } from 'next/headers'
+import { getServerSession } from 'next-auth'
+import { authOptions } from '@/lib/auth-options'
 import { securityMiddleware, secureResponse } from '@/middleware/security'
 import { logSecurityEvent, detectSuspiciousActivity, ThreatLevel } from '@/lib/security'
+import { prisma } from '@/lib/prisma'
 
 export async function GET(request: NextRequest) {
   try {
-    const supabase = createServerClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.SUPABASE_SERVICE_ROLE_KEY!,
-      {
-        cookies: {
-          getAll: () => cookies().getAll().map(({ name, value }) => ({ name, value })),
-          setAll: () => {}
-        }
-      }
-    )
-
-    const { data: { user } } = await supabase.auth.getUser()
+    const session = await getServerSession(authOptions)
+    const user = session?.user
     
-    if (!user) {
+    if (!user || !user.email) {
       return secureResponse({ error: 'Unauthorized' }, 401)
     }
 
@@ -41,29 +32,29 @@ export async function GET(request: NextRequest) {
     }
 
     // Get audit logs
-    let query = supabase
-      .from('security_audit')
-      .select('*')
-      .eq('user_id', userId)
-      .order('created_at', { ascending: false })
-      .range(offset, offset + limit - 1)
-
+    const whereClause: any = {
+      userId: userId
+    }
+    
     if (eventType) {
-      query = query.eq('event_type', eventType)
+      whereClause.eventType = eventType
     }
 
-    const { data: auditLogs, error } = await query
-
-    if (error) {
-      throw error
-    }
+    const auditLogs = await prisma.securityAudit.findMany({
+      where: whereClause,
+      orderBy: {
+        createdAt: 'desc'
+      },
+      skip: offset,
+      take: limit
+    })
 
     // Detect current threat level for user
     const threatLevel = await detectSuspiciousActivity(userId)
 
     return secureResponse({
-      audit_logs: auditLogs,
-      threat_level: threatLevel,
+      auditLogs: auditLogs,
+      threatLevel: threatLevel,
       pagination: {
         limit,
         offset,
@@ -82,36 +73,26 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   try {
-    const supabase = createServerClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.SUPABASE_SERVICE_ROLE_KEY!,
-      {
-        cookies: {
-          getAll: () => cookies().getAll().map(({ name, value }) => ({ name, value })),
-          setAll: () => {}
-        }
-      }
-    )
-
-    const { data: { user } } = await supabase.auth.getUser()
+    const session = await getServerSession(authOptions)
+    const user = session?.user
 
     // Apply security middleware
     const securityCheck = await securityMiddleware(request, user?.id)
     if (securityCheck) return securityCheck
 
     const body = await request.json()
-    const { event_type, details } = body
+    const { eventType, details } = body
 
-    if (!event_type) {
-      return secureResponse({ error: 'event_type is required' }, 400)
+    if (!eventType) {
+      return secureResponse({ error: 'eventType is required' }, 400)
     }
 
     // Log the security event
     await logSecurityEvent({
-      event_type,
-      user_id: user?.id,
-      ip_address: request.headers.get('x-forwarded-for') || request.ip,
-      user_agent: request.headers.get('user-agent'),
+      eventType,
+      userId: user?.id,
+      ipAddress: request.headers.get('x-forwarded-for') || request.ip,
+      userAgent: request.headers.get('user-agent'),
       details
     })
 

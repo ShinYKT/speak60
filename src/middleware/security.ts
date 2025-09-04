@@ -1,4 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { getServerSession } from 'next-auth'
+import { authOptions } from '@/lib/auth-options'
 import { 
   checkRateLimit, 
   logSecurityEvent, 
@@ -8,7 +10,6 @@ import {
   SECURITY_HEADERS,
   ThreatLevel 
 } from '@/lib/security'
-import { createServerClient } from '@supabase/ssr'
 
 export interface RateLimitRule {
   path: string
@@ -52,10 +53,10 @@ export async function securityMiddleware(
     // Check for brute force attacks
     if (await detectBruteForce(ip)) {
       await logSecurityEvent({
-        event_type: 'brute_force_detected',
-        user_id: userId,
-        ip_address: ip,
-        user_agent: userAgent,
+        eventType: 'brute_force_detected',
+        userId: userId,
+        ipAddress: ip,
+        userAgent: userAgent,
         details: { path, blocked: true }
       })
 
@@ -94,10 +95,10 @@ export async function securityMiddleware(
       
       if (!rateLimitResult.allowed) {
         await logSecurityEvent({
-          event_type: 'rate_limit_exceeded',
-          user_id: userId,
-          ip_address: ip,
-          user_agent: userAgent,
+          eventType: 'rate_limit_exceeded',
+          userId: userId,
+          ipAddress: ip,
+          userAgent: userAgent,
           details: { 
             path, 
             limit: config.requests, 
@@ -126,10 +127,10 @@ export async function securityMiddleware(
 
     // Log successful access
     await logSecurityEvent({
-      event_type: 'api_access',
-      user_id: userId,
-      ip_address: ip,
-      user_agent: userAgent,
+      eventType: 'api_access',
+      userId: userId,
+      ipAddress: ip,
+      userAgent: userAgent,
       details: { path, method: request.method }
     })
 
@@ -138,10 +139,10 @@ export async function securityMiddleware(
     console.error('Security middleware error:', error)
     
     await logSecurityEvent({
-      event_type: 'security_error',
-      user_id: userId,
-      ip_address: ip,
-      user_agent: userAgent,
+      eventType: 'security_error',
+      userId: userId,
+      ipAddress: ip,
+      userAgent: userAgent,
       details: { path, error: error instanceof Error ? error.message : 'Unknown error' }
     })
 

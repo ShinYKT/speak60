@@ -42,7 +42,7 @@ export async function uploadToR2(
     
     // Read file
     const fileBuffer = await fs.readFile(filePath);
-    const contentType = options?.contentType || mime.getType(filePath) || 'application/octet-stream';
+    const contentType = options?.contentType || (mime as any).lookup(filePath) || 'application/octet-stream';
     
     // Prepare upload command
     const command = new PutObjectCommand({

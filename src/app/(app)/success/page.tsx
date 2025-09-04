@@ -1,19 +1,22 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useState, Suspense } from 'react'
 import { useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 
 export default function SuccessPage() {
   const [isLoading, setIsLoading] = useState(true)
   const [sessionId, setSessionId] = useState<string | null>(null)
-  const searchParams = useSearchParams()
 
   useEffect(() => {
-    const sessionIdParam = searchParams?.get('session_id')
-    setSessionId(sessionIdParam)
-    setIsLoading(false)
-  }, [searchParams])
+    try {
+      const params = new URLSearchParams(typeof window !== 'undefined' ? window.location.search : '')
+      const sessionIdParam = params.get('session_id')
+      setSessionId(sessionIdParam)
+    } finally {
+      setIsLoading(false)
+    }
+  }, [])
 
   if (isLoading) {
     return (
@@ -27,6 +30,7 @@ export default function SuccessPage() {
   }
 
   return (
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center">読み込み中...</div>}>
     <div className="min-h-screen bg-gradient-to-br from-amber-50 via-orange-50 to-yellow-50">
       <div className="max-w-2xl mx-auto px-4 py-16">
         <div className="bg-white rounded-2xl shadow-2xl overflow-hidden">
@@ -144,5 +148,7 @@ export default function SuccessPage() {
         </div>
       </div>
     </div>
+    </Suspense>
   )
 }
+export const dynamic = 'force-dynamic'

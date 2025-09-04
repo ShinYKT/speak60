@@ -74,3 +74,4 @@ export async function GET(request: NextRequest) {
 function formatAmount(cents: number): string {
   return `¥${Math.round(cents / 100)}`
 }
+export const dynamic = 'force-dynamic'

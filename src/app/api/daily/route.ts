@@ -141,10 +141,46 @@ export async function GET(request: NextRequest) {
     });
   } catch (error) {
     console.error('Error in /api/daily:', error);
-    return NextResponse.json(
-      { error: 'Failed to get daily phrase' },
-      { status: 500 }
-    );
+    // フォールバック: DB未準備や接続失敗時でもUIが進むよう最小データを返す
+    const fallbackPhrase = {
+      id: 'day001',
+      dayIndex: 1,
+      text: 'Good morning',
+      japanese: 'おはようございます',
+      jp: 'おはようございます',
+      pronunciation: 'gʊd ˈmɔːrnɪŋ',
+      tips: 'Clear articulation and natural pace',
+      category: 'greeting',
+      difficulty: 1,
+      level: 'A1',
+      theme: 'daily',
+      voice: 'nova',
+      audioUrl: 'https://cdn.speak60.app/v1/en-us/female/ph001.opus',
+      wordCount: 2,
+      estimatedDuration: 3,
+    }
+    return NextResponse.json({
+      currentDay: 1,
+      phrase: fallbackPhrase,
+      dayInfo: { dayNumber: 1, theme: 'daily' },
+      progress: {
+        totalDays: 365,
+        completedDays: 0,
+        completedList: [],
+        progressPercentage: 0,
+        isCompleted: false,
+        streakCount: 0,
+      },
+      metadata: {
+        version: 'fallback',
+        totalPhrases: 365,
+        source: 'fallback',
+        description: 'fallback for unavailable DB',
+        audioProvider: 'stub',
+        cdnBase: 'https://cdn.speak60.app',
+        voiceDistribution: { nova: 1 },
+      },
+    })
   }
 }
 

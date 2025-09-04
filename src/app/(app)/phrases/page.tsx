@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { MagnifyingGlassIcon, SpeakerWaveIcon } from '@heroicons/react/24/outline'
-import { createSupabaseClient } from '@/lib/supabase-client'
+// Supabaseクライアントのインポートを削除
 
 interface Phrase {
   id: string
@@ -32,7 +32,7 @@ export default function PhrasesPage() {
   const [loading, setLoading] = useState(true)
   const [selectedPhrase, setSelectedPhrase] = useState<Phrase | null>(null)
 
-  const supabase = createSupabaseClient()
+  // Supabaseクライアントの作成を削除
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedCategory, setSelectedCategory] = useState<string>('all')
   const [selectedLevel, setSelectedLevel] = useState<string>('all')
@@ -44,13 +44,14 @@ export default function PhrasesPage() {
 
   const loadPhrases = async () => {
     try {
-      const { data, error } = await supabase
-        .from('phrases')
-        .select('*')
-        .order('day_index', { ascending: true })
-
-      if (error) throw error
-      setPhrases(data || [])
+      // APIからフレーズデータを取得するように変更
+      const response = await fetch('/api/phrases')
+      if (!response.ok) {
+        throw new Error('Failed to fetch phrases')
+      }
+      
+      const result = await response.json()
+      setPhrases(result.phrases || [])
     } catch (error) {
       console.error('Error loading phrases:', error)
     } finally {
@@ -60,13 +61,23 @@ export default function PhrasesPage() {
 
   const loadCategories = async () => {
     try {
-      const { data, error } = await supabase
-        .from('phrase_categories')
-        .select('*')
-        .order('sort_order', { ascending: true })
-
-      if (error) throw error
-      setCategories(data || [])
+      // カテゴリデータを適切なAPIエンドポイントから取得するように変更
+      // ここではダミーデータを使用
+      const dummyCategories: Category[] = [
+        { name: 'greetings', display_name: '挨拶', color_code: '#FF6B6B' },
+        { name: 'introductions', display_name: '自己紹介', color_code: '#4ECDC4' },
+        { name: 'daily_life', display_name: '日常', color_code: '#45B7D1' },
+        { name: 'travel', display_name: '旅行', color_code: '#96CEB4' },
+        { name: 'food', display_name: '食事', color_code: '#FFEAA7' },
+        { name: 'shopping', display_name: '買い物', color_code: '#DDA0DD' },
+        { name: 'work', display_name: '仕事', color_code: '#98D8C8' },
+        { name: 'health', display_name: '健康', color_code: '#F7DC6F' },
+        { name: 'education', display_name: '教育', color_code: '#BB8FCE' },
+        { name: 'entertainment', display_name: '娯楽', color_code: '#85C1E9' },
+        { name: 'technology', display_name: 'テクノロジー', color_code: '#F8C471' },
+        { name: 'environment', display_name: '環境', color_code: '#82E0AA' }
+      ]
+      setCategories(dummyCategories)
     } catch (error) {
       console.error('Error loading categories:', error)
     }

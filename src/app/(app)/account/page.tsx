@@ -2,11 +2,14 @@
 
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
-import { useSubscription } from '@/hooks/useSubscription'
+import { useAppContext } from '@/contexts/AppContext'
 
 export default function AccountPage() {
   const router = useRouter()
-  const { isActive: hasActiveSubscription, planType, loading } = useSubscription()
+  const { subscription } = useAppContext()
+  const hasActiveSubscription = subscription.isActive
+  const planType = subscription.planType
+  const isLoadingSub = subscription.isLoading
   const [subscriptionData, setSubscriptionData] = useState<any>(null)
   const [isLoadingDetails, setIsLoadingDetails] = useState(true)
 
@@ -66,10 +69,10 @@ export default function AccountPage() {
       }
     }
 
-    if (!loading) {
+    if (!isLoadingSub) {
       loadSubscriptionDetails()
     }
-  }, [hasActiveSubscription, loading])
+  }, [hasActiveSubscription, isLoadingSub])
 
   const handleManageSubscription = async () => {
     try {
@@ -102,7 +105,7 @@ export default function AccountPage() {
     }
   }
 
-  if (loading || isLoadingDetails) {
+  if (isLoadingSub || isLoadingDetails) {
     return (
       <div className="max-w-4xl mx-auto space-y-4">
         <div className="card-container p-8 text-center">

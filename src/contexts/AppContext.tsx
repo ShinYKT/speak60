@@ -8,6 +8,7 @@ interface SubscriptionInfo {
   planType: 'free' | 'starter' | 'basic' | 'premium'
   canAttempt: boolean
   isLoading: boolean
+  loading?: boolean
 }
 
 interface AppContextType {
@@ -26,6 +27,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     planType: 'basic',
     canAttempt: true,
     isLoading: false,
+    loading: false,
   })
 
   const value: AppContextType = {

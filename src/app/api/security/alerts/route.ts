@@ -1,25 +1,16 @@
 import { NextRequest } from 'next/server'
-import { createServerClient } from '@supabase/ssr'
-import { cookies } from 'next/headers'
+import { getServerSession } from 'next-auth'
+import { authOptions } from '@/lib/auth-options'
 import { securityMiddleware, secureResponse } from '@/middleware/security'
 import { securityMonitoringService } from '@/lib/securityMonitoring'
+import { prisma } from '@/lib/prisma'
 
 export async function GET(request: NextRequest) {
   try {
-    const supabase = createServerClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.SUPABASE_SERVICE_ROLE_KEY!,
-      {
-        cookies: {
-          getAll: () => cookies().getAll().map(({ name, value }) => ({ name, value })),
-          setAll: () => {}
-        }
-      }
-    )
-
-    const { data: { user } } = await supabase.auth.getUser()
+    const session = await getServerSession(authOptions)
+    const user = session?.user
     
-    if (!user) {
+    if (!user || !user.email) {
       return secureResponse({ error: 'Unauthorized' }, 401)
     }
 
@@ -34,27 +25,25 @@ export async function GET(request: NextRequest) {
     const offset = parseInt(url.searchParams.get('offset') || '0')
 
     // Get alerts from database
-    let query = supabase
-      .from('security_alerts')
-      .select('*')
-      .order('created_at', { ascending: false })
-      .range(offset, offset + limit - 1)
-
+    const whereClause: any = {}
     if (status !== 'all') {
-      query = query.eq('status', status)
+      whereClause.status = status
     }
 
-    const { data: alerts, error } = await query
-
-    if (error) {
-      throw error
-    }
+    const alerts = await prisma.securityAlert.findMany({
+      where: whereClause,
+      orderBy: {
+        createdAt: 'desc'
+      },
+      skip: offset,
+      take: limit
+    })
 
     // Parse JSON fields
     const processedAlerts = alerts?.map(alert => ({
       ...alert,
-      indicators: JSON.parse(alert.indicators || '[]'),
-      affected_users: alert.affected_users || []
+      indicators: alert.indicators ? JSON.parse(JSON.stringify(alert.indicators)) : [],
+      affectedUsers: alert.affectedUsers || []
     })) || []
 
     return secureResponse({
@@ -77,20 +66,10 @@ export async function GET(request: NextRequest) {
 
 export async function PATCH(request: NextRequest) {
   try {
-    const supabase = createServerClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.SUPABASE_SERVICE_ROLE_KEY!,
-      {
-        cookies: {
-          getAll: () => cookies().getAll().map(({ name, value }) => ({ name, value })),
-          setAll: () => {}
-        }
-      }
-    )
-
-    const { data: { user } } = await supabase.auth.getUser()
+    const session = await getServerSession(authOptions)
+    const user = session?.user
     
-    if (!user) {
+    if (!user || !user.email) {
       return secureResponse({ error: 'Unauthorized' }, 401)
     }
 
@@ -121,19 +100,15 @@ export async function PATCH(request: NextRequest) {
     const updateData: any = { status }
     
     if (action === 'resolve' || action === 'false_positive') {
-      updateData.resolved_at = new Date().toISOString()
+      updateData.resolvedAt = new Date()
     }
 
-    const { data: updatedAlert, error } = await supabase
-      .from('security_alerts')
-      .update(updateData)
-      .eq('id', alert_id)
-      .select()
-      .single()
-
-    if (error) {
-      throw error
-    }
+    const updatedAlert = await prisma.securityAlert.update({
+      where: {
+        id: alert_id
+      },
+      data: updateData
+    })
 
     // Use monitoring service to log resolution
     if (action === 'resolve' && resolution) {
@@ -157,20 +132,10 @@ export async function PATCH(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   try {
-    const supabase = createServerClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.SUPABASE_SERVICE_ROLE_KEY!,
-      {
-        cookies: {
-          getAll: () => cookies().getAll().map(({ name, value }) => ({ name, value })),
-          setAll: () => {}
-        }
-      }
-    )
-
-    const { data: { user } } = await supabase.auth.getUser()
+    const session = await getServerSession(authOptions)
+    const user = session?.user
     
-    if (!user) {
+    if (!user || !user.email) {
       return secureResponse({ error: 'Unauthorized' }, 401)
     }
 

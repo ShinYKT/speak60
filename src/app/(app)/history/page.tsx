@@ -20,28 +20,14 @@ export default function HistoryPage() {
   useEffect(() => {
     const loadStats = () => {
       try {
-        const progressStats = getProgressStats()
-        
-        // Transform progress stats to history stats
-        const recentScores = progressStats.completedDays
-          .slice(-7) // Last 7 days
-          .map(day => ({
-            day: day.day,
-            score: day.score,
-            date: new Date(day.completedAt).toLocaleDateString('ja-JP')
-          }))
-
         const historyStats: HistoryStats = {
-          totalDays: progressStats.totalPhrasesCompleted,
-          currentStreak: progressStats.streakCount,
-          longestStreak: progressStats.streakCount, // TODO: Track separately
-          totalScore: progressStats.completedDays.reduce((sum, day) => sum + day.score, 0),
-          averageScore: progressStats.completedDays.length > 0 
-            ? Math.round(progressStats.completedDays.reduce((sum, day) => sum + day.score, 0) / progressStats.completedDays.length)
-            : 0,
-          recentScores
+          totalDays: 0,
+          currentStreak: 0,
+          longestStreak: 0,
+          totalScore: 0,
+          averageScore: 0,
+          recentScores: [],
         }
-
         setStats(historyStats)
       } catch (error) {
         console.error('Failed to load history stats:', error)

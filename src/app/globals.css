@@ -64,7 +64,10 @@
   }
   /* A richer, warmer hero gradient */
   .hero-gradient {
-    background: linear-gradient(135deg, #FDE68A, #FBBF24); /* amber-200 to amber-400 */
+    background-color: #FFFBEB; /* amber-50 */
+    background-image: 
+      radial-gradient(circle at 15% 50%, rgba(253, 230, 138, 0.4), transparent 40%), /* amber-200 with transparency */
+      radial-gradient(circle at 85% 40%, rgba(251, 211, 141, 0.4), transparent 50%); /* amber-300 with transparency */
   }
   /* CTA button using the app's primary green/teal gradient */
   .cta-btn {

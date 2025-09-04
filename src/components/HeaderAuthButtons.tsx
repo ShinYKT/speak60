@@ -10,7 +10,7 @@ export default function HeaderAuthButtons() {
 
   const handleSignOut = async () => {
     setIsSigningOut(true)
-    await signOut({ redirect: false })
+    await signOut({ redirect: true, callbackUrl: '/' })
     setIsSigningOut(false)
   }
 

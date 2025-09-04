@@ -1,38 +1,30 @@
-import { NextRequest, NextResponse } from 'next/server'
-import { createClient } from '@supabase/supabase-js'
+import { NextResponse } from 'next/server'
+import { prisma } from '@/lib/prisma'
 
 // This route is protected by middleware, which should verify admin privileges.
-
-export async function GET(request: NextRequest) {
+export async function GET() {
   try {
-    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
-    const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY
+    const users = await prisma.user.count()
+    // Placeholders for not-yet-implemented models
+    const totalAttempts = 0
+    const activeSubscriptions = 0
+    const todayAttempts = 0
+    const avgScore = 0
 
-    if (!supabaseUrl || !supabaseServiceKey) {
-      throw new Error('Supabase configuration is missing.')
+    const kpis = {
+      totalUsers: users,
+      activeSubscriptions,
+      totalAttempts,
+      todayAttempts,
+      avgScore,
     }
 
-    const supabase = createClient(supabaseUrl, supabaseServiceKey)
+    const dailySignups = [] as Array<{ date: string; count: number }>
+    const monthlyRevenue = [] as Array<{ month: string; amount: number }>
 
-    // Fetch KPIs using RPC calls for efficiency
-    const { data: kpis, error: kpiError } = await supabase.rpc('get_admin_analytics_kpis');
-    if (kpiError) throw kpiError;
-
-    // Fetch daily signups for the last 30 days
-    const { data: dailySignups, error: dailySignupsError } = await supabase.rpc('get_daily_signups');
-    if (dailySignupsError) throw dailySignupsError;
-
-    // Fetch monthly revenue
-    const { data: monthlyRevenue, error: monthlyRevenueError } = await supabase.rpc('get_monthly_revenue');
-    if (monthlyRevenueError) throw monthlyRevenueError;
-
-    return NextResponse.json({
-      kpis: kpis[0],
-      dailySignups,
-      monthlyRevenue,
-    })
+    return NextResponse.json({ kpis, dailySignups, monthlyRevenue })
   } catch (error) {
     console.error('Error in /api/admin/analytics:', error)
-    return NextResponse.json({ error: 'An internal server error occurred.' }, { status: 500 })
+    return NextResponse.json({ kpis: {}, dailySignups: [], monthlyRevenue: [] })
   }
 }

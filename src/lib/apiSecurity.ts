@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { createServerClient } from '@supabase/ssr'
-import { cookies } from 'next/headers'
+import { getServerSession } from 'next-auth'
+import { authOptions } from '@/lib/auth-options'
 import { securityMiddleware, secureResponse, validateInput } from '@/middleware/security'
 import { logSecurityEvent, getClientIP } from '@/lib/security'
 
@@ -17,7 +17,6 @@ export interface APIContext {
   userId: string | null
   ip: string
   userAgent: string
-  supabase: any
 }
 
 export interface SecurityOptions {
@@ -72,51 +71,18 @@ async function handleSecureRequest(
   const startTime = Date.now()
 
   try {
-    // Create Supabase client
-    const supabase = createServerClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.SUPABASE_SERVICE_ROLE_KEY!,
-      {
-        cookies: {
-          getAll: () => cookies().getAll().map(({ name, value }) => ({ name, value })),
-          setAll: () => {}
-        }
-      }
-    )
-
-    // Get user if authentication is available
-    let user = null
-    let userId = null
-    try {
-      const { data: { user: authUser } } = await supabase.auth.getUser()
-      user = authUser
-      userId = authUser?.id || null
-    } catch (authError) {
-      // Authentication failed, continue if auth not required
-      if (options.requireAuth) {
-        await logSecurityEvent({
-          event_type: 'authentication_failed',
-          user_id: null,
-          ip_address: getClientIP(request),
-          user_agent: request.headers.get('user-agent'),
-          details: { 
-            method, 
-            path: request.nextUrl.pathname,
-            error: authError instanceof Error ? authError.message : 'Auth error'
-          }
-        })
-
-        return secureResponse({ error: 'Authentication required' }, 401)
-      }
-    }
+    // Get user session using next-auth
+    const session = await getServerSession(authOptions)
+    const user = session?.user || null
+    const userId = user?.id || null
 
     // Check if authentication is required
     if (options.requireAuth && !user) {
       await logSecurityEvent({
-        event_type: 'unauthorized_access_attempt',
-        user_id: null,
-        ip_address: getClientIP(request),
-        user_agent: request.headers.get('user-agent'),
+        eventType: 'unauthorized_access_attempt',
+        userId: null,
+        ipAddress: getClientIP(request),
+        userAgent: request.headers.get('user-agent'),
         details: { method, path: request.nextUrl.pathname }
       })
 
@@ -132,8 +98,7 @@ async function handleSecureRequest(
       user,
       userId,
       ip: getClientIP(request),
-      userAgent: request.headers.get('user-agent') || '',
-      supabase
+      userAgent: request.headers.get('user-agent') || ''
     }
 
     // CSRF validation for state-changing methods
@@ -143,10 +108,10 @@ async function handleSecureRequest(
       
       if (!csrfToken || !sessionToken || !validateCSRFToken(csrfToken, sessionToken)) {
         await logSecurityEvent({
-          event_type: 'csrf_validation_failed',
-          user_id: userId,
-          ip_address: context.ip,
-          user_agent: context.userAgent,
+          eventType: 'csrf_validation_failed',
+          userId: userId,
+          ipAddress: context.ip,
+          userAgent: context.userAgent,
           details: { method, path: request.nextUrl.pathname }
         })
 
@@ -162,10 +127,10 @@ async function handleSecureRequest(
     // Log API access
     if (options.logActivity) {
       await logSecurityEvent({
-        event_type: 'api_request_start',
-        user_id: userId,
-        ip_address: context.ip,
-        user_agent: context.userAgent,
+        eventType: 'api_request_start',
+        userId: userId,
+        ipAddress: context.ip,
+        userAgent: context.userAgent,
         details: { method, path: request.nextUrl.pathname }
       })
     }
@@ -176,10 +141,10 @@ async function handleSecureRequest(
     // Log completion
     if (options.logActivity) {
       await logSecurityEvent({
-        event_type: 'api_request_complete',
-        user_id: userId,
-        ip_address: context.ip,
-        user_agent: context.userAgent,
+        eventType: 'api_request_complete',
+        userId: userId,
+        ipAddress: context.ip,
+        userAgent: context.userAgent,
         details: { 
           method, 
           path: request.nextUrl.pathname,
@@ -196,10 +161,10 @@ async function handleSecureRequest(
 
     // Log security error
     await logSecurityEvent({
-      event_type: 'api_error',
-      user_id: null,
-      ip_address: getClientIP(request),
-      user_agent: request.headers.get('user-agent'),
+      eventType: 'api_error',
+      userId: null,
+      ipAddress: getClientIP(request),
+      userAgent: request.headers.get('user-agent'),
       details: { 
         method,
         path: request.nextUrl.pathname,

@@ -2,10 +2,9 @@
 
 import { useState, useEffect } from 'react'
 import AdminLayout from '@/components/admin/AdminLayout'
-import { isSupabaseConfigured } from '@/lib/supabase-admin'
+import { isDatabaseConfigured, isSystemConfigured } from '@/lib/database-config'
 
 interface SystemStatus {
-  supabase: boolean
   database: boolean
   stripe: boolean
   audio: boolean
@@ -13,7 +12,6 @@ interface SystemStatus {
 
 export default function AdminSettings() {
   const [systemStatus, setSystemStatus] = useState<SystemStatus>({
-    supabase: false,
     database: false,
     stripe: false,
     audio: false
@@ -30,8 +28,8 @@ export default function AdminSettings() {
     try {
       setLoading(true)
       
-      // Check Supabase configuration
-      const supabaseConfigured = isSupabaseConfigured()
+      // Check database configuration
+      const databaseConfigured = await isDatabaseConfigured()
       
       // Check environment variables (client-side only)
       const stripeConfigured = mounted ? !!process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY : false
@@ -39,8 +37,7 @@ export default function AdminSettings() {
       const audioConfigured = mounted ? !!process.env.NEXT_PUBLIC_AUDIO_CDN_URL : false
 
       setSystemStatus({
-        supabase: supabaseConfigured,
-        database: supabaseConfigured, // Database depends on Supabase
+        database: databaseConfigured,
         stripe: stripeConfigured,
         audio: audioConfigured
       })
@@ -71,13 +68,13 @@ export default function AdminSettings() {
 
   const configurationSteps = [
     {
-      title: 'Supabase設定',
-      description: 'データベースとユーザー認証を設定',
-      configured: systemStatus.supabase,
+      title: 'データベース設定',
+      description: 'PostgreSQLデータベースの設定',
+      configured: systemStatus.database,
       steps: [
-        'NEXT_PUBLIC_SUPABASE_URL を設定',
-        'NEXT_PUBLIC_SUPABASE_ANON_KEY を設定',
-        'SUPABASE_SERVICE_ROLE_KEY を設定'
+        'DATABASE_URL を設定',
+        'データベース接続をテスト',
+        'テーブルを作成'
       ]
     },
     {
@@ -128,7 +125,6 @@ export default function AdminSettings() {
           <h2 className="text-xl font-semibold text-gray-900 mb-6">システム状態</h2>
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <StatusBadge status={systemStatus.supabase} label="Supabase接続" />
             <StatusBadge status={systemStatus.database} label="データベース" />
             <StatusBadge status={systemStatus.stripe} label="Stripe決済" />
             <StatusBadge status={systemStatus.audio} label="音声配信" />

@@ -2,13 +2,19 @@ import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import SignupForm from '@/components/auth/SignupForm'
 import { getServerSession } from 'next-auth'
-import { authOptions } from '@/app/api/auth/[...nextauth]/route'
+import { authOptions } from '@/lib/auth-options'
 
 export default async function SignupPage({ searchParams }: { searchParams: { message: string } }) {
   // 既にログイン済みなら /practice へ
   const session = await getServerSession(authOptions)
   if (session) {
     redirect('/practice')
+  }
+
+  async function signInWithGoogle() {
+    'use server'
+    const callback = `${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}/practice`
+    return redirect(`/api/auth/signin/google?callbackUrl=${encodeURIComponent(callback)}`)
   }
 
   return (

@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react'
 import { VocabularyWord } from '@/types/vocabulary'
 import { MagnifyingGlassIcon, SpeakerWaveIcon } from '@heroicons/react/24/outline'
-import { createSupabaseClient } from '@/lib/supabase-client'
+// Supabaseクライアントのインポートを削除
 
 export default function VocabularyPage() {
   const [words, setWords] = useState<VocabularyWord[]>([])
@@ -13,7 +13,8 @@ export default function VocabularyPage() {
   const [selectedDifficulty, setSelectedDifficulty] = useState<string>('all')
   const [selectedWord, setSelectedWord] = useState<VocabularyWord | null>(null)
 
-  // const supabase = createSupabaseClient() // Removed unused Supabase client
+  // Supabaseクライアントの削除
+  // const supabase = createSupabaseClient()
 
   useEffect(() => {
     let isMounted = true

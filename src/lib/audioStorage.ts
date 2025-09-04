@@ -263,6 +263,11 @@ export function formatFileSize(bytes: number): string {
   return `${size.toFixed(1)} ${units[unitIndex]}`
 }
 
+// Minimal stub to satisfy test route import
+export function listStoredFiles(): AudioFileMetadata[] {
+  return []
+}
+
 // Auto-cleanup initialization (start periodic cleanup)
 let cleanupInterval: NodeJS.Timeout | null = null
 

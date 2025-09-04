@@ -1,49 +1,17 @@
-import { cookies } from 'next/headers'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
 import LoginForm from '@/components/auth/LoginForm'
 import { getServerSession } from 'next-auth'
-import { authOptions } from '@/app/api/auth/[...nextauth]/route'
+import { authOptions } from '@/lib/auth-options'
 
 export default async function LoginPage({ searchParams }: { searchParams: { message: string } }) {
   const session = await getServerSession(authOptions)
   if (session) redirect('/practice')
 
-  const handleSignIn = async (formData: FormData) => {
-    'use server'
-    const email = formData.get('email') as string
-    const password = formData.get('password') as string
-    const cookieStore = cookies()
-    const supabase = createClient(cookieStore)
-
-    const { error } = await supabase.auth.signInWithPassword({
-      email,
-      password,
-    })
-
-    if (error) {
-      return redirect(`/auth/login?message=${error.message}`)
-    }
-
-    return redirect('/practice')
-  }
-
   const handleGoogleSignIn = async () => {
     'use server'
-    const cookieStore = cookies()
-    const supabase = createClient(cookieStore)
-    const { data, error } = await supabase.auth.signInWithOAuth({
-      provider: 'google',
-      options: {
-        redirectTo: `${process.env.NEXT_PUBLIC_APP_URL}/auth/callback`,
-      },
-    })
-
-    if (data.url) {
-      return redirect(data.url)
-    }
-    
-    return redirect('/auth/login?message=Could not authenticate with Google')
+    const callback = `${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}/practice`
+    return redirect(`/api/auth/signin/google?callbackUrl=${encodeURIComponent(callback)}`)
   }
 
   return (
